@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convention Center Auto Body — Collision & Auto Body Repair in Portland, OR</title>
+<meta name="description" content="Convention Center Auto Body in Portland, Oregon. Auto body repair for all makes and models, works with all major insurance companies, towing available. Call (503) 719-6816.">
+<style>
+:root{
+  --ink:#0b0e13; --ink2:#11161f; --panel:#161d29; --line:rgba(255,255,255,.1);
+  --text:#f4f6f9; --muted:#a7b0bf; --accent:#ff5a1f; --accent2:#ffb020;
+  --radius:18px; --max:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--ink);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;color:transparent;background:linear-gradient(135deg,#232f42,#141a26 55%,#3a2413)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800;color:var(--accent2)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 26px;border-radius:12px;font-weight:800;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:.2s;text-align:center}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#e63e00);color:#fff;box-shadow:0 12px 30px rgba(255,90,31,.35)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:#fff}
+section{padding:84px 0}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:900;text-transform:uppercase;margin:12px 0 12px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+
+/* Top bar + nav */
+.topbar{background:#000;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.topbar a{color:#fff;font-weight:700}
+.topbar a:hover{color:var(--accent2)}
+header{position:sticky;top:0;z-index:50;background:rgba(11,14,19,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;text-transform:uppercase;line-height:1.1;font-size:.98rem}
+.logo-mark{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:1.25rem;color:#111;flex:none}
+.logo small{display:block;color:var(--accent2);font-size:.68rem;letter-spacing:.22em}
+.nav-links{display:flex;gap:28px;font-weight:600;font-size:.95rem;color:var(--muted)}
+.nav-links a:hover{color:#fff}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.nav-cta .btn{padding:11px 20px;font-size:.92rem}
+.nav-phone{font-weight:800;white-space:nowrap}
+@media(max-width:900px){.nav-links,.nav-phone{display:none}}
+
+/* Hero */
+.hero{position:relative;padding:0;overflow:hidden;background:radial-gradient(900px 500px at 85% 10%,rgba(255,90,31,.28),transparent 60%),linear-gradient(160deg,#141b28,#0b0e13)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,19,.96) 20%,rgba(11,14,19,.72) 55%,rgba(11,14,19,.35)),linear-gradient(0deg,var(--ink),transparent 45%)}
+.hero-inner{position:relative;z-index:2;padding:88px 0 96px;max-width:760px}
+.rating-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 16px;font-size:.9rem;font-weight:700;backdrop-filter:blur(6px)}
+.stars{color:var(--accent2);letter-spacing:2px}
+.hero h1{font-size:clamp(2.5rem,7vw,4.6rem);font-weight:900;text-transform:uppercase;margin:22px 0 18px}
+.hero h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text}
+.hero p.lead{font-size:clamp(1.05rem,2.4vw,1.25rem);color:#d6dce6;max-width:600px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 26px}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;color:#cfd7e2;font-weight:600;font-size:.95rem}
+.hero-points li{list-style:none;display:flex;gap:8px;align-items:center}
+.hero-points li::before{content:"✓";color:var(--accent2);font-weight:900}
+
+/* Trust bar */
+.trust{background:linear-gradient(90deg,#160f0a,#1c130b);border-top:1px solid rgba(255,176,32,.25);border-bottom:1px solid rgba(255,176,32,.25);padding:0}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{padding:26px 20px;text-align:center;border-left:1px solid var(--line)}
+.trust-item:first-child{border-left:none}
+.trust-item strong{display:block;font-size:1.55rem;font-weight:900;color:#fff}
+.trust-item strong span{color:var(--accent2)}
+.trust-item small{color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+@media(max-width:760px){.trust-grid{grid-template-columns:1fr 1fr}.trust-item{border-top:1px solid var(--line)}}
+
+/* Services */
+.services{background:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,90,31,.55)}
+.card img{height:170px;width:100%;object-fit:cover}
+.card-body{padding:24px}
+.card-icon{font-size:1.7rem;margin-bottom:10px}
+.card h3{font-size:1.2rem;font-weight:800;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.96rem}
+.card a.more{display:inline-block;margin-top:14px;color:var(--accent2);font-weight:800;font-size:.92rem}
+
+/* Process / insurance */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;counter-reset:step}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-size:2.6rem;font-weight:900;color:transparent;-webkit-text-stroke:1.5px rgba(255,176,32,.7);display:block;line-height:1;margin-bottom:14px}
+.step h3{font-size:1.12rem;font-weight:800;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.95rem}
+.insurance-note{margin-top:26px;background:linear-gradient(135deg,rgba(255,90,31,.16),rgba(255,176,32,.08));border:1px solid rgba(255,176,32,.35);border-radius:var(--radius);padding:26px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.insurance-note p{max-width:680px;color:#e8edf4}
+.insurance-note strong{color:#fff}
+
+/* Why us */
+.why{background:var(--ink2)}
+.why-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.why-photo{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.why-photo img{height:100%;min-height:420px;width:100%;object-fit:cover}
+.why-photo figcaption{position:absolute;left:16px;bottom:16px;background:rgba(11,14,19,.88);border:1px solid rgba(255,176,32,.4);border-radius:14px;padding:14px 18px;backdrop-filter:blur(6px)}
+.why-photo figcaption strong{font-size:1.4rem;color:var(--accent2)}
+.why-photo figcaption small{display:block;color:var(--muted);font-weight:600}
+.why-list{display:grid;gap:18px;margin-top:8px}
+.why-item{display:flex;gap:16px}
+.why-item .tick{flex:none;width:38px;height:38px;border-radius:10px;background:rgba(255,90,31,.15);border:1px solid rgba(255,90,31,.45);display:grid;place-items:center;color:var(--accent2);font-weight:900}
+.why-item h3{font-size:1.05rem;font-weight:800}
+.why-item p{color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.why-grid{grid-template-columns:1fr}.why-photo img{min-height:300px}}
+
+/* Reviews */
+.sample-tag{display:inline-block;background:rgba(255,176,32,.14);border:1px dashed rgba(255,176,32,.6);color:var(--accent2);border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.review{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.review .stars{font-size:1.05rem}
+.review p{color:#dde4ee;margin:12px 0 16px}
+.review footer{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.9rem}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:#161006;flex:none}
+.review footer strong{color:#fff;display:block;line-height:1.2}
+
+/* Estimate form */
+.estimate{background:radial-gradient(800px 420px at 10% 0%,rgba(255,90,31,.18),transparent 60%),var(--ink2)}
+.est-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.contact-lines{display:grid;gap:16px;margin-top:24px}
+.contact-lines a,.contact-lines div{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.contact-lines .ic{font-size:1.3rem}
+.contact-lines small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;font-weight:800}
+.contact-lines strong{font-size:1.02rem;word-break:break-word}
+form{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px}
+form h3{font-size:1.35rem;font-weight:900;margin-bottom:6px}
+form .sub{color:var(--muted);font-size:.94rem;margin-bottom:20px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
+input,select,textarea{width:100%;background:#0e131c;border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:13px 14px;color:#fff;font:inherit;font-size:.98rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+textarea{resize:vertical;min-height:96px}
+.error{color:#ff8a7a;font-size:.85rem;margin-top:5px;display:none}
+.field.invalid input,.field.invalid select{border-color:#ff6b57}
+.field.invalid .error{display:block}
+form .btn{width:100%;margin-top:6px}
+.form-note{color:var(--muted);font-size:.82rem;text-align:center;margin-top:12px}
+.success{display:none;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.5);border-radius:16px;padding:22px;margin-top:18px}
+.success h4{color:#5eeaa0;margin-bottom:8px}
+.success p{color:#d9e6dd;font-size:.95rem}
+.success .btn{margin-top:14px;width:auto}
+@media(max-width:860px){.est-grid{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}form{padding:22px}}
+
+/* FAQ */
+.faq-list{max-width:820px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent2);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+
+/* CTA + footer */
+.cta-band{background:linear-gradient(135deg,var(--accent),#c93a00);border-radius:24px;padding:44px 36px;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.cta-band h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;text-transform:uppercase;max-width:560px}
+.cta-band p{color:rgba(255,255,255,.88);margin-top:8px}
+.cta-band .btn{background:#111;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+footer.site{background:#07090d;border-top:1px solid var(--line);padding:56px 0 110px;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer.site h4{color:#fff;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;margin-bottom:14px}
+footer.site li{list-style:none;margin-bottom:9px}
+footer.site a:hover{color:var(--accent2)}
+.foot-bottom{border-top:1px solid var(--line);margin-top:38px;padding-top:20px;font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.demo-note{background:rgba(255,176,32,.08);border:1px dashed rgba(255,176,32,.45);border-radius:12px;padding:12px 16px;font-size:.85rem;margin-top:22px;color:#e8dcc0}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}section{padding:60px 0}}
+
+/* Sticky mobile bar */
+.sticky-bar{display:none}
+@media(max-width:760px){
+  .sticky-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(7,9,13,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .sticky-bar .btn{padding:14px 10px;font-size:.98rem}
+  body{padding-bottom:74px}
+  .hero-inner{padding:56px 0 72px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>📍 630 NE Martin Luther King Jr Blvd, Portland, OR 97232</span>
+    <span>★ 4.9 · 67 reviews on Birdeye &nbsp;·&nbsp; <a href="tel:+15037196816">(503) 719-6816</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Convention Center Auto Body home">
+      <span class="logo-mark">🔧</span>
+      <span>Convention Center<small>Auto Body · Portland, OR</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">Insurance &amp; Process</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+15037196816">(503) 719-6816</a>
+      <a class="btn btn-primary" href="#estimate">Free Estimate</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=1800&auto=format&fit=crop" alt="Dark performance car front end after auto body repair" loading="eager">
+  </div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="rating-badge"><span class="stars">★★★★★</span> 4.9 from 67 reviews on Birdeye</span>
+      <h1>Collision repair <em>done right</em> in Portland</h1>
+      <p class="lead">Convention Center Auto Body repairs all makes and models, works with all major insurance companies, and offers towing — right on NE Martin Luther King Jr Blvd.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#estimate">Get My Free Estimate →</a>
+        <a class="btn btn-ghost" href="tel:+15037196816">📞 Call (503) 719-6816</a>
+      </div>
+      <ul class="hero-points">
+        <li>All makes &amp; models</li>
+        <li>All major insurance companies</li>
+        <li>Towing available</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-item"><strong>4.9<span>★</span></strong><small>67 Birdeye reviews</small></div>
+    <div class="trust-item"><strong>All Makes</strong><small>&amp; models repaired</small></div>
+    <div class="trust-item"><strong>All Major</strong><small>Insurance companies</small></div>
+    <div class="trust-item"><strong>Towing</strong><small>Available — just call</small></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Auto body services</h2>
+      <p>From a parking-lot scrape to a serious collision, bring it in — or have it towed in — and we will walk you through the repair and the insurance side.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=900&auto=format&fit=crop" alt="Technician working on a vehicle in an auto body shop" loading="lazy">
+        <div class="card-body">
+          <div class="card-icon">🚗</div>
+          <h3>Collision &amp; Auto Body Repair</h3>
+          <p>Full auto body repair after an accident, so your vehicle looks right and is ready for the road again.</p>
+          <a class="more" href="#estimate">Request an estimate →</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=900&auto=format&fit=crop" alt="Red car representing all makes and models" loading="lazy">
+        <div class="card-body">
+          <div class="card-icon">🏁</div>
+          <h3>All Makes &amp; Models</h3>
+          <p>Domestic or import, sedan, SUV, or truck — we repair all makes and models. No need to hunt for a specialty shop.</p>
+          <a class="more" href="#estimate">Request an estimate →</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=900&auto=format&fit=crop" alt="Paperwork for an insurance claim" loading="lazy">
+        <div class="card-body">
+          <div class="card-icon">🛡️</div>
+          <h3>Insurance Claim Support</h3>
+          <p>We work with all major insurance companies, so your claim and your repair can move forward together.</p>
+          <a class="more" href="#process">How it works →</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=900&auto=format&fit=crop" alt="Car on the road in the Pacific Northwest" loading="lazy">
+        <div class="card-body">
+          <div class="card-icon">🪝</div>
+          <h3>Towing Available</h3>
+          <p>Vehicle not drivable after a collision? Towing is available — call us and we will help get your car to the shop.</p>
+          <a class="more" href="tel:+15037196816">Call (503) 719-6816 →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS / INSURANCE -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Insurance &amp; process</span>
+      <h2>From accident to back on the road</h2>
+      <p>A clear, simple path — no guessing about what happens next.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Call or request an estimate</h3>
+        <p>Tell us what happened and what you drive. Call <a href="tel:+15037196816" style="color:var(--accent2);font-weight:700">(503) 719-6816</a> or use the free estimate form below.</p>
+      </div>
+      <div class="step">
+        <h3>Tow it in if needed</h3>
+        <p>If your vehicle is not safe to drive, towing is available to bring it to our shop at 630 NE Martin Luther King Jr Blvd.</p>
+      </div>
+      <div class="step">
+        <h3>We work with your insurer</h3>
+        <p>We work with all major insurance companies, helping your claim and repair stay on the same page.</p>
+      </div>
+      <div class="step">
+        <h3>Repair &amp; pick up</h3>
+        <p>We complete the auto body repair on your make and model, then get you back behind the wheel.</p>
+      </div>
+    </div>
+    <div class="insurance-note">
+      <p><strong>Filing a claim?</strong> You can choose your repair shop. Bring your claim to Convention Center Auto Body and we will work with your insurance company — we work with all major insurers.</p>
+      <a class="btn btn-primary" href="#estimate">Start With a Free Estimate</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <figure class="why-photo">
+      <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1200&auto=format&fit=crop" alt="Close-up of a car engine bay in a workshop" loading="lazy">
+      <figcaption><strong>4.9★</strong><small>67 reviews on Birdeye</small></figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow">Why Convention Center</span>
+      <h2 style="font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:900;text-transform:uppercase;margin:12px 0 22px">A Portland shop drivers rate 4.9 stars</h2>
+      <div class="why-list">
+        <div class="why-item"><span class="tick">✓</span><div><h3>Highly rated by local drivers</h3><p>4.9 stars across 67 reviews on Birdeye — Portland drivers trust us with their vehicles after a collision.</p></div></div>
+        <div class="why-item"><span class="tick">✓</span><div><h3>One shop for every vehicle</h3><p>We repair all makes and models, so the family SUV and the daily commuter can both come to the same trusted shop.</p></div></div>
+        <div class="why-item"><span class="tick">✓</span><div><h3>Insurance handled with you</h3><p>We work with all major insurance companies, keeping the claim and the repair moving together.</p></div></div>
+        <div class="why-item"><span class="tick">✓</span><div><h3>Towing when you need it</h3><p>Not drivable? Towing is available — one call to (503) 719-6816 gets things started.</p></div></div>
+        <div class="why-item"><span class="tick">✓</span><div><h3>Easy to reach, easy to find</h3><p>Talk directly with Bud at <a href="mailto:Bud@conventioncenterautobody.com" style="color:var(--accent2);font-weight:700">Bud@conventioncenterautobody.com</a>, or stop by 630 NE Martin Luther King Jr Blvd, Portland, OR 97232.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Customer reviews</span>
+      <h2>Rated 4.9 by Portland drivers</h2>
+      <p>Our 4.9-star rating comes from 67 reviews on Birdeye. The cards below are sample reviews shown for this demo layout.</p>
+    </div>
+    <span class="sample-tag">Sample reviews — demo only, replace with real Birdeye reviews</span>
+    <div class="cards">
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>“Sample review: After my accident, the team handled the insurance side and my car came back looking like it never happened.”</p>
+        <footer><span class="avatar">S1</span><span><strong>Sample Customer 1</strong>Portland, OR · Sample review</span></footer>
+      </article>
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>“Sample review: They towed my SUV in, kept me updated, and the repair was done right. Easy to deal with from start to finish.”</p>
+        <footer><span class="avatar">S2</span><span><strong>Sample Customer 2</strong>Portland, OR · Sample review</span></footer>
+      </article>
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>“Sample review: Bud explained everything clearly and worked directly with my insurance company. Highly recommend this shop.”</p>
+        <footer><span class="avatar">S3</span><span><strong>Sample Customer 3</strong>Portland, OR · Sample review</span></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="estimate" id="estimate">
+  <div class="wrap est-grid">
+    <div>
+      <span class="eyebrow">Free estimate</span>
+      <h2 style="font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:900;text-transform:uppercase;margin:12px 0 12px">Get your free estimate</h2>
+      <p style="color:var(--muted)">Tell us about your vehicle and the damage. Prefer to talk? Call us, or email Bud directly — we work with all major insurance companies and towing is available.</p>
+      <div class="contact-lines">
+        <a href="tel:+15037196816"><span class="ic">📞</span><span><small>Call the shop</small><strong>(503) 719-6816</strong></span></a>
+        <a href="mailto:Bud@conventioncenterautobody.com"><span class="ic">✉️</span><span><small>Email Bud</small><strong>Bud@conventioncenterautobody.com</strong></span></a>
+        <div><span class="ic">📍</span><span><small>Visit us</small><strong>630 NE Martin Luther King Jr Blvd, Portland, OR 97232</strong></span></div>
+      </div>
+    </div>
+
+    <form id="estimateForm" novalidate>
+      <h3>Request a free estimate</h3>
+      <p class="sub">Fill this in and we will prepare your estimate request to send to Bud.</p>
+      <div class="f-row">
+        <div class="field">
+          <label for="name">Your name *</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Smith">
+          <p class="error">Please enter your name.</p>
+        </div>
+        <div class="field">
+          <label for="phone">Phone *</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(503) 555-0123">
+          <p class="error">Please enter a valid phone number.</p>
+        </div>
+      </div>
+      <div class="f-row">
+        <div class="field">
+          <label for="vehicle">Vehicle (year / make / model) *</label>
+          <input id="vehicle" name="vehicle" type="text" placeholder="2021 Toyota Camry">
+          <p class="error">Please tell us what you drive.</p>
+        </div>
+        <div class="field">
+          <label for="damage">Type of damage *</label>
+          <select id="damage" name="damage">
+            <option value="">Select one…</option>
+            <option>Collision damage</option>
+            <option>Dents / body damage</option>
+            <option>Bumper damage</option>
+            <option>Other / not sure</option>
+          </select>
+          <p class="error">Please select the type of damage.</p>
+        </div>
+      </div>
+      <div class="f-row">
+        <div class="field">
+          <label for="insurance">Insurance claim?</label>
+          <select id="insurance" name="insurance">
+            <option>Yes — filing a claim</option>
+            <option>No — paying myself</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="towing">Need towing?</label>
+          <select id="towing" name="towing">
+            <option>No — I can drive it in</option>
+            <option>Yes — please help with towing</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Tell us what happened</label>
+        <textarea id="message" name="message" placeholder="e.g. Rear-ended at a stoplight, trunk and rear bumper damaged…"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Request My Free Estimate →</button>
+      <p class="form-note">Demo form — submitting prepares an email to Bud@conventioncenterautobody.com. No data is stored.</p>
+      <div class="success" id="formSuccess" role="status">
+        <h4>✅ Your estimate request is ready</h4>
+        <p id="successText"></p>
+        <a class="btn btn-primary" id="mailtoBtn" href="#">Send it to Bud by email →</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Do you work with my insurance company?</summary>
+        <p>Yes — we work with all major insurance companies. Bring your claim to us and we will coordinate the repair with your insurer. Call (503) 719-6816 to get started.</p>
+      </details>
+      <details>
+        <summary>What makes and models do you repair?</summary>
+        <p>We repair all makes and models. Whatever you drive, you can bring it to Convention Center Auto Body in Portland.</p>
+      </details>
+      <details>
+        <summary>My car is not drivable. Can you tow it?</summary>
+        <p>Towing is available. Call us at (503) 719-6816 and we will help arrange getting your vehicle to our shop at 630 NE Martin Luther King Jr Blvd, Portland, OR 97232.</p>
+      </details>
+      <details>
+        <summary>How do I get an estimate?</summary>
+        <p>Use the free estimate form above, call (503) 719-6816, or email Bud at Bud@conventioncenterautobody.com with your vehicle details and a description of the damage.</p>
+      </details>
+      <details>
+        <summary>Where are you located?</summary>
+        <p>We are at 630 NE Martin Luther King Jr Blvd, Portland, OR 97232 — convenient for drivers across Portland.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Been in an accident? Start here.</h2>
+        <p>Free estimate · All makes &amp; models · All major insurers · Towing available</p>
+      </div>
+      <a class="btn" href="tel:+15037196816">📞 (503) 719-6816</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark">🔧</span><span>Convention Center<small>Auto Body · Portland, OR</small></span></a>
+        <p style="margin-top:16px;max-width:340px">Auto body and collision repair for all makes and models in Portland, Oregon. ★ 4.9 from 67 reviews on Birdeye.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Collision &amp; Auto Body Repair</a></li>
+          <li><a href="#services">All Makes &amp; Models</a></li>
+          <li><a href="#process">Insurance Claim Support</a></li>
+          <li><a href="#services">Towing Available</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 630 NE Martin Luther King Jr Blvd,<br>Portland, OR 97232</li>
+          <li>📞 <a href="tel:+15037196816">(503) 719-6816</a></li>
+          <li>✉️ <a href="mailto:Bud@conventioncenterautobody.com">Bud@conventioncenterautobody.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="demo-note">Demo homepage concept prepared for Convention Center Auto Body. Business details (rating, phone, email, address, services) are from public listings; reviews shown are clearly labeled samples. Photos: Unsplash.</div>
+    <div class="foot-bottom">
+      <span>© Convention Center Auto Body · Portland, OR</span>
+      <span><a href="#estimate">Free Estimate</a> · <a href="#faq">FAQ</a> · <a href="tel:+15037196816">Call (503) 719-6816</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile bar -->
+<div class="sticky-bar">
+  <a class="btn btn-ghost" href="tel:+15037196816">📞 Call Now</a>
+  <a class="btn btn-primary" href="#estimate">Free Estimate</a>
+</div>
+
+<script>
+(function(){
+  document.querySelectorAll('img').forEach(function(img){
+    img.addEventListener('error', function(){ img.style.opacity = '0'; });
+    if(img.complete && img.naturalWidth === 0) img.style.opacity = '0';
+  });
+  var form = document.getElementById('estimateForm');
+  function setInvalid(id, bad){
+    var el = document.getElementById(id);
+    el.closest('.field').classList.toggle('invalid', bad);
+    return !bad;
+  }
+  ['name','phone','vehicle','damage'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ setInvalid(id,false); });
+    document.getElementById(id).addEventListener('change', function(){ setInvalid(id,false); });
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var vehicle = document.getElementById('vehicle').value.trim();
+    var damage = document.getElementById('damage').value;
+    var insurance = document.getElementById('insurance').value;
+    var towing = document.getElementById('towing').value;
+    var message = document.getElementById('message').value.trim();
+
+    var ok = true;
+    ok = setInvalid('name', name.length < 2) && ok;
+    ok = setInvalid('phone', phone.replace(/\D/g,'').length < 7) && ok;
+    ok = setInvalid('vehicle', vehicle.length < 3) && ok;
+    ok = setInvalid('damage', !damage) && ok;
+    if(!ok){
+      var firstBad = form.querySelector('.field.invalid input, .field.invalid select');
+      if(firstBad) firstBad.focus();
+      return;
+    }
+    var subject = 'Free Estimate Request — ' + vehicle + ' (' + damage + ')';
+    var body = 'Hi Bud,\n\nI would like a free estimate.\n\n'
+      + 'Name: ' + name + '\n'
+      + 'Phone: ' + phone + '\n'
+      + 'Vehicle: ' + vehicle + '\n'
+      + 'Damage: ' + damage + '\n'
+      + 'Insurance: ' + insurance + '\n'
+      + 'Towing: ' + towing + '\n'
+      + (message ? '\nDetails: ' + message + '\n' : '')
+      + '\nThanks!';
+    var mailto = 'mailto:Bud@conventioncenterautobody.com'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+    document.getElementById('successText').textContent =
+      'Thanks, ' + name.split(' ')[0] + '! Your free estimate request for your ' + vehicle +
+      ' is ready. Tap below to send it to Bud, or call (503) 719-6816.';
+    document.getElementById('mailtoBtn').href = mailto;
+    var box = document.getElementById('formSuccess');
+    box.style.display = 'block';
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
