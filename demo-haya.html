@@ -96,6 +96,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose)}
 .faq-q{width:100%;text-align:left;background:none;border:none;padding:19px 22px;font-family:inherit;font-size:16px;font-weight:700;color:var(--plum);cursor:pointer;display:flex;justify-content:space-between;gap:14px}
 .faq-a{display:none;padding:0 22px 19px;color:var(--mut);font-size:15px}
 .faq-item.open .faq-a{display:block}
+.loc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:stretch}
+.loc-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.loc-card h3{font-size:27px;color:var(--plum);margin-bottom:14px}
+.loc-row{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--mut);font-size:15px}
+.loc-row:last-of-type{border-bottom:none}
+.loc-row b{color:var(--plum)}
+.sample-tag{display:inline-block;background:#fff3d6;color:#7a5a10;font-size:11px;font-weight:800;letter-spacing:1.5px;padding:4px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.map-box{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:380px;background:linear-gradient(150deg,#fdeef3,#f6d9e6);position:relative}
+.map-box iframe{width:100%;height:100%;min-height:380px;border:0;display:block;position:relative;z-index:2;background:transparent}
+.map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--plum);padding:24px}
+.map-fallback .pin{font-size:46px}.map-fallback b{font-family:Georgia,serif;font-size:24px}.map-fallback span{color:var(--mut);font-size:14px}
+@media(max-width:960px){.loc-grid{grid-template-columns:1fr}.map-box,.map-box iframe{min-height:300px}}
 .cta{background:linear-gradient(120deg,var(--plum2),var(--plum));color:#fff;padding:56px 0}
 .cta-grid{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap}
 .cta h2{font-size:38px;font-weight:600}.cta p{color:#f3c4d6;margin-top:6px}
@@ -121,7 +133,7 @@ body{padding-bottom:72px}}
 <div class="topbar">✦ Women-Only Fitness Studio — Karachi &nbsp;•&nbsp; New Morning &amp; Evening Batches Open</div>
 <header><div class="wrap nav">
 <a class="logo" href="#"><span class="h">H</span><span><b>Haya</b><small>FITNESS STUDIO</small></span></a>
-<nav class="links"><a href="#classes">Classes</a><a href="#schedule">Schedule</a><a href="#trainers">Trainers</a><a href="#plans">Plans</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<nav class="links"><a href="#classes">Classes</a><a href="#schedule">Schedule</a><a href="#trainers">Trainers</a><a href="#plans">Plans</a><a href="#faq">FAQ</a><a href="#location">Location</a><a href="#contact">Contact</a></nav>
 <a class="btn btn-plum" href="#book">Join Now →</a>
 </div></header>
 
@@ -229,6 +241,25 @@ body{padding-bottom:72px}}
 <div class="faq" id="faqBox"></div>
 </div></section>
 
+
+<section id="location" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+<div class="eyebrow">VISIT US</div><h2 class="title">Find Us in Karachi</h2>
+<p class="lead">Drop by for a free trial class — tap Get Directions and Google Maps will guide you straight to the studio.</p>
+<div class="loc-grid">
+<div class="loc-card">
+<h3>Haya Fitness Studio <span class="sample-tag">SAMPLE ADDRESS</span></h3>
+<div class="loc-row"><span>📍</span><div><b>Address</b><br>Sample Address — Main Boulevard, Gulshan-e-Iqbal,<br>Karachi, Pakistan<br><small>Exact studio address will be added in the final website.</small></div></div>
+<div class="loc-row"><span>🕐</span><div><b>Opening Hours</b><br>Monday – Saturday: 8 AM – 9 PM</div></div>
+<div class="loc-row"><span>📱</span><div><b>Call / WhatsApp</b><br>+92 370 5894478</div></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+<a class="btn btn-plum" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Haya+Fitness+Studio+Karachi">📍 Get Directions</a>
+<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923705894478?text=Assalam-o-Alaikum!%20Please%20share%20your%20studio%20location.">💬 Ask on WhatsApp</a>
+</div>
+</div>
+<div class="map-box"><div class="map-fallback"><div class="pin">📍</div><b>Haya Fitness Studio</b><span>Karachi, Pakistan<br>Google Map loading… ya Get Directions dabayein</span></div><iframe title="Haya Fitness Studio location map — Karachi" loading="lazy" src="https://www.google.com/maps?q=Haya+Fitness+Studio+Karachi&amp;output=embed"></iframe></div>
+</div>
+</div></section>
+
 <div class="cta"><div class="wrap cta-grid">
 <div><h2>Your Strongest Self Starts Here.</h2><p>Book your free trial class today — exclusively for women in Karachi.</p></div>
 <a class="btn btn-wa" target="_blank" href="https://wa.me/923705894478?text=Assalam-o-Alaikum!%20I%20want%20to%20book%20a%20free%20trial%20class%20at%20Haya%20Fitness%20Studio.">💬 Book on WhatsApp</a>
@@ -240,12 +271,12 @@ body{padding-bottom:72px}}
 <p style="margin-top:14px">A women-only fitness studio in Karachi, helping you feel strong, confident and at home in your body.</p></div>
 <div><h4>Quick Links</h4><a href="#classes">Classes</a><a href="#schedule">Schedule</a><a href="#trainers">Trainers</a><a href="#plans">Plans</a></div>
 <div><h4>Our Classes</h4><a href="#classes">Yoga</a><a href="#classes">Zumba</a><a href="#classes">Strength Training</a><a href="#classes">Aerobics</a></div>
-<div><h4>Visit Us</h4><p>📍 Haya Fitness Studio, Karachi, Pakistan</p><p>🕐 Mon – Sat: 8 AM – 9 PM</p><p>📱 +92 370 5894478</p>
+<div><h4>Visit Us</h4><p>📍 Sample Address — Main Boulevard, Gulshan-e-Iqbal, Karachi, Pakistan</p><a href="#location">📍 View Map &amp; Directions</a><p>🕐 Mon – Sat: 8 AM – 9 PM</p><p>📱 +92 370 5894478</p>
 <a class="btn btn-wa" style="margin-top:12px;padding:11px 20px" target="_blank" href="https://wa.me/923705894478">💬 Chat on WhatsApp</a></div>
 </div>
 <div class="copy">© 2026 Haya Fitness Studio. All rights reserved. &nbsp;•&nbsp; Made with ♥ in Karachi</div>
 </div></footer>
-<div class="demo-note">Demo website — trainer names, photos, reviews and timings are samples. Your real details, photos and plan prices will be added in the final website.</div>
+<div class="demo-note">Demo website — trainer names, photos, reviews, timings and address are samples. Your real details, photos and plan prices will be added in the final website.</div>
 
 <a class="float-wa" target="_blank" href="https://wa.me/923705894478" aria-label="WhatsApp">💬</a>
 <div class="mobile-cta">
