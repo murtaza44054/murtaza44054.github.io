@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant QR Ordering — Demo by Murtaza Ali</title>
+<style>
+:root{--bg:#14100c;--card:#211a13;--card2:#2a2118;--gold:#e0a83c;--gold2:#f5c65b;--cream:#f7efe2;--muted:#b8a88f;--green:#3ecf6e;--red:#ff6b5e;--line:#3a2f22}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--cream);min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 110px}
+header{position:sticky;top:0;z-index:30;background:rgba(20,16,12,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{max-width:560px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#9a6a1d);display:flex;align-items:center;justify-content:center;font-weight:800;color:#1c1408;font-size:19px;flex:none}
+.hbar h1{font-size:17px;line-height:1.2}
+.hbar p{font-size:12px;color:var(--muted)}
+.tablebadge{margin-left:auto;background:var(--card2);border:1px solid var(--gold);color:var(--gold2);padding:7px 12px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.demobar{background:linear-gradient(90deg,#9a6a1d,var(--gold));color:#1c1408;text-align:center;font-size:12.5px;font-weight:700;padding:6px 10px}
+.tabs{max-width:560px;margin:0 auto;display:flex;gap:8px;padding:10px 14px 12px}
+.tab{flex:1;padding:11px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13.5px;font-weight:700}
+.tab.on{background:var(--gold);color:#1c1408;border-color:var(--gold)}
+.view{display:none}.view.on{display:block}
+.hero{margin:16px 0 6px;background:linear-gradient(150deg,#2e2113,#1d150c);border:1px solid var(--line);border-radius:18px;padding:18px}
+.hero h2{font-size:21px;line-height:1.3}.hero h2 span{color:var(--gold2)}
+.hero p{color:var(--muted);font-size:13.5px;margin-top:6px;line-height:1.55}
+.quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:14px 0}
+.qbtn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 6px;color:var(--cream);font-size:12.5px;font-weight:700;text-align:center}
+.qbtn svg{display:block;margin:0 auto 6px}
+.qbtn small{display:block;color:var(--muted);font-weight:500;margin-top:3px;font-size:11px}
+.qbtn:active{border-color:var(--gold)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;font-size:13px}
+.cat.on{background:var(--gold);color:#1c1408;border-color:var(--gold)}
+.catsec{font-size:16px;margin:14px 2px 10px;color:var(--gold2)}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px;align-items:center}
+.thumb{width:58px;height:58px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#1c1408}
+.item h3{font-size:15px}.item p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.price{color:var(--gold2);font-weight:800;font-size:14.5px;margin-top:6px}
+.add{margin-left:auto;flex:none}
+.addbtn{background:var(--gold);border:none;color:#1c1408;font-weight:800;padding:10px 16px;border-radius:11px;font-size:13.5px}
+.qty{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--gold);border-radius:11px;padding:5px 8px}
+.qty button{width:28px;height:28px;border-radius:8px;border:none;background:var(--gold);color:#1c1408;font-size:16px;font-weight:800}
+.qty b{min-width:16px;text-align:center}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(20,16,12,.97);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.cartin{max-width:560px;margin:0 auto}
+.bigbtn{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1c1408;font-size:16px;font-weight:800}
+.bigbtn:disabled{opacity:.45}
+.ghostbtn{width:100%;padding:14px;border-radius:14px;background:transparent;border:1px solid var(--gold);color:var(--gold2);font-size:15px;font-weight:700;margin-top:10px}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheetbox{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));border-top:2px solid var(--gold)}
+.sheetbox h2{font-size:19px;margin-bottom:4px}
+.sheetbox .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.crow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.crow span{color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:14px 0 4px;color:var(--gold2)}
+.payopt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--cream);border-radius:13px;padding:14px;margin-bottom:9px;font-size:14.5px;font-weight:700}
+.payopt small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+.payopt.on{border-color:var(--gold);background:#33270f}
+.closebtn{float:right;background:var(--card2);border:1px solid var(--line);color:var(--cream);width:34px;height:34px;border-radius:10px;font-size:16px}
+.statuscard{background:linear-gradient(150deg,#23301a,#171f10);border:1px solid #3d5a2a;border-radius:16px;padding:16px;margin:14px 0;display:none}
+.statuscard.on{display:block}
+.statuscard h3{color:var(--green);font-size:16px}
+.statuscard p{color:#cfe6bd;font-size:13.5px;margin-top:5px;line-height:1.55}
+.steps{display:flex;gap:6px;margin-top:12px}
+.step{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.step i{display:block;height:5px;border-radius:99px;background:var(--line);margin-bottom:6px}
+.step.done{color:var(--green)}.step.done i{background:var(--green)}
+.stars{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.star{background:none;border:none;padding:4px}
+.star svg{width:40px;height:40px;fill:#4a3d2b}
+.star.on svg{fill:var(--gold)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;z-index:80;background:var(--gold);color:#1c1408;font-weight:800;font-size:14px;padding:13px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:16px;margin-bottom:12px}
+.kcard h3{font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.kcard h3 span{color:var(--gold2);font-size:13px}
+.kcard ul{list-style:none;margin:10px 0;color:var(--muted);font-size:14px;line-height:1.8}
+.kcard ul b{color:var(--cream)}
+.kbtns{display:flex;gap:8px}
+.kbtn{flex:1;padding:12px 4px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-weight:800;font-size:13px}
+.kbtn.ready{border-color:var(--gold);color:var(--gold2)}
+.kbtn.done{background:var(--green);border-color:var(--green);color:#0d2413}
+.empty{text-align:center;color:var(--muted);padding:44px 20px;font-size:14.5px;line-height:1.7}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat small{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.4px}
+.stat b{display:block;font-size:24px;color:var(--gold2);margin-top:5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.panel h3{font-size:15px;margin-bottom:12px}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tbl{border-radius:12px;padding:12px 4px;text-align:center;font-size:12.5px;font-weight:800;border:1px solid var(--line);background:var(--card2);color:var(--muted)}
+.tbl.busy{border-color:var(--gold);color:var(--gold2);background:#33270f}
+.tbl small{display:block;font-weight:600;margin-top:3px;font-size:10.5px}
+.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin:5px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px}
+.prow{display:flex;justify-content:space-between;font-size:14px}.prow span{color:var(--muted)}
+.editrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.editrow input{margin-left:auto;width:96px;background:var(--card2);border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:9px;font-size:14px;text-align:right}
+.savebtn{background:var(--gold);border:none;color:#1c1408;font-weight:800;padding:11px 18px;border-radius:11px;margin-top:12px}
+.cta{margin:20px 0 4px;background:linear-gradient(150deg,#2e2113,#1d150c);border:1px solid var(--gold);border-radius:18px;padding:20px;text-align:center}
+.cta h2{font-size:19px;line-height:1.35}.cta p{color:var(--muted);font-size:13.5px;margin:8px 0 14px;line-height:1.6}
+.wabtn{display:block;background:#22c05a;color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:16px;border-radius:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 10px 6px;line-height:1.7}
+.intro{position:fixed;inset:0;z-index:100;background:rgba(10,8,5,.94);display:flex;align-items:center;justify-content:center;padding:20px}
+.intro.hide{display:none}
+.introbox{max-width:400px;width:100%;text-align:center;background:var(--card);border:1px solid var(--gold);border-radius:24px;padding:30px 24px}
+.qr{width:150px;height:150px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:12px;position:relative;overflow:hidden}
+.scanline{position:absolute;left:8px;right:8px;height:3px;background:var(--red);border-radius:99px;animation:scan 1.6s ease-in-out infinite;box-shadow:0 0 14px var(--red)}
+@keyframes scan{0%,100%{top:14px}50%{top:calc(100% - 17px)}}
+.introbox h2{font-size:21px;line-height:1.35}
+.introbox p{color:var(--muted);font-size:14px;line-height:1.65;margin:10px 0 18px}
+.tablesel{display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+.tsel{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-weight:800}
+.tsel.on{background:var(--gold);color:#1c1408;border-color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <div class="introbox">
+    <div class="qr">
+      <svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" fill="#fff"/><g fill="#14100c"><rect x="4" y="4" width="26" height="26"/><rect x="70" y="4" width="26" height="26"/><rect x="4" y="70" width="26" height="26"/><rect x="11" y="11" width="12" height="12" fill="#fff"/><rect x="77" y="11" width="12" height="12" fill="#fff"/><rect x="11" y="77" width="12" height="12" fill="#fff"/><rect x="15" y="15" width="5" height="5"/><rect x="81" y="15" width="5" height="5"/><rect x="15" y="81" width="5" height="5"/><rect x="40" y="6" width="7" height="7"/><rect x="54" y="12" width="7" height="7"/><rect x="40" y="24" width="7" height="7"/><rect x="6" y="40" width="7" height="7"/><rect x="20" y="48" width="7" height="7"/><rect x="40" y="40" width="14" height="14"/><rect x="62" y="42" width="7" height="7"/><rect x="78" y="40" width="7" height="7"/><rect x="88" y="54" width="7" height="7"/><rect x="44" y="64" width="7" height="7"/><rect x="60" y="62" width="7" height="7"/><rect x="74" y="74" width="7" height="7"/><rect x="88" y="86" width="7" height="7"/><rect x="58" y="84" width="7" height="7"/><rect x="40" y="88" width="7" height="7"/></g></svg>
+      <div class="scanline"></div>
+    </div>
+    <h2>Table par QR scan karo,<br>menu khul gaya!</h2>
+    <p>Ye ek <b>demo</b> hai. Asal restaurant mein har table par apna QR code hoga — customer scan karega, menu dekhega, order karega. App download karne ki zaroorat nahi.</p>
+    <div class="tablesel" id="tablesel"></div>
+    <button class="bigbtn" onclick="startDemo()">Menu Dekho</button>
+  </div>
+</div>
+
+<header>
+  <div class="demobar">DEMO — Ye system aap ke restaurant ke liye ban sakta hai</div>
+  <div class="hbar">
+    <div class="logo">R</div>
+    <div><h1>Royal Darbar Restaurant</h1><p>QR Menu &amp; Ordering</p></div>
+    <div class="tablebadge" id="tableBadge">Table 5</div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" id="tab-customer" onclick="showView('customer')">Customer</button>
+    <button class="tab" id="tab-kitchen" onclick="showView('kitchen')">Kitchen <span id="kCount"></span></button>
+    <button class="tab" id="tab-owner" onclick="showView('owner')">Owner</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- CUSTOMER -->
+<section class="view on" id="view-customer">
+  <div class="hero">
+    <h2>Assalamualaikum! <span id="heroTable">Table 5</span> par khush aamdeed</h2>
+    <p>Menu dekho, order karo — order seedha kitchen jayega. Waiter ko bulana ho ya WiFi chahiye, sab yahin hai.</p>
+  </div>
+
+  <div class="statuscard" id="statusCard">
+    <h3 id="statusTitle">Order mil gaya!</h3>
+    <p id="statusText"></p>
+    <div class="steps">
+      <div class="step" id="st1"><i></i>Order gaya</div>
+      <div class="step" id="st2"><i></i>Ban raha hai</div>
+      <div class="step" id="st3"><i></i>Tayyar</div>
+      <div class="step" id="st4"><i></i>Table par</div>
+    </div>
+    <div id="reviewBox" style="display:none">
+      <p style="text-align:center;margin-top:16px;color:var(--cream);font-weight:700">Khana kaisa laga? Rating dein</p>
+      <div class="stars" id="stars"></div>
+      <p id="reviewMsg" style="text-align:center;color:var(--green);font-weight:700"></p>
+    </div>
+  </div>
+
+  <div class="quick">
+    <button class="qbtn" onclick="callWaiter()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e0a83c" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      Waiter Bulao<small id="waiterSub">Ek tap mein</small>
+    </button>
+    <button class="qbtn" onclick="showWifi()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e0a83c" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="#e0a83c"/></svg>
+      WiFi Password<small>Tap karke dekho</small>
+    </button>
+    <button class="qbtn" onclick="openBill()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e0a83c" stroke-width="2" stroke-linecap="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg>
+      Bill / Payment<small>Total dekho</small>
+    </button>
+  </div>
+
+  <div class="cats" id="cats"></div>
+  <div id="menu"></div>
+
+  <div class="cta">
+    <h2>Ye system apne restaurant mein chahiye?</h2>
+    <p>Har table par QR, digital menu, kitchen screen aur owner dashboard. Menu aur prices aap khud badal sakte hain.</p>
+    <a class="wabtn" href="https://wa.me/923411593793?text=Assalamualaikum%2C%20mujhe%20restaurant%20QR%20ordering%20system%20ki%20details%20chahiye" target="_blank" rel="noopener">WhatsApp par baat karein</a>
+  </div>
+</section>
+
+<!-- KITCHEN -->
+<section class="view" id="view-kitchen">
+  <div class="hero">
+    <h2>Kitchen Screen</h2>
+    <p>Customer ka order yahan foran aa jata hai — table number ke saath. Status badlo, customer ko phone par pata chal jata hai.</p>
+  </div>
+  <div id="kitchenList"></div>
+</section>
+
+<!-- OWNER -->
+<section class="view" id="view-owner">
+  <div class="hero">
+    <h2>Owner Dashboard</h2>
+    <p>Aaj ki sales, orders aur tables — sab ek nazar mein, phone par kahin se bhi.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>AAJ KI SALES</small><b id="statSales">Rs 0</b></div>
+    <div class="stat"><small>ORDERS AAJ</small><b id="statOrders">0</b></div>
+    <div class="stat"><small>TABLES BUSY</small><b id="statTables">0 / 8</b></div>
+    <div class="stat"><small>AVG. RATING</small><b id="statRating">4.8</b></div>
+  </div>
+  <div class="panel"><h3>Tables ki halat</h3><div class="tgrid" id="tableGrid"></div></div>
+  <div class="panel"><h3>Sab se zyada bikne wali items</h3><div id="popular"></div></div>
+  <div class="panel">
+    <h3>Menu price badlo (khud, baghair printing)</h3>
+    <div id="priceEdit"></div>
+    <button class="savebtn" onclick="savePrices()">Prices Save Karo</button>
+  </div>
+</section>
+
+<footer>Demo by Murtaza Ali — Website &amp; Restaurant Systems<br><a href="https://murtaza44054.github.io" style="color:var(--gold2)">murtaza44054.github.io</a></footer>
+</div>
+
+<div class="cartbar" id="cartbar">
+  <div class="cartin"><button class="bigbtn" id="cartBtn" onclick="openCart()" disabled>Cart khaali hai — pehle item add karo</button></div>
+</div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="sheetbox" id="sheetBox"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var MENU=[
+ {id:1,cat:'Starters',name:'Chicken Wings (6 pcs)',desc:'Crispy wings, garlic sauce ke saath',price:450,color:'#f2b04a',ini:'CW'},
+ {id:2,cat:'Starters',name:'Dahi Ke Kebab',desc:'Soft kebab, mint chutney',price:380,color:'#a8d08d',ini:'DK'},
+ {id:3,cat:'Starters',name:'Loaded Fries',desc:'Cheese, chicken chunks, jalapeno',price:520,color:'#f5c65b',ini:'LF'},
+ {id:4,cat:'Mains',name:'Chicken Biryani',desc:'Sindhi masala, raita + salad',price:420,color:'#e88f4a',ini:'CB'},
+ {id:5,cat:'Mains',name:'Chicken Karahi (Half)',desc:'Desi ghee, adrak hara dhania',price:1450,color:'#d96a4a',ini:'CK'},
+ {id:6,cat:'Mains',name:'Dal Mash Fry',desc:'Ghar jaisi dal, makhan tarka',price:350,color:'#e8d44a',ini:'DM'},
+ {id:7,cat:'BBQ',name:'Chicken Tikka Leg',desc:'Angara tikka, imli chutney',price:480,color:'#c9543a',ini:'CT'},
+ {id:8,cat:'BBQ',name:'Seekh Kebab (4 pcs)',desc:'Beef seekh, garam naan ke saath',price:650,color:'#a8542f',ini:'SK'},
+ {id:9,cat:'BBQ',name:'Malai Boti (8 pcs)',desc:'Creamy boti, halki mirch',price:780,color:'#e8c39a',ini:'MB'},
+ {id:10,cat:'Drinks',name:'Mint Margarita',desc:'Thanda fresh mint soda',price:250,color:'#7fc98a',ini:'MM'},
+ {id:11,cat:'Drinks',name:'Cold Drink (345ml)',desc:'Chilled bottle',price:120,color:'#7aa8d9',ini:'CD'},
+ {id:12,cat:'Drinks',name:'Sweet Lassi',desc:'Malai wali lassi',price:300,color:'#f0e2c4',ini:'SL'},
+ {id:13,cat:'Desserts',name:'Gulab Jamun (4 pcs)',desc:'Garam gulab jamun',price:280,color:'#b87a4a',ini:'GJ'},
+ {id:14,cat:'Desserts',name:'Kulfa Falooda',desc:'Kulfa, falooda, rooh afza',price:420,color:'#e89ac0',ini:'KF'}
+];
+var CATS=['Sab','Starters','Mains','BBQ','Drinks','Desserts'];
+var cart={}, orders=[], orderSeq=1042, myTable=5, activeCat='Sab', payMethod='Cash at table', rating=0;
+var todaySales=86450, todayOrders=63;
+var soldCount={4:38,5:24,7:31,10:27,8:19};
+var busyTables={2:true,7:true};
+
+function rs(n){return 'Rs '+n.toLocaleString('en-PK');}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},2600);}
+
+/* intro table selector */
+(function(){
+  var h='';
+  [3,5,8,12].forEach(function(n){h+='<button class="tsel'+(n===5?' on':'')+'" onclick="pickTable('+n+',this)">Table '+n+'</button>';});
+  document.getElementById('tablesel').innerHTML=h;
+})();
+function pickTable(n,el){myTable=n;var b=document.querySelectorAll('.tsel');for(var i=0;i<b.length;i++)b[i].classList.remove('on');el.classList.add('on');}
+function startDemo(){
+  document.getElementById('intro').classList.add('hide');
+  document.getElementById('tableBadge').textContent='Table '+myTable;
+  document.getElementById('heroTable').textContent='Table '+myTable;
+  busyTables[myTable]=true;renderOwner();
+  toast('Table '+myTable+' ka menu khul gaya');
+}
+
+function showView(v){
+  ['customer','kitchen','owner'].forEach(function(x){
+    document.getElementById('view-'+x).classList.toggle('on',x===v);
+    document.getElementById('tab-'+x).classList.toggle('on',x===v);
+  });
+  document.getElementById('cartbar').style.display=(v==='customer')?'block':'none';
+  window.scrollTo(0,0);
+}
+
+/* menu */
+function renderCats(){
+  document.getElementById('cats').innerHTML=CATS.map(function(c){
+    return '<button class="cat'+(c===activeCat?' on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>';
+  }).join('');
+}
+function setCat(c){activeCat=c;renderCats();renderMenu();}
+function renderMenu(){
+  var html='',lastCat='';
+  MENU.forEach(function(it){
+    if(activeCat!=='Sab'&&it.cat!==activeCat)return;
+    if(it.cat!==lastCat){html+='<div class="catsec">'+it.cat+'</div>';lastCat=it.cat;}
+    var q=cart[it.id]||0;
+    var ctrl=q===0
+      ? '<button class="addbtn" onclick="chg('+it.id+',1)">+ Add</button>'
+      : '<div class="qty"><button onclick="chg('+it.id+',-1)">−</button><b>'+q+'</b><button onclick="chg('+it.id+',1)">+</button></div>';
+    html+='<div class="item"><div class="thumb" style="background:'+it.color+'">'+it.ini+'</div>'
+      +'<div><h3>'+it.name+'</h3><p>'+it.desc+'</p><div class="price">'+rs(it.price)+'</div></div>'
+      +'<div class="add">'+ctrl+'</div></div>';
+  });
+  document.getElementById('menu').innerHTML=html;
+  updateCartBtn();
+}
+function chg(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0)delete cart[id];
+  renderMenu();
+}
+function cartItems(){return Object.keys(cart).map(function(id){var it=MENU.filter(function(m){return m.id==id;})[0];return{item:it,qty:cart[id]};});}
+function cartTotal(){return cartItems().reduce(function(s,c){return s+c.item.price*c.qty;},0);}
+function updateCartBtn(){
+  var n=cartItems().reduce(function(s,c){return s+c.qty;},0);
+  var btn=document.getElementById('cartBtn');
+  if(n===0){btn.disabled=true;btn.textContent='Cart khaali hai — pehle item add karo';}
+  else{btn.disabled=false;btn.textContent='Cart Dekho — '+n+' item'+(n>1?'s':'')+' • '+rs(cartTotal());}
+}
+
+/* sheets */
+function openSheet(html){document.getElementById('sheetBox').innerHTML=html;document.getElementById('sheet').classList.add('on');}
+function closeSheet(){document.getElementById('sheet').classList.remove('on');}
+
+function openCart(){
+  var rows=cartItems().map(function(c){
+    return '<div class="crow"><div>'+c.item.name+' <span>× '+c.qty+'</span></div><b>'+rs(c.item.price*c.qty)+'</b></div>';
+  }).join('');
+  var pays=[['Online Payment','Card / JazzCash / EasyPaisa se abhi pay karo'],
+            ['Cash at table','Waiter table par cash le lega'],
+            ['Counter par','Jaate waqt counter par pay karo']];
+  var payHtml=pays.map(function(p){
+    return '<button class="payopt'+(payMethod===p[0]?' on':'')+'" onclick="setPay(\''+p[0]+'\')"><div>'+p[0]+'<small>'+p[1]+'</small></div></button>';
+  }).join('');
+  openSheet('<button class="closebtn" onclick="closeSheet()">✕</button>'
+    +'<h2>Table '+myTable+' ka Order</h2><p class="sub">Order seedha kitchen jayega</p>'
+    +rows
+    +'<div class="total"><span>Total</span><span>'+rs(cartTotal())+'</span></div>'
+    +'<p class="sub" style="margin-top:14px">Payment kaise karenge?</p>'+payHtml
+    +'<button class="bigbtn" onclick="placeOrder()">Order Bhejo Kitchen Ko</button>');
+}
+function setPay(p){payMethod=p;openCart();}
+
+function placeOrder(){
+  var items=cartItems();if(!items.length)return;
+  var order={no:++orderSeq,table:myTable,items:items,total:cartTotal(),pay:payMethod,status:0,time:new Date()};
+  orders.unshift(order);
+  todaySales+=order.total;todayOrders++;
+  items.forEach(function(c){soldCount[c.item.id]=(soldCount[c.item.id]||0)+c.qty;});
+  cart={};renderMenu();closeSheet();renderKitchen();renderOwner();updateStatus(order);
+  toast('Order #'+order.no+' kitchen bhej diya');
+  setTimeout(function(){showView('kitchen');toast('Dekho — order kitchen screen par aa gaya');},900);
+}
+
+function updateStatus(order){
+  var card=document.getElementById('statusCard');card.classList.add('on');
+  var titles=['Order mil gaya!','Khana ban raha hai','Khana tayyar hai!','Table par aa gaya'];
+  var texts=['Order #'+order.no+' kitchen ko mil gaya hai. Payment: '+order.pay+'.',
+             'Chef aap ka khana bana raha hai. Thoda intezar karein.',
+             'Khana tayyar hai, waiter la raha hai.',
+             'Maze se khayein! Bill: '+rs(order.total)+' ('+order.pay+')'];
+  document.getElementById('statusTitle').textContent=titles[order.status];
+  document.getElementById('statusText').textContent=texts[order.status];
+  for(var i=1;i<=4;i++)document.getElementById('st'+i).classList.toggle('done',order.status>=i-1);
+  document.getElementById('reviewBox').style.display=(order.status===3)?'block':'none';
+}
+
+/* kitchen */
+function renderKitchen(){
+  var active=orders.filter(function(o){return o.status<3;}).length;
+  document.getElementById('kCount').textContent=active?'('+active+')':'';
+  if(!orders.length){
+    document.getElementById('kitchenList').innerHTML='<div class="empty">Abhi koi order nahi.<br>Customer view se order karo,<br>yahan foran nazar aayega.</div>';
+    return;
+  }
+  var labels=['Banana Shuru','Tayyar Hai','Table Par Bhej Diya'];
+  document.getElementById('kitchenList').innerHTML=orders.map(function(o,idx){
+    var items=o.items.map(function(c){return '<li><b>'+c.qty+' ×</b> '+c.item.name+'</li>';}).join('');
+    var btns=[1,2,3].map(function(s){
+      var cls='kbtn'+(o.status>=s?' done':(o.status===s-1?' ready':''));
+      return '<button class="'+cls+'" onclick="setStatus('+idx+','+s+')">'+labels[s-1]+'</button>';
+    }).join('');
+    var t=o.time.toLocaleTimeString('en-PK',{hour:'numeric',minute:'2-digit'});
+    return '<div class="kcard"><h3>Table '+o.table+' <span>Order #'+o.no+' • '+t+'</span></h3>'
+      +'<ul>'+items+'</ul>'
+      +'<div class="prow" style="margin-bottom:12px"><span>Payment: '+o.pay+'</span><b>'+rs(o.total)+'</b></div>'
+      +'<div class="kbtns">'+btns+'</div></div>';
+  }).join('');
+}
+function setStatus(idx,s){
+  var o=orders[idx];if(s<o.status)return;o.status=s;
+  renderKitchen();
+  if(o.table===myTable)updateStatus(o);
+  var msgs=['','Table '+o.table+' ka khana ban raha hai','Table '+o.table+' ka khana tayyar hai','Table '+o.table+' par khana pohanch gaya'];
+  toast(msgs[s]);
+  if(s===3)setTimeout(function(){showView('customer');toast('Customer ko rating ka option mil gaya');},900);
+}
+
+/* waiter / wifi / bill */
+function callWaiter(){
+  document.getElementById('waiterSub').textContent='Aa raha hai...';
+  toast('Waiter ko Table '+myTable+' par bula liya');
+  setTimeout(function(){document.getElementById('waiterSub').textContent='Ek tap mein';},4000);
+}
+function showWifi(){
+  openSheet('<button class="closebtn" onclick="closeSheet()">✕</button>'
+    +'<h2>WiFi</h2><p class="sub">Customer ko waiter se poochna nahi padta</p>'
+    +'<div class="crow"><span>Network</span><b>RoyalDarbar-Guest</b></div>'
+    +'<div class="crow"><span>Password</span><b>royal2026</b></div>'
+    +'<button class="bigbtn" style="margin-top:16px" onclick="closeSheet();toast(\'Password copy ho gaya (demo)\')">Password Copy Karo</button>');
+}
+function openBill(){
+  var mine=orders.filter(function(o){return o.table===myTable;});
+  if(!mine.length){
+    openSheet('<button class="closebtn" onclick="closeSheet()">✕</button><h2>Bill</h2>'
+      +'<p class="sub">Table '+myTable+' ka abhi koi order nahi. Pehle menu se order karein.</p>'
+      +'<button class="bigbtn" onclick="closeSheet()">Menu Dekho</button>');
+    return;
+  }
+  var rows='',grand=0;
+  mine.forEach(function(o){
+    o.items.forEach(function(c){rows+='<div class="crow"><div>'+c.item.name+' <span>× '+c.qty+'</span></div><b>'+rs(c.item.price*c.qty)+'</b></div>';});
+    grand+=o.total;
+  });
+  openSheet('<button class="closebtn" onclick="closeSheet()">✕</button>'
+    +'<h2>Table '+myTable+' ka Bill</h2><p class="sub">Payment: '+mine[0].pay+'</p>'
+    +rows+'<div class="total"><span>Total Bill</span><span>'+rs(grand)+'</span></div>'
+    +'<button class="bigbtn" style="margin-top:14px" onclick="closeSheet();toast(\'Shukriya! Payment ho gayi (demo)\')">Payment Karo</button>');
+}
+
+/* review stars */
+(function(){
+  var star='<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>';
+  var h='';
+  for(var i=1;i<=5;i++)h+='<button class="star" data-r="'+i+'" onclick="rate('+i+')">'+star+'</button>';
+  document.getElementById('stars').innerHTML=h;
+})();
+function rate(r){
+  rating=r;
+  var stars=document.querySelectorAll('.star');
+  stars.forEach(function(s){s.classList.toggle('on',+s.dataset.r<=r);});
+  document.getElementById('reviewMsg').textContent='Shukriya! Aap ne '+r+' star diye. Review owner ko mil gaya.';
+  document.getElementById('statRating').textContent=(4.6+r/10).toFixed(1);
+}
+
+/* owner */
+function renderOwner(){
+  document.getElementById('statSales').textContent=rs(todaySales);
+  document.getElementById('statOrders').textContent=todayOrders;
+  var busy=Object.keys(busyTables).length;
+  document.getElementById('statTables').textContent=busy+' / 8';
+  var tg='';
+  for(var i=1;i<=8;i++){
+    var b=busyTables[i];
+    tg+='<div class="tbl'+(b?' busy':'')+'">Table '+i+'<small>'+(b?'Customer hai':'Khaali')+'</small></div>';
+  }
+  document.getElementById('tableGrid').innerHTML=tg;
+  var top=Object.keys(soldCount).map(function(id){
+    var it=MENU.filter(function(m){return m.id==id;})[0];
+    return{name:it.name,n:soldCount[id]};
+  }).sort(function(a,b){return b.n-a.n;}).slice(0,4);
+  var max=top.length?top[0].n:1;
+  document.getElementById('popular').innerHTML=top.map(function(t){
+    return '<div class="prow"><div>'+t.name+'</div><span>'+t.n+' orders</span></div>'
+      +'<div class="bar"><i style="width:'+Math.round(t.n/max*100)+'%"></i></div>';
+  }).join('');
+  document.getElementById('priceEdit').innerHTML=MENU.slice(0,5).map(function(it){
+    return '<div class="editrow"><div>'+it.name+'</div><input type="number" id="price-'+it.id+'" value="'+it.price+'"></div>';
+  }).join('');
+}
+function savePrices(){
+  MENU.slice(0,5).forEach(function(it){
+    var v=parseInt(document.getElementById('price-'+it.id).value,10);
+    if(v>0)it.price=v;
+  });
+  renderMenu();toast('Prices update ho gayi — menu mein nazar aa rahi hain');
+}
+
+renderCats();renderMenu();renderKitchen();renderOwner();
+</script>
+</body>
+</html>
