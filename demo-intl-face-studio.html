@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Face Studio Clinic Birmingham — Facial Aesthetics, Smile &amp; Head Spa</title>
+<meta name="description" content="Face Studio Clinic, 90 Hagley Road, Birmingham B16 8LU. Facial aesthetics, lip & dermal fillers, composite bonding & veneers, Invisalign, teeth whitening and Japanese head spa. Call 0121 714 0035.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#20231f;--muted:#666b62;--cream:#faf7f1;--paper:#fffdf9;--sage:#5f7161;--sage2:#33443a;--gold:#b98a4a;--gold2:#d9b77c;--line:#e8dfd2;--radius:22px;--shadow:0 24px 60px rgba(51,68,58,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:800;color:var(--gold)}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.95rem 1.55rem;border-radius:999px;font-weight:700;font-size:.96rem;border:1px solid transparent;cursor:pointer;transition:.25s;text-align:center}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#9a6f35);color:#fff;box-shadow:0 14px 30px rgba(185,138,74,.35)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-outline{border-color:#cdbfa7;background:rgba(255,255,255,.7);color:var(--sage2)}
+.btn-outline:hover{border-color:var(--sage);background:#fff}
+.btn-dark{background:var(--sage2);color:#fff}
+/* top bar */
+.topbar{background:var(--sage2);color:#eef2ec;font-size:.84rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;flex-wrap:wrap}
+.topbar b{color:var(--gold2)}
+.topbar a{font-weight:700;color:#fff;white-space:nowrap}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{display:flex;align-items:center;gap:.75rem}
+.mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,var(--gold2),var(--gold) 55%,#8a6530);color:#fff;font-family:'Fraunces',serif;font-size:1.25rem;flex:none}
+.logo strong{display:block;font-family:'Fraunces',serif;font-size:1.28rem;font-weight:600;line-height:1}
+.logo span{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.links{display:flex;gap:1.7rem;font-weight:600;font-size:.94rem;color:#3d443d}
+.links a:hover{color:var(--gold)}
+.nav-cta{display:flex;gap:.6rem;align-items:center}
+.nav-cta .btn{padding:.72rem 1.2rem}
+/* hero */
+.hero{position:relative;padding:4.6rem 0 4rem;background:radial-gradient(900px 480px at 88% -10%,#eadfc9 0,transparent 60%),radial-gradient(700px 420px at -10% 20%,#dfe7dc 0,transparent 55%),var(--cream)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.2rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.35rem);margin:1rem 0 1.1rem}
+.hero h1 em{font-style:italic;color:var(--sage)}
+.lead{font-size:1.13rem;color:var(--muted);max-width:34rem}
+.hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.8rem 0 1.4rem}
+.hero-points{display:flex;gap:1.3rem;flex-wrap:wrap;font-size:.92rem;font-weight:600;color:#454c45}
+.hero-points span:before{content:"✓ ";color:var(--gold);font-weight:800}
+.hero-visual{position:relative}
+.hero-img{border-radius:180px 180px var(--radius) var(--radius);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow);background:linear-gradient(160deg,#cdbfa7,#5f7161 60%,#33443a)}
+.hero-img{position:relative}.hero-img:before{content:'Face Studio';position:absolute;inset:0;display:grid;place-items:center;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:2.6rem;color:rgba(255,253,249,.75);letter-spacing:.02em}.hero-img:after{content:'';position:absolute;inset:18px;border:1px solid rgba(255,253,249,.45);border-radius:160px 160px 14px 14px}.hero-img img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.float-card{position:absolute;left:-1.4rem;bottom:1.6rem;background:rgba(255,253,249,.96);border:1px solid var(--line);border-radius:18px;padding:1rem 1.2rem;box-shadow:var(--shadow);max-width:280px}
+.stars{color:var(--gold);letter-spacing:.12em;font-size:1rem}
+.float-card strong{display:block;font-size:1.05rem}
+.float-card p{font-size:.86rem;color:var(--muted);line-height:1.45}
+.badge{position:absolute;top:1.2rem;right:-.6rem;background:var(--sage2);color:#fff;border-radius:999px;padding:.55rem 1rem;font-size:.82rem;font-weight:700;box-shadow:var(--shadow)}
+/* trust bar */
+.trust{background:var(--sage2);color:#fff}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.5rem 0}
+.trust-item{text-align:center;padding:.4rem .6rem}
+.trust-item+.trust-item{border-left:1px solid rgba(255,255,255,.16)}
+.trust-item strong{display:block;font-family:'Fraunces',serif;font-size:1.55rem;font-weight:600;color:var(--gold2)}
+.trust-item span{font-size:.86rem;color:#d7ded4}
+/* sections */
+section{padding:4.8rem 0}
+.sec-head{max-width:44rem;margin-bottom:2.4rem}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head h2{font-size:clamp(2rem,4vw,2.9rem);margin:.7rem 0 .8rem}
+.sec-head p{color:var(--muted);font-size:1.04rem}
+/* clarity strip */
+.clarity{padding:0;margin-top:-1px}
+.clarity-card{margin-top:3rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 44px rgba(51,68,58,.10);display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden}
+.clarity-copy{padding:2rem 2.2rem}
+.clarity-copy h2{font-size:1.8rem;margin:.5rem 0 .6rem}
+.clarity-copy p{color:var(--muted)}
+.clarity-contact{background:linear-gradient(150deg,#f3ead9,#e7dcc4);padding:2rem 2.2rem;display:flex;flex-direction:column;justify-content:center;gap:.35rem}
+.clarity-contact small{text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--gold);font-size:.7rem}
+.big-phone{font-family:'Fraunces',serif;font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:600;color:var(--sage2);white-space:nowrap}
+.clarity-contact p{font-size:.92rem;color:#5b5f55}
+/* treatments */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card-img{aspect-ratio:16/10;background:linear-gradient(140deg,#d9c9a8,#7d8f7c 60%,#33443a);overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:1.45rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card h3{font-size:1.38rem}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.card a{font-weight:800;color:var(--gold);font-size:.93rem}
+.card a:hover{text-decoration:underline}
+.tag{align-self:flex-start;background:#f1e8d6;color:#8a6530;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px}
+/* why */
+.why{background:linear-gradient(180deg,#f3efe4,var(--cream))}
+.why-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:3rem;align-items:center}
+.why-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/4.4;box-shadow:var(--shadow);background:linear-gradient(160deg,#e5d8bd,#5f7161)}
+.why-img img{width:100%;height:100%;object-fit:cover}
+.feature{display:flex;gap:1rem;padding:1.05rem 0;border-bottom:1px solid var(--line)}
+.feature:last-child{border-bottom:0}
+.f-icon{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:#ece2cd;color:var(--sage2);font-size:1.15rem}
+.feature h3{font-size:1.16rem;font-family:'Inter',sans-serif;font-weight:700}
+.feature p{color:var(--muted);font-size:.95rem}
+.doctor{margin-top:1.4rem;background:var(--sage2);color:#fff;border-radius:18px;padding:1.25rem 1.4rem}
+.doctor strong{font-family:'Fraunces',serif;font-size:1.2rem;display:block}
+.doctor span{color:#d7ded4;font-size:.92rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem}
+.step-num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--sage2);color:var(--gold2);font-family:'Fraunces',serif;font-size:1.3rem;margin-bottom:1rem}
+.step h3{font-size:1.3rem;margin-bottom:.45rem}
+.step p{color:var(--muted);font-size:.96rem}
+/* reviews */
+.reviews{background:var(--sage2);color:#fff}
+.reviews .sec-head p{color:#cfd8cc}
+.sample-note{display:inline-block;background:rgba(217,183,124,.18);border:1px solid rgba(217,183,124,.55);color:var(--gold2);border-radius:999px;padding:.35rem .9rem;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:1rem}
+.review{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:1.7rem}
+.review p{color:#e8ede5;margin:.8rem 0 1.1rem}
+.review footer{display:flex;justify-content:space-between;gap:1rem;font-size:.88rem;color:#c3cec0}
+.review footer b{color:#fff}
+.sample-tag{font-size:.68rem;font-weight:800;letter-spacing:.14em;border:1px solid rgba(255,255,255,.35);padding:.18rem .55rem;border-radius:999px}
+/* booking */
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.book-info h2{font-size:clamp(2rem,4vw,2.8rem);margin:.7rem 0 .9rem}
+.book-info>p{color:var(--muted);margin-bottom:1.6rem}
+.contact-line{display:flex;gap:.9rem;padding:.95rem 0;border-top:1px solid var(--line);align-items:flex-start}
+.contact-line .f-icon{width:40px;height:40px}
+.contact-line small{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;font-weight:800;color:var(--muted)}
+.contact-line a,.contact-line strong{font-weight:700;font-size:1.02rem;word-break:break-word}
+form{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:2rem;box-shadow:var(--shadow)}
+form h3{font-size:1.55rem;margin-bottom:.35rem}
+form>p{color:var(--muted);font-size:.94rem;margin-bottom:1.4rem}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field.full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:700}
+input,select,textarea{font:inherit;font-size:.97rem;padding:.82rem .95rem;border:1.5px solid #ddd2bd;border-radius:13px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(185,138,74,.25);border-color:var(--gold)}
+textarea{resize:vertical;min-height:96px}
+form .btn{width:100%;margin-top:1.2rem;padding:1.05rem}
+.form-note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:.85rem}
+.error{display:none;background:#fdf0ec;border:1px solid #efc4b4;color:#8c3b22;border-radius:13px;padding:.85rem 1rem;font-size:.92rem;margin-top:1rem}
+.success{display:none;background:#eef4ec;border:1px solid #bcd2b6;color:#2e4a33;border-radius:16px;padding:1.2rem 1.3rem;margin-top:1rem}
+.success strong{display:block;font-size:1.05rem;margin-bottom:.3rem}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.faq-item{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;font:inherit;font-weight:700;text-align:left;padding:1.15rem 1.35rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq-q span:last-child{color:var(--gold);font-size:1.3rem;flex:none;transition:.25s}
+.faq-a{display:none;padding:0 1.35rem 1.25rem;color:var(--muted)}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+/* footer */
+footer.site{background:#232b25;color:#cfd8cc;padding:3.6rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.4rem;margin-bottom:2.4rem}
+footer.site h3{color:#fff;font-size:1.25rem;margin-bottom:.8rem}
+footer.site a:hover{color:var(--gold2)}
+.foot-links{display:flex;flex-direction:column;gap:.5rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.86rem;color:#9fb0a0}
+.demo-note{background:rgba(217,183,124,.14);border:1px dashed rgba(217,183,124,.6);color:#e8d9b8;border-radius:14px;padding:.9rem 1.1rem;font-size:.87rem;margin-bottom:2rem}
+/* sticky mobile */
+.sticky-bar{display:none}
+@media(max-width:920px){
+  .links{display:none}
+  .hero-grid,.why-grid,.book-grid,.clarity-card{grid-template-columns:1fr}
+  .grid3,.steps{grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .trust-item+.trust-item{border-left:0}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero{padding-top:2.8rem}
+  .hero-visual{max-width:520px}
+}
+@media(max-width:600px){
+  body{padding-bottom:76px}
+  section{padding:3.4rem 0}
+  .topbar .wrap{justify-content:center;text-align:center}
+  .topbar .addr{display:none}
+  .nav-cta .btn-outline{display:none}
+  .grid3,.steps,.f-grid,.foot-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.55rem}
+  .hero-ctas .btn{flex:1}
+  .float-card{left:.8rem;right:.8rem;max-width:none;bottom:.8rem}
+  .badge{right:.8rem}
+  .clarity-copy,.clarity-contact,form{padding:1.5rem 1.25rem}
+  .sticky-bar{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,253,249,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:.65rem .8rem calc(.65rem + env(safe-area-inset-bottom))}
+  .sticky-bar .btn{padding:.9rem .6rem;font-size:.98rem}
+  .logo strong{font-size:1.05rem;white-space:nowrap}.logo span{font-size:.58rem;white-space:nowrap}.mark{width:40px;height:40px}.nav-cta .btn{padding:.65rem .95rem;font-size:.88rem;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span class="addr">📍 90 Hagley Road, Birmingham B16 8LU</span>
+  <span>★ <b>4.9</b> from 148 reviews</span>
+  <a href="tel:+441217140035">☎ 0121 714 0035</a>
+</div></div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><span class="mark">F</span><span><strong>Face Studio</strong><span>Clinic · Birmingham</span></span></a>
+  <nav class="links">
+    <a href="#treatments">Treatments</a><a href="#why">Why Us</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn btn-outline" href="tel:+441217140035">0121 714 0035</a>
+    <a class="btn btn-gold" href="#book">Book Consultation</a>
+  </div>
+</div></header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Facial Aesthetics · Smile · Head Spa</span>
+    <h1>Look refreshed.<br>Smile with <em>confidence.</em></h1>
+    <p class="lead">At Face Studio Clinic on Hagley Road, Birmingham, facial aesthetics, advanced smile treatments and Japanese head spa come together under one calm, clinician-led roof — with honest advice and natural-looking results.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#book">Book a Consultation →</a>
+      <a class="btn btn-outline" href="tel:+441217140035">☎ Call 0121 714 0035</a>
+    </div>
+    <div class="hero-points">
+      <span>Consultation first</span><span>Natural results</span><span>One clear booking number</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1200&auto=format&fit=crop" alt="Relaxing facial treatment at a premium clinic" onerror="this.remove()"></div>
+    <div class="badge">Hagley Road, Birmingham</div>
+    <div class="float-card">
+      <div class="stars">★★★★★</div>
+      <strong>4.9 rated · 148 reviews</strong>
+      <p>Patients rate the clinic highly for gentle care, clear explanations and results that still look like <em>you</em>.</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- TRUST BAR -->
+<div class="trust"><div class="wrap trust-grid">
+  <div class="trust-item"><strong>4.9 ★</strong><span>Average rating · 148 reviews</span></div>
+  <div class="trust-item"><strong>Clinician-Led</strong><span>Co-founded by Dr Nabila Shamsan Azim</span></div>
+  <div class="trust-item"><strong>Face + Smile</strong><span>Aesthetics and dental in one clinic</span></div>
+  <div class="trust-item"><strong>Easy Booking</strong><span>Call 0121 714 0035 or book online</span></div>
+</div></div>
+
+<!-- CLARITY -->
+<div class="wrap clarity">
+  <div class="clarity-card">
+    <div class="clarity-copy">
+      <span class="eyebrow">No confusion, just clarity</span>
+      <h2>One number. One simple way to book.</h2>
+      <p>No hunting through pages or guessing which number to dial. Save our number, tap to call, or send a consultation request below — and we will confirm your appointment and opening hours directly with you, so there is never any doubt about when to arrive.</p>
+    </div>
+    <div class="clarity-contact">
+      <small>Call the clinic</small>
+      <a class="big-phone" href="tel:+441217140035">0121 714 0035</a>
+      <p>90 Hagley Road, Birmingham B16 8LU<br><a href="mailto:info@facestudioclinic.com"><b>info@facestudioclinic.com</b></a></p>
+    </div>
+  </div>
+</div>
+
+<!-- TREATMENTS -->
+<section id="treatments"><div class="wrap">
+  <div class="sec-head center">
+    <span class="eyebrow">Treatments</span>
+    <h2>Face, smile &amp; scalp — cared for together</h2>
+    <p>Every treatment starts with a consultation, so your plan is built around your features, your goals and your budget — never a one-size-fits-all package.</p>
+  </div>
+  <div class="grid3">
+    <article class="card">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?q=80&w=900&auto=format&fit=crop" alt="Facial aesthetics treatment" loading="lazy" onerror="this.remove()"></div>
+      <div class="card-body"><span class="tag">Face</span><h3>Facial Aesthetics</h3><p>Subtle, clinician-led treatments to soften lines, restore balance and refresh tired-looking skin — designed to enhance, never to change who you are.</p><a href="#book" data-treatment="Facial Aesthetics">Book a consultation →</a></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?q=80&w=900&auto=format&fit=crop" alt="Lip and dermal filler treatment" loading="lazy" onerror="this.remove()"></div>
+      <div class="card-body"><span class="tag">Face</span><h3>Lip &amp; Dermal Fillers</h3><p>Hydrated, defined lips and restored facial volume with careful, conservative placement. We start small, review together, and only add more if you want it.</p><a href="#book" data-treatment="Lip & Dermal Fillers">Book a consultation →</a></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=900&auto=format&fit=crop" alt="Smile treatment at the clinic" loading="lazy" onerror="this.remove()"></div>
+      <div class="card-body"><span class="tag">Smile</span><h3>Composite Bonding &amp; Veneers</h3><p>Repair chips, close small gaps and reshape your smile — often in a single visit, with a finish matched carefully to your natural teeth.</p><a href="#book" data-treatment="Composite Bonding & Veneers">Book a consultation →</a></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=900&auto=format&fit=crop" alt="Invisalign clear aligner consultation" loading="lazy" onerror="this.remove()"></div>
+      <div class="card-body"><span class="tag">Smile</span><h3>Invisalign® Clear Aligners</h3><p>Straighten your teeth discreetly with removable clear aligners, planned digitally so you can see the journey before you begin.</p><a href="#book" data-treatment="Invisalign">Book a consultation →</a></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?q=80&w=900&auto=format&fit=crop" alt="Bright confident smile after teeth whitening" loading="lazy" onerror="this.remove()"></div>
+      <div class="card-body"><span class="tag">Smile</span><h3>Teeth Whitening</h3><p>A brighter, fresher smile with professional whitening that protects your enamel — ideal before weddings, events and photos.</p><a href="#book" data-treatment="Teeth Whitening">Book a consultation →</a></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=900&auto=format&fit=crop" alt="Japanese head spa ritual" loading="lazy" onerror="this.remove()"></div>
+      <div class="card-body"><span class="tag">Relax</span><h3>Japanese Head Spa</h3><p>A deeply relaxing scalp ritual with massage, steam and nourishing care — for healthier hair, a calmer mind and a proper reset.</p><a href="#book" data-treatment="Japanese Head Spa">Book a consultation →</a></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- WHY -->
+<section class="why" id="why"><div class="wrap why-grid">
+  <div class="why-img"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=1000&auto=format&fit=crop" alt="Calm, elegant clinic interior" loading="lazy" onerror="this.remove()"></div>
+  <div>
+    <span class="eyebrow">Why Face Studio Clinic</span>
+    <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:.7rem 0 .6rem">Expert care, without the hard sell</h2>
+    <p style="color:var(--muted)">A beautiful result starts with being listened to. Here is what patients value most about the clinic:</p>
+    <div class="feature"><div class="f-icon">✦</div><div><h3>Clinician-led, consultation-first</h3><p>Your treatment is planned by qualified clinicians who explain every option, cost and aftercare step before you decide.</p></div></div>
+    <div class="feature"><div class="f-icon">◎</div><div><h3>Natural, balanced results</h3><p>Face and smile are assessed together, so fillers, bonding or whitening all work in harmony with your features.</p></div></div>
+    <div class="feature"><div class="f-icon">♡</div><div><h3>Calm, welcoming space</h3><p>An elegant clinic on Hagley Road where appointments feel unhurried — including our signature Japanese head spa.</p></div></div>
+    <div class="feature"><div class="f-icon">☎</div><div><h3>Clear contact, confirmed times</h3><p>One phone number, one email, and appointment times confirmed with you directly. No guesswork, ever.</p></div></div>
+    <div class="doctor"><strong>Dr Nabila Shamsan Azim</strong><span>Co-founder, Face Studio Clinic — leading a team focused on safe treatment, honest advice and results that still look like you.</span></div>
+  </div>
+</div></section>
+
+<!-- STEPS -->
+<section><div class="wrap">
+  <div class="sec-head center"><span class="eyebrow">Your Visit</span><h2>Simple from first call to final review</h2></div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h3>Book your consultation</h3><p>Call <a href="tel:+441217140035"><b>0121 714 0035</b></a> or send the form below. We confirm your date, time and anything to bring — clearly, in writing.</p></div>
+    <div class="step"><div class="step-num">2</div><h3>Personal treatment plan</h3><p>Meet your clinician, talk through your goals, and receive an honest plan with transparent pricing. No pressure to proceed on the day.</p></div>
+    <div class="step"><div class="step-num">3</div><h3>Treatment &amp; aftercare</h3><p>Relax through your treatment, leave with clear aftercare guidance, and return for a review so your result settles beautifully.</p></div>
+  </div>
+</div></section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews"><div class="wrap">
+  <div class="sec-head center">
+    <span class="eyebrow">Patient Reviews</span>
+    <h2>Rated 4.9 from 148 reviews</h2>
+    <p>Real ratings, shown proudly. The words below are illustrative examples of the kind of feedback the clinic receives.</p>
+    <span class="sample-note">Sample reviews — for demo purposes</span>
+  </div>
+  <div class="grid3">
+    <article class="review"><div class="stars">★★★★★</div><p>“I was nervous about lip filler looking ‘done’, but the result is so natural. Everything was explained clearly and I never felt rushed.”</p><footer><b>Sample Patient</b><span class="sample-tag">SAMPLE</span></footer></article>
+    <article class="review"><div class="stars">★★★★★</div><p>“Composite bonding completely changed my smile in one visit. Booking was easy and my appointment time was confirmed straight away.”</p><footer><b>Sample Patient</b><span class="sample-tag">SAMPLE</span></footer></article>
+    <article class="review"><div class="stars">★★★★★</div><p>“The Japanese head spa is the most relaxing treatment I have ever had. Beautiful clinic, kind team, and my hair feels amazing.”</p><footer><b>Sample Patient</b><span class="sample-tag">SAMPLE</span></footer></article>
+  </div>
+</div></section>
+
+<!-- BOOKING -->
+<section id="book"><div class="wrap book-grid">
+  <div class="book-info" id="contact">
+    <span class="eyebrow">Book a Consultation</span>
+    <h2>Start with a conversation</h2>
+    <p>Tell us what you are interested in and your preferred time. We will confirm your appointment and the clinic's opening hours with you directly — so your visit is clear from the start.</p>
+    <div class="contact-line"><div class="f-icon">☎</div><div><small>Call us</small><a href="tel:+441217140035">0121 714 0035</a></div></div>
+    <div class="contact-line"><div class="f-icon">✉</div><div><small>Email</small><a href="mailto:info@facestudioclinic.com">info@facestudioclinic.com</a></div></div>
+    <div class="contact-line"><div class="f-icon">📍</div><div><small>Visit us</small><strong>90 Hagley Road, Birmingham B16 8LU</strong></div></div>
+    <div class="contact-line"><div class="f-icon">★</div><div><small>Patient rating</small><strong>4.9 · 148 reviews</strong></div></div>
+  </div>
+
+  <form id="bookingForm" novalidate>
+    <h3>Request your consultation</h3>
+    <p>Complete the form and we will be in touch to confirm. Prefer to talk? Call <a href="tel:+441217140035"><b>0121 714 0035</b></a>.</p>
+    <div class="f-grid">
+      <div class="field"><label for="name">Full name *</label><input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required></div>
+      <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" placeholder="07xxx xxx xxx" autocomplete="tel" required></div>
+      <div class="field full"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.co.uk" autocomplete="email"></div>
+      <div class="field full"><label for="treatment">Treatment of interest *</label>
+        <select id="treatment" name="treatment" required>
+          <option value="">Please choose…</option>
+          <option>Facial Aesthetics</option><option>Lip &amp; Dermal Fillers</option>
+          <option>Composite Bonding &amp; Veneers</option><option>Invisalign</option>
+          <option>Teeth Whitening</option><option>Japanese Head Spa</option>
+          <option>Not sure — please advise me</option>
+        </select></div>
+      <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date"></div>
+      <div class="field"><label for="time">Preferred time</label>
+        <select id="time" name="time"><option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+      <div class="field full"><label for="message">Anything we should know?</label><textarea id="message" name="message" placeholder="Your goals, questions, or previous treatments…"></textarea></div>
+    </div>
+    <div class="error" id="formError" role="alert"></div>
+    <div class="success" id="formSuccess" role="status"></div>
+    <button class="btn btn-gold" type="submit">Request My Consultation →</button>
+    <p class="form-note">Demo form — no details are sent or stored. On the live site, requests go straight to the clinic inbox.</p>
+  </form>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head center"><span class="eyebrow">Questions</span><h2>Before you book</h2></div>
+  <div class="faq">
+    <div class="faq-item"><button class="faq-q" type="button"><span>How do I book, and will my time be confirmed?</span><span>+</span></button><div class="faq-a">Call <b>0121 714 0035</b>, email <b>info@facestudioclinic.com</b>, or send the consultation form above. The clinic confirms your appointment date, time and opening hours with you directly, so there is never any confusion about when to arrive.</div></div>
+    <div class="faq-item"><button class="faq-q" type="button"><span>Do I need a consultation before treatment?</span><span>+</span></button><div class="faq-a">Yes — every treatment at Face Studio Clinic begins with a consultation. Your clinician will assess your face or smile, discuss your goals, explain suitable options and give transparent pricing before you decide anything.</div></div>
+    <div class="faq-item"><button class="faq-q" type="button"><span>Will my results look natural?</span><span>+</span></button><div class="faq-a">That is the clinic's philosophy. Treatments such as lip and dermal fillers are placed conservatively and reviewed with you, so the result refreshes your features rather than changing them.</div></div>
+    <div class="faq-item"><button class="faq-q" type="button"><span>Can I combine face and smile treatments?</span><span>+</span></button><div class="faq-a">Absolutely. Because aesthetics and dental treatments sit under one roof, your plan can combine, for example, teeth whitening or composite bonding with facial treatments — sequenced safely by your clinician.</div></div>
+    <div class="faq-item"><button class="faq-q" type="button"><span>Where is the clinic?</span><span>+</span></button><div class="faq-a">Face Studio Clinic, 90 Hagley Road, Birmingham B16 8LU. If you are unsure about parking or your arrival time, call 0121 714 0035 and the team will guide you.</div></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="demo-note"><b>Demo preview:</b> This is a concept homepage created to show a clearer, more elegant online experience for Face Studio Clinic. Contact details are the clinic's real details; sample reviews are labelled and the booking form does not send data.</div>
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#top" style="color:#fff"><span class="mark">F</span><span><strong>Face Studio</strong><span style="color:#9fb0a0">Clinic · Birmingham</span></span></a>
+      <p style="margin-top:1rem;max-width:22rem">Facial aesthetics, smile treatments and Japanese head spa — clinician-led care on Hagley Road, rated 4.9 from 148 reviews.</p>
+    </div>
+    <div><h3>Treatments</h3><div class="foot-links">
+      <a href="#treatments">Facial Aesthetics</a><a href="#treatments">Lip &amp; Dermal Fillers</a><a href="#treatments">Composite Bonding &amp; Veneers</a><a href="#treatments">Invisalign®</a><a href="#treatments">Teeth Whitening</a><a href="#treatments">Japanese Head Spa</a>
+    </div></div>
+    <div><h3>Contact</h3><div class="foot-links">
+      <span>90 Hagley Road<br>Birmingham B16 8LU</span>
+      <a href="tel:+441217140035"><b>0121 714 0035</b></a>
+      <a href="mailto:info@facestudioclinic.com">info@facestudioclinic.com</a>
+      <a href="#book">Book a Consultation →</a>
+    </div></div>
+  </div>
+  <div class="foot-bottom"><span>© Face Studio Clinic, Birmingham. Demo concept — not the live website.</span><span>Co-founded by Dr Nabila Shamsan Azim</span></div>
+</div></footer>
+
+<div class="sticky-bar">
+  <a class="btn btn-dark" href="tel:+441217140035">☎ Call Now</a>
+  <a class="btn btn-gold" href="#book">Book Consultation</a>
+</div>
+
+<script>
+// Treatment cards pre-fill the booking form
+document.querySelectorAll('[data-treatment]').forEach(function(link){
+  link.addEventListener('click',function(){
+    var sel=document.getElementById('treatment');
+    for(var i=0;i<sel.options.length;i++){
+      if(sel.options[i].text===link.getAttribute('data-treatment')){sel.selectedIndex=i;break;}
+    }
+  });
+});
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var item=btn.parentElement, wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open')});
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+// Booking form (demo: validates and confirms on-screen, sends nothing)
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('name').value.trim();
+  var phone=document.getElementById('phone').value.trim();
+  var email=document.getElementById('email').value.trim();
+  var treatment=document.getElementById('treatment').value;
+  var date=document.getElementById('date').value;
+  var time=document.getElementById('time').value;
+  var err=document.getElementById('formError'), ok=document.getElementById('formSuccess');
+  err.style.display='none'; ok.style.display='none';
+  var problems=[];
+  if(!name)problems.push('your name');
+  if(phone.replace(/\D/g,'').length<10)problems.push('a valid phone number');
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))problems.push('a valid email address');
+  if(!treatment)problems.push('a treatment of interest');
+  if(problems.length){
+    err.textContent='Please add '+problems.join(', ')+' so the clinic can confirm your consultation.';
+    err.style.display='block'; err.scrollIntoView({behavior:'smooth',block:'center'}); return;
+  }
+  var when=date?(' for '+new Date(date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(time?(' ('+time.toLowerCase()+')'):'')):'';
+  ok.innerHTML='<strong>Thank you, '+name.split(' ')[0]+' — request received ✓</strong>'+
+    'Your '+treatment+' consultation request'+when+' is ready. In this demo nothing was sent; on the live site the clinic would confirm by phone on '+phone+'. Need us sooner? Call <a href="tel:+441217140035"><b>0121 714 0035</b></a>.';
+  ok.style.display='block'; ok.scrollIntoView({behavior:'smooth',block:'center'});
+  this.querySelector('button[type=submit]').textContent='Request Sent ✓';
+});
+</script>
+</body>
+</html>

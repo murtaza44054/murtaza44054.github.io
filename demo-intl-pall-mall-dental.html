@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pall Mall Dental Clinic, Liverpool — Cosmetic Dentistry, Implants &amp; Invisalign</title>
+<meta name="description" content="Pall Mall Dental Clinic, 42 Pall Mall, Liverpool L3 6AL. Cosmetic dentistry, dental implants, Invisalign, smile makeovers, routine dentistry and membership plans. Call 0151 258 1968.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b2b33; --ink2:#123f49; --teal:#0e7c7b; --teal-dark:#0a5f5e; --mint:#e7f4f1;
+  --gold:#c9a35c; --gold-soft:#f3e8d2; --cream:#fbf8f2; --white:#fff; --muted:#5b6f74;
+  --line:#dde8e4; --radius:20px; --shadow:0 24px 60px rgba(11,43,51,.16);
+  --shadow-sm:0 10px 30px rgba(11,43,51,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.12;font-weight:600;letter-spacing:-.01em}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dark)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--gold);border-radius:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:700;font-size:.98rem;border:2px solid transparent;cursor:pointer;transition:.25s;font-family:inherit}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 14px 30px rgba(14,124,123,.32)}
+.btn-primary:hover{background:var(--teal-dark);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:rgba(11,43,51,.25);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-dark);background:#fff}
+.btn-gold{background:var(--gold);color:#2b1f08}
+.btn-gold:hover{filter:brightness(1.06);transform:translateY(-2px)}
+section{padding:5.2rem 0}
+.sec-head{max-width:720px;margin-bottom:2.6rem}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3rem);margin:.7rem 0 .8rem}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Demo banner */
+.demo-banner{background:var(--ink);color:#cfe6e0;text-align:center;font-size:.82rem;padding:.55rem 1rem}
+.demo-banner strong{color:#fff}
+
+/* Header */
+header{position:sticky;top:0;z-index:60;background:rgba(251,248,242,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.25s}
+header.scrolled{border-color:var(--line);box-shadow:0 8px 30px rgba(11,43,51,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{display:flex;align-items:center;gap:.75rem}
+.logo-mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,var(--teal),var(--ink2));display:grid;place-items:center;color:#fff;flex:none;box-shadow:var(--shadow-sm)}
+.logo-text{line-height:1.15}
+.logo-text b{font-family:'Fraunces',Georgia,serif;font-size:1.18rem;display:block}
+.logo-text span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.nav-links{display:flex;gap:1.9rem;font-weight:600;font-size:.95rem}
+.nav-links a:hover{color:var(--teal-dark)}
+.nav-cta{display:flex;align-items:center;gap:1rem}
+.nav-phone{font-weight:800;display:flex;align-items:center;gap:.45rem;white-space:nowrap}
+.nav-phone:hover{color:var(--teal-dark)}
+.nav .btn{padding:.7rem 1.3rem}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:.5rem;color:var(--ink)}
+.mobile-menu{display:none;padding:0 0 1.2rem}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:.75rem .2rem;font-weight:700;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{width:100%;margin-top:1rem}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:4.2rem 0 5rem;background:
+  radial-gradient(700px 420px at 88% -10%,rgba(201,163,92,.28),transparent 60%),
+  radial-gradient(800px 520px at -10% 110%,rgba(14,124,123,.20),transparent 60%),var(--cream)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.2rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.3rem);margin:1rem 0 1.1rem}
+.hero h1 em{font-style:italic;color:var(--teal-dark)}
+.hero p.lead{font-size:1.16rem;color:var(--muted);max-width:34rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin:2rem 0 1.6rem}
+.hero-points{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-size:.93rem;font-weight:600;color:var(--ink2)}
+.hero-points span{display:inline-flex;align-items:center;gap:.45rem}
+.tick{color:var(--teal);flex:none}
+.hero-media{position:relative}
+.hero-img{border-radius:28px;overflow:hidden;aspect-ratio:4/4.6;box-shadow:var(--shadow);position:relative;
+  background:linear-gradient(160deg,#15908d,#0b2b33 70%)}
+.hero-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1}
+.fallback-art{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.20)}
+.fallback-art::before,.fallback-art::after{content:"";position:absolute;border:1.5px solid rgba(255,255,255,.18);border-radius:50%}
+.fallback-art::before{width:420px;height:420px}
+.fallback-art::after{width:300px;height:300px}
+.avatar-fallback{width:100%;height:100%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.85rem}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,43,51,.45))}
+.rating-card{position:absolute;left:-1.4rem;bottom:2rem;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:1.05rem 1.25rem;display:flex;gap:1rem;align-items:center;z-index:2;max-width:calc(100% - 1rem)}
+.rating-num{font-family:'Fraunces',Georgia,serif;font-size:2.2rem;font-weight:700;line-height:1;color:var(--ink)}
+.stars{color:var(--gold);letter-spacing:.12em;font-size:1rem;line-height:1.2}
+.rating-card small{color:var(--muted);font-weight:600;display:block}
+.principal-chip{position:absolute;top:1.4rem;right:-.8rem;background:rgba(255,255,255,.96);border-radius:16px;box-shadow:var(--shadow-sm);padding:.8rem 1.05rem;z-index:2;display:flex;gap:.7rem;align-items:center}
+.principal-chip .avatar{position:relative;width:42px;height:42px;border-radius:50%;overflow:hidden;background:linear-gradient(140deg,var(--gold),var(--teal));flex:none}
+.principal-chip .avatar img{width:100%;height:100%;object-fit:cover}
+.principal-chip b{display:block;font-size:.92rem;line-height:1.25}
+.principal-chip span{font-size:.8rem;color:var(--muted);font-weight:600}
+
+/* Trust bar */
+.trust{background:var(--ink);color:#eaf4f1;padding:0}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{padding:1.7rem 1.4rem;text-align:center;border-left:1px solid rgba(255,255,255,.12)}
+.trust-item:first-child{border-left:0}
+.trust-item b{font-family:'Fraunces',Georgia,serif;font-size:1.7rem;display:block;color:#fff;line-height:1.15}
+.trust-item span{font-size:.86rem;color:#a9c6c0;font-weight:600}
+
+/* Services */
+.services{background:#fff}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.svc{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:1.9rem;transition:.3s;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow-sm);border-color:#c4ddd6;background:#fff}
+.svc-icon{width:56px;height:56px;border-radius:16px;background:var(--mint);color:var(--teal-dark);display:grid;place-items:center;margin-bottom:1.15rem}
+.svc h3{font-size:1.32rem;margin-bottom:.55rem}
+.svc p{color:var(--muted);font-size:.96rem;flex:1}
+.svc a.book-link{margin-top:1.15rem;font-weight:800;color:var(--teal-dark);display:inline-flex;gap:.4rem;align-items:center;font-size:.94rem}
+.svc a.book-link:hover{gap:.65rem}
+.svc a.book-link{transition:gap .2s}
+
+/* Why choose */
+.why-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:3.4rem;align-items:center}
+.why-media{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3.4;box-shadow:var(--shadow);
+  background:linear-gradient(150deg,#0e7c7b,#0b2b33 75%)}
+.why-media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1}
+.why-media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(200deg,transparent 50%,rgba(11,43,51,.55))}
+.why-caption{position:absolute;z-index:3;left:1.4rem;right:1.4rem;bottom:1.3rem;z-index:2;color:#fff}
+.why-caption b{font-family:'Fraunces',Georgia,serif;font-size:1.25rem;display:block}
+.why-caption span{font-size:.9rem;color:#d8ebe6}
+.check-list{list-style:none;display:grid;gap:1.15rem;margin-top:1.6rem}
+.check-list li{display:flex;gap:.95rem}
+.check-badge{width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--teal-dark);display:grid;place-items:center;flex:none;margin-top:.1rem}
+.check-list b{display:block;font-size:1.02rem}
+.check-list p{color:var(--muted);font-size:.95rem}
+
+/* Journey */
+.journey{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#eaf4f1}
+.journey .sec-head h2{color:#fff}
+.journey .sec-head p{color:#a9c6c0}
+.journey .eyebrow{color:#8fd8d2}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:2rem}
+.step-num{font-family:'Fraunces',Georgia,serif;font-size:2.6rem;color:var(--gold);line-height:1;margin-bottom:1rem}
+.step h3{color:#fff;font-size:1.3rem;margin-bottom:.5rem}
+.step p{color:#bcd6d0;font-size:.96rem}
+
+/* Reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.rev{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.9rem;position:relative}
+.sample-tag{position:absolute;top:1.15rem;right:1.15rem;background:var(--gold-soft);color:#7a5a1e;font-size:.68rem;font-weight:800;letter-spacing:.1em;padding:.28rem .6rem;border-radius:999px}
+.rev .stars{font-size:1.05rem;margin-bottom:.9rem}
+.rev p{color:var(--ink2);font-size:1rem}
+.rev footer{margin-top:1.2rem;color:var(--muted);font-size:.88rem;font-weight:600}
+.rev-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:1.6rem}
+
+/* Membership strip */
+.member{background:linear-gradient(120deg,var(--teal-dark),var(--teal));border-radius:28px;padding:2.8rem;color:#fff;display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center;box-shadow:var(--shadow)}
+.member h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:.6rem}
+.member p{color:#d3ede8;max-width:36rem}
+.member .btn{justify-self:end}
+
+/* Booking */
+.booking{background:#fff}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.2rem;align-items:start}
+.contact-card{background:var(--ink);color:#eaf4f1;border-radius:24px;padding:2.2rem;box-shadow:var(--shadow)}
+.contact-card h3{color:#fff;font-size:1.5rem;margin-bottom:1.2rem}
+.contact-row{display:flex;gap:.9rem;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.12);align-items:flex-start}
+.contact-row:last-of-type{border-bottom:0}
+.contact-row svg{flex:none;color:var(--gold);margin-top:.2rem}
+.contact-row b{display:block;color:#fff;font-size:.95rem}
+.contact-row span,.contact-row a{color:#bcd6d0;font-size:.95rem}
+.contact-row a:hover{color:#fff;text-decoration:underline}
+form.book-form{background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:2.2rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.9rem}
+.field input,.field select,.field textarea{font-family:inherit;font-size:1rem;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,124,123,.16)}
+.field .err{color:#b3261e;font-size:.83rem;font-weight:600;display:none}
+.field.invalid input,.field.invalid select{border-color:#b3261e}
+.field.invalid .err{display:block}
+.consent{flex-direction:row;align-items:flex-start;gap:.6rem;font-size:.9rem;color:var(--muted)}
+.consent input{width:auto;margin-top:.25rem;accent-color:var(--teal)}
+form .btn{width:100%;margin-top:.4rem}
+.form-note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:.9rem}
+.success{display:none;background:var(--mint);border:1.5px solid #b7ded2;border-radius:24px;padding:2.6rem 2.2rem;text-align:center}
+.success.show{display:block}
+.success .big-tick{width:70px;height:70px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin:0 auto 1.2rem}
+.success h3{font-size:1.6rem;margin-bottom:.6rem}
+.success p{color:var(--ink2)}
+.success .btn{margin-top:1.4rem}
+
+/* FAQ */
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:.9rem}
+.faq{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq button{width:100%;background:none;border:0;font-family:inherit;font-size:1.02rem;font-weight:700;color:var(--ink);text-align:left;padding:1.2rem 1.4rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq .chev{transition:.3s;color:var(--teal-dark);flex:none}
+.faq.open .chev{transform:rotate(180deg)}
+.faq .answer{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq .answer p{padding:0 1.4rem 1.3rem;color:var(--muted)}
+
+/* Footer */
+footer.site{background:var(--ink);color:#a9c6c0;padding:4rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.6rem;margin-bottom:2.6rem}
+.foot-grid h4{color:#fff;font-size:1rem;margin-bottom:1rem;font-family:'Inter',sans-serif}
+.foot-grid a{display:block;padding:.3rem 0}
+.foot-grid a:hover{color:#fff}
+.foot-brand p{max-width:22rem;font-size:.95rem;margin-top:1rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:1.5rem;font-size:.86rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between}
+
+/* Sticky mobile bar */
+.mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:.65rem .8rem calc(.65rem + env(safe-area-inset-bottom));gap:.7rem;box-shadow:0 -10px 30px rgba(11,43,51,.12)}
+.mobile-bar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem;border-radius:999px;font-weight:800;font-size:.98rem}
+.mobile-bar .call{border:2px solid var(--teal);color:var(--teal-dark)}
+.mobile-bar .book{background:var(--teal);color:#fff}
+
+@media(max-width:960px){
+  .nav-links,.nav-phone{display:none}
+  .burger{display:block}
+  .hero-grid,.why-grid,.book-grid{grid-template-columns:1fr}
+  .svc-grid,.steps,.rev-grid{grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .trust-item{border-top:1px solid rgba(255,255,255,.12)}
+  .member{grid-template-columns:1fr}
+  .member .btn{justify-self:start}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero-img{aspect-ratio:4/3.2}
+  .rating-card{left:1rem}
+  .principal-chip{right:1rem}
+}
+@media(max-width:620px){
+  section{padding:3.6rem 0}
+  .svc-grid,.steps,.rev-grid,.form-grid{grid-template-columns:1fr}
+  .nav .btn{display:none}
+  .mobile-bar{display:flex}
+  body{padding-bottom:76px}
+  .hero{padding-top:2.6rem}
+  .hero-ctas .btn{flex:1}
+  .foot-grid{grid-template-columns:1fr}
+  .member,form.book-form,.contact-card{padding:1.7rem}
+  .trust-item b{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-banner"><strong>Concept demo</strong> prepared for Pall Mall Dental Clinic — a preview of a redesigned homepage, not the clinic's live website.</div>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="#top" aria-label="Pall Mall Dental Clinic home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.5-1.6-3.4-2.3-5.2-1.7C4.6 4.5 3.6 6.6 4 9c.3 1.9 1.1 3.2 1.6 5 .4 1.6.7 3.4 1 5 .2 1.2 1.9 1.4 2.4.2.6-1.5 1-4.2 3-4.2s2.4 2.7 3 4.2c.5 1.2 2.2 1 2.4-.2.3-1.6.6-3.4 1-5 .5-1.8 1.3-3.1 1.6-5 .4-2.4-.6-4.5-2.8-5.2-1.8-.6-3.7.1-5.2 1.7z"/></svg>
+        </span>
+        <span class="logo-text"><b>Pall Mall</b><span>Dental Clinic · Liverpool</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Treatments</a>
+        <a href="#why">Why Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQs</a>
+        <a href="#book">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-phone" href="tel:+441512581968">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+          0151 258 1968
+        </a>
+        <a class="btn btn-primary" href="#book">Book Consultation</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="#services">Treatments</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQs</a>
+      <a href="#book">Contact</a>
+      <a class="btn btn-primary" href="#book">Book Consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Liverpool City Centre Dentist</span>
+        <h1>A confident smile starts at <em>Pall Mall.</em></h1>
+        <p class="lead">Cosmetic dentistry, implants and Invisalign in the heart of Liverpool — calm, modern care led by principal dentist Dr Andrew Healy, with honest advice and treatment plans built around you.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#book">Book a Consultation
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="tel:+441512581968">Call 0151 258 1968</a>
+        </div>
+        <div class="hero-points">
+          <span><svg class="tick" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>New patients welcome</span>
+          <span><svg class="tick" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Membership plans available</span>
+          <span><svg class="tick" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>42 Pall Mall, L3 6AL</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="hero-img">
+          <span class="fallback-art" aria-hidden="true"><svg width="190" height="190" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.5-1.6-3.4-2.3-5.2-1.7C4.6 4.5 3.6 6.6 4 9c.3 1.9 1.1 3.2 1.6 5 .4 1.6.7 3.4 1 5 .2 1.2 1.9 1.4 2.4.2.6-1.5 1-4.2 3-4.2s2.4 2.7 3 4.2c.5 1.2 2.2 1 2.4-.2.3-1.6.6-3.4 1-5 .5-1.8 1.3-3.1 1.6-5 .4-2.4-.6-4.5-2.8-5.2-1.8-.6-3.7.1-5.2 1.7z"/></svg></span>
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1100&q=80" alt="Modern dental treatment at a calm, contemporary clinic" onerror="this.style.display='none'">
+        </div>
+        <div class="principal-chip">
+          <span class="avatar"><span class="avatar-fallback">AH</span><img style="position:absolute;inset:0" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=200&q=80" alt="" onerror="this.style.display='none'"></span>
+          <span><b>Dr Andrew Healy</b><span>Principal Dentist</span></span>
+        </div>
+        <div class="rating-card">
+          <span class="rating-num">5.0</span>
+          <span>
+            <span class="stars" aria-label="Rated 5 out of 5">★★★★★</span>
+            <small>from 693 patient reviews</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust">
+    <div class="wrap trust-grid">
+      <div class="trust-item"><b>5.0 ★</b><span>Average patient rating</span></div>
+      <div class="trust-item"><b>693</b><span>Patient reviews</span></div>
+      <div class="trust-item"><b>City Centre</b><span>42 Pall Mall, Liverpool L3 6AL</span></div>
+      <div class="trust-item"><b>Membership</b><span>Plans to spread the cost of care</span></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Our Treatments</span>
+        <h2>Everything your smile needs, under one roof</h2>
+        <p>From routine check-ups to complete smile transformations, every treatment starts with a relaxed consultation and a clear, honest plan — no pressure, no surprises.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg></div>
+          <h3>Cosmetic Dentistry</h3>
+          <p>Whitening, bonding and veneers to brighten, reshape and refine your smile — subtle, natural-looking results designed around your face.</p>
+          <a class="book-link" href="#book" data-service="Cosmetic Dentistry">Book this treatment <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="svc reveal">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-.7 4H8.7L8 3z"/><path d="M9 7l.6 3.2h4.8L15 7"/><path d="M9.6 10.2L10.2 14h3.6l.6-3.8"/><path d="M10.4 14l.8 6.2c.1.8 1.5.8 1.6 0l.8-6.2"/></svg></div>
+          <h3>Dental Implants</h3>
+          <p>A fixed, natural-feeling replacement for missing teeth, so you can eat, speak and smile with complete confidence again.</p>
+          <a class="book-link" href="#book" data-service="Dental Implants">Book this treatment <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="svc reveal">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c2.5 3.5 5.2 5 8 5s5.5-1.5 8-5"/><path d="M4 14c0-3 1.2-5 3-5h10c1.8 0 3 2 3 5"/><path d="M8 9v3M12 9v3.5M16 9v3"/></svg></div>
+          <h3>Invisalign® Clear Aligners</h3>
+          <p>Straighten your teeth discreetly with removable, near-invisible aligners — no wires, no food restrictions, fewer clinic visits.</p>
+          <a class="book-link" href="#book" data-service="Invisalign Clear Aligners">Book this treatment <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="svc reveal">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.5c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg></div>
+          <h3>Smile Makeovers</h3>
+          <p>A bespoke combination of treatments planned together to transform your smile — ideal before a wedding, event or a fresh start.</p>
+          <a class="book-link" href="#book" data-service="Smile Makeover">Book this treatment <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="svc reveal">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></div>
+          <h3>Routine Dentistry</h3>
+          <p>Check-ups, hygiene appointments, fillings and preventive care to keep your teeth and gums healthy for the long term.</p>
+          <a class="book-link" href="#book" data-service="Routine Check-up / Hygiene">Book this treatment <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="svc reveal">
+          <div class="svc-icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><path d="M7 15.5h4"/></svg></div>
+          <h3>Membership Plans</h3>
+          <p>Spread the cost of your routine care with a simple monthly plan, so looking after your smile fits comfortably into your budget.</p>
+          <a class="book-link" href="#book" data-service="Membership Plans">Ask about membership <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section id="why">
+    <div class="wrap why-grid">
+      <div class="why-media reveal">
+        <span class="fallback-art" aria-hidden="true"><svg width="190" height="190" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.5-1.6-3.4-2.3-5.2-1.7C4.6 4.5 3.6 6.6 4 9c.3 1.9 1.1 3.2 1.6 5 .4 1.6.7 3.4 1 5 .2 1.2 1.9 1.4 2.4.2.6-1.5 1-4.2 3-4.2s2.4 2.7 3 4.2c.5 1.2 2.2 1 2.4-.2.3-1.6.6-3.4 1-5 .5-1.8 1.3-3.1 1.6-5 .4-2.4-.6-4.5-2.8-5.2-1.8-.6-3.7.1-5.2 1.7z"/></svg></span>
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1100&q=80" alt="Dentist in a modern treatment room" onerror="this.style.display='none'">
+        <div class="why-caption">
+          <b>Principal-led care</b>
+          <span>Led by Dr Andrew Healy, principal dentist at Pall Mall Dental Clinic.</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Why Pall Mall Dental</span>
+        <h2 style="font-size:clamp(2rem,4.4vw,3rem);margin:.7rem 0 .8rem">Dentistry that feels calm, clear and personal</h2>
+        <p style="color:var(--muted)">Rated 5.0 across 693 patient reviews, our Liverpool city-centre clinic combines modern cosmetic dentistry with the unhurried, honest approach patients actually want.</p>
+        <ul class="check-list">
+          <li>
+            <span class="check-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div><b>Honest, no-pressure advice</b><p>Clear options and costs explained up front, so you can decide in your own time.</p></div>
+          </li>
+          <li>
+            <span class="check-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div><b>Cosmetic expertise</b><p>Implants, Invisalign® and smile makeovers planned around natural, balanced results.</p></div>
+          </li>
+          <li>
+            <span class="check-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div><b>Easy city-centre location</b><p>Find us at 42 Pall Mall, Liverpool L3 6AL — simple to reach for appointments around work.</p></div>
+          </li>
+          <li>
+            <span class="check-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div><b>Plans that fit your budget</b><p>Membership plans spread the cost of routine care into manageable monthly payments.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="journey">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="eyebrow">Your Smile Journey</span>
+        <h2>Three simple steps to your new smile</h2>
+        <p>No complicated process. Just a clear path from first consultation to final result.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3>Book a consultation</h3>
+          <p>Call us on 0151 258 1968 or request an appointment below. Tell us what you'd like to change about your smile — we'll listen first.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <h3>Get your personalised plan</h3>
+          <p>We assess your teeth, talk through your options and give you a clear treatment plan with honest costs and timescales.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <h3>Smile with confidence</h3>
+          <p>Relaxed treatment at your pace, with aftercare and membership options to keep your smile healthy long after you leave.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="eyebrow">Patient Reviews</span>
+        <h2>Rated 5.0 by 693 patients</h2>
+        <p>Our patients rate us 5.0 out of 5 across 693 reviews. The cards below are layout samples for this demo.</p>
+      </div>
+      <div class="rev-grid">
+        <article class="rev reveal">
+          <span class="sample-tag">SAMPLE</span>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>"Sample review placeholder — in the live website, this space would show a verified patient review about their treatment experience."</p>
+          <footer>Verified patient review · placeholder</footer>
+        </article>
+        <article class="rev reveal">
+          <span class="sample-tag">SAMPLE</span>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>"Sample review placeholder — in the live website, this space would show a verified patient review about their treatment experience."</p>
+          <footer>Verified patient review · placeholder</footer>
+        </article>
+        <article class="rev reveal">
+          <span class="sample-tag">SAMPLE</span>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>"Sample review placeholder — in the live website, this space would show a verified patient review about their treatment experience."</p>
+          <footer>Verified patient review · placeholder</footer>
+        </article>
+      </div>
+      <p class="rev-note">Sample layout only — no patient words have been invented for this demo. Live version would pull in real, verified reviews.</p>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="member reveal">
+        <div>
+          <h2>Look after your smile, monthly</h2>
+          <p>Our membership plans spread the cost of routine examinations and hygiene care across the year — one less thing to think about, and a healthier smile for it.</p>
+        </div>
+        <a class="btn btn-gold" href="#book" data-service="Membership Plans">Ask About Membership</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="book">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Book an Appointment</span>
+        <h2>Request your consultation</h2>
+        <p>Tell us a little about what you need and we'll be in touch to arrange a time that suits you. Prefer to talk? Call <a href="tel:+441512581968" style="font-weight:800;color:var(--teal-dark)">0151 258 1968</a>.</p>
+      </div>
+      <div class="book-grid">
+        <aside class="contact-card reveal">
+          <h3>Visit the clinic</h3>
+          <div class="contact-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><b>Pall Mall Dental Clinic</b><span>42 Pall Mall<br>Liverpool L3 6AL</span></div>
+          </div>
+          <div class="contact-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            <div><b>Call us</b><a href="tel:+441512581968">0151 258 1968</a></div>
+          </div>
+          <div class="contact-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <div><b>Email us</b><a href="mailto:info@pallmalldental.com">info@pallmalldental.com</a></div>
+          </div>
+          <div class="contact-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+            <div><b>Principal dentist</b><span>Dr Andrew Healy</span></div>
+          </div>
+        </aside>
+
+        <div class="reveal">
+          <form class="book-form" id="bookForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fName">Your name *</label>
+                <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Sarah Jones">
+                <span class="err">Please enter your name.</span>
+              </div>
+              <div class="field">
+                <label for="fPhone">Phone number *</label>
+                <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 07700 900123">
+                <span class="err">Please enter a valid phone number.</span>
+              </div>
+              <div class="field full">
+                <label for="fEmail">Email address</label>
+                <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.co.uk">
+                <span class="err">Please enter a valid email address.</span>
+              </div>
+              <div class="field">
+                <label for="fService">Treatment of interest *</label>
+                <select id="fService" name="service">
+                  <option value="">Select a treatment…</option>
+                  <option>Cosmetic Dentistry</option>
+                  <option>Dental Implants</option>
+                  <option>Invisalign Clear Aligners</option>
+                  <option>Smile Makeover</option>
+                  <option>Routine Check-up / Hygiene</option>
+                  <option>Membership Plans</option>
+                  <option>Not sure — advice please</option>
+                </select>
+                <span class="err">Please choose a treatment.</span>
+              </div>
+              <div class="field">
+                <label for="fTime">Preferred time</label>
+                <select id="fTime" name="time">
+                  <option value="">No preference</option>
+                  <option>Weekday morning</option>
+                  <option>Weekday afternoon</option>
+                  <option>Weekday evening</option>
+                  <option>Saturday</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="fMsg">Anything we should know?</label>
+                <textarea id="fMsg" name="message" rows="3" placeholder="Tell us briefly what you'd like help with…"></textarea>
+              </div>
+              <label class="field full consent">
+                <input type="checkbox" id="fConsent">
+                <span>I'm happy for Pall Mall Dental Clinic to contact me about my enquiry. *</span>
+              </label>
+              <div class="field full" id="consentErrWrap" style="display:none">
+                <span class="err" style="display:block">Please tick the box so we can contact you.</span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:1.2rem">Request My Consultation</button>
+            <p class="form-note">Demo form — submissions are not sent anywhere. In the live website this would email the clinic instantly.</p>
+          </form>
+
+          <div class="success" id="formSuccess" role="status" aria-live="polite">
+            <div class="big-tick">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h3 id="successTitle">Thank you!</h3>
+            <p id="successText">Your consultation request has been received. The team at Pall Mall Dental Clinic will be in touch shortly to arrange your appointment.</p>
+            <p style="margin-top:.7rem">Need us sooner? Call <a href="tel:+441512581968" style="font-weight:800;color:var(--teal-dark)">0151 258 1968</a>.</p>
+            <button class="btn btn-ghost" id="resetForm" type="button">Send another request</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="eyebrow">Common Questions</span>
+        <h2>Before you book</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq reveal">
+          <button type="button" aria-expanded="false">I'm a new patient — how do I get started?
+            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="answer"><p>Simply call us on 0151 258 1968 or request a consultation using the form above. We'll arrange an appointment at 42 Pall Mall, Liverpool L3 6AL, assess your teeth and talk through your options with no obligation.</p></div>
+        </div>
+        <div class="faq reveal">
+          <button type="button" aria-expanded="false">Am I suitable for Invisalign® clear aligners?
+            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="answer"><p>Many adults with mild to moderate crowding, gaps or misalignment are suitable. At your consultation we'll assess your teeth and bite, explain whether aligners are right for you, and give you an honest idea of timescales and cost before you commit to anything.</p></div>
+        </div>
+        <div class="faq reveal">
+          <button type="button" aria-expanded="false">What does a smile makeover involve?
+            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="answer"><p>A smile makeover is a personalised combination of treatments — which might include whitening, bonding, veneers, aligners or implants — planned together to achieve the result you want. We design the plan around your goals, budget and timeline.</p></div>
+        </div>
+        <div class="faq reveal">
+          <button type="button" aria-expanded="false">How do membership plans work?
+            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="answer"><p>Membership spreads the cost of your routine examinations and hygiene care into simple monthly payments, helping you stay on top of your oral health without larger one-off bills. Ask our team which plan suits you best.</p></div>
+        </div>
+        <div class="faq reveal">
+          <button type="button" aria-expanded="false">Where is the clinic and how do I contact you?
+            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="answer"><p>You'll find us at 42 Pall Mall, Liverpool L3 6AL, in the city centre. Call 0151 258 1968 or email <a href="mailto:info@pallmalldental.com" style="font-weight:700;color:var(--teal-dark)">info@pallmalldental.com</a> and we'll be happy to help.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.5-1.6-3.4-2.3-5.2-1.7C4.6 4.5 3.6 6.6 4 9c.3 1.9 1.1 3.2 1.6 5 .4 1.6.7 3.4 1 5 .2 1.2 1.9 1.4 2.4.2.6-1.5 1-4.2 3-4.2s2.4 2.7 3 4.2c.5 1.2 2.2 1 2.4-.2.3-1.6.6-3.4 1-5 .5-1.8 1.3-3.1 1.6-5 .4-2.4-.6-4.5-2.8-5.2-1.8-.6-3.7.1-5.2 1.7z"/></svg>
+          </span>
+          <span class="logo-text"><b style="color:#fff">Pall Mall</b><span style="color:#a9c6c0">Dental Clinic · Liverpool</span></span>
+        </a>
+        <p>Cosmetic dentistry, implants, Invisalign® and routine care in Liverpool city centre — rated 5.0 across 693 patient reviews.</p>
+      </div>
+      <div>
+        <h4>Treatments</h4>
+        <a href="#services">Cosmetic Dentistry</a>
+        <a href="#services">Dental Implants</a>
+        <a href="#services">Invisalign® Clear Aligners</a>
+        <a href="#services">Smile Makeovers</a>
+        <a href="#services">Routine Dentistry</a>
+        <a href="#services">Membership Plans</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="#book">42 Pall Mall, Liverpool L3 6AL</a>
+        <a href="tel:+441512581968">0151 258 1968</a>
+        <a href="mailto:info@pallmalldental.com">info@pallmalldental.com</a>
+        <a href="#book">Book a Consultation</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Pall Mall Dental Clinic. Principal dentist: Dr Andrew Healy.</span>
+      <span>Concept demo homepage — prepared as a redesign preview, not the clinic's live website.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile call / book bar -->
+<div class="mobile-bar" aria-label="Quick contact">
+  <a class="call" href="tel:+441512581968">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+    Call Now
+  </a>
+  <a class="book" href="#book">Book Consultation</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Header shadow on scroll
+  var header = document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Mobile menu
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // Service prefill from treatment cards / membership strip
+  var serviceSelect = document.getElementById('fService');
+  document.querySelectorAll('[data-service]').forEach(function(link){
+    link.addEventListener('click', function(){
+      var wanted = link.getAttribute('data-service');
+      for (var i = 0; i < serviceSelect.options.length; i++) {
+        if (serviceSelect.options[i].text === wanted) { serviceSelect.selectedIndex = i; break; }
+      }
+      clearInvalid(serviceSelect);
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq').forEach(function(faq){
+    var btn = faq.querySelector('button');
+    var ans = faq.querySelector('.answer');
+    btn.addEventListener('click', function(){
+      var isOpen = faq.classList.contains('open');
+      document.querySelectorAll('.faq.open').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.answer').style.maxHeight = '0px';
+        other.querySelector('button').setAttribute('aria-expanded','false');
+      });
+      if (!isOpen) {
+        faq.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // Booking form validation + demo success
+  var form = document.getElementById('bookForm');
+  var success = document.getElementById('formSuccess');
+
+  function setInvalid(input, bad){
+    var field = input.closest('.field');
+    if (field) field.classList.toggle('invalid', bad);
+    return !bad;
+  }
+  function clearInvalid(input){ setInvalid(input, false); }
+
+  ['fName','fPhone','fEmail','fService'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){ clearInvalid(el); });
+    el.addEventListener('change', function(){ clearInvalid(el); });
+  });
+  document.getElementById('fConsent').addEventListener('change', function(){
+    document.getElementById('consentErrWrap').style.display = 'none';
+  });
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('fName');
+    var phone = document.getElementById('fPhone');
+    var email = document.getElementById('fEmail');
+    var consent = document.getElementById('fConsent');
+
+    var ok = true;
+    ok = setInvalid(name, name.value.trim().length < 2) && ok;
+    var digits = phone.value.replace(/[^\d]/g,'');
+    ok = setInvalid(phone, digits.length < 10 || digits.length > 15) && ok;
+    if (email.value.trim() !== '') {
+      ok = setInvalid(email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) && ok;
+    } else { clearInvalid(email); }
+    ok = setInvalid(serviceSelect, serviceSelect.value === '') && ok;
+
+    if (!consent.checked) {
+      document.getElementById('consentErrWrap').style.display = 'block';
+      ok = false;
+    }
+
+    if (!ok) {
+      var firstBad = form.querySelector('.field.invalid input, .field.invalid select');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    var firstName = name.value.trim().split(/\s+/)[0];
+    document.getElementById('successTitle').textContent = 'Thank you, ' + firstName + '!';
+    document.getElementById('successText').textContent =
+      'Your ' + serviceSelect.value + ' consultation request has been received. ' +
+      'The team at Pall Mall Dental Clinic will call ' + phone.value.trim() + ' shortly to arrange your appointment.';
+    form.style.display = 'none';
+    success.classList.add('show');
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  document.getElementById('resetForm').addEventListener('click', function(){
+    form.reset();
+    success.classList.remove('show');
+    form.style.display = '';
+    form.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
