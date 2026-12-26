@@ -251,6 +251,32 @@
     .project-body ul{grid-template-columns:1fr}
   }
 
+
+  /* ---------- Designs ---------- */
+  .designs{background:var(--cream)}
+  .design-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .design-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease}
+  .design-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .design-card a{display:block;text-decoration:none}
+  .design-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .design-meta{padding:20px 24px 24px}
+  .design-meta .d-type{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
+  .design-meta h3{font-size:22px;font-weight:600;margin:6px 0 6px}
+  .design-meta p{color:var(--muted);font-size:15px}
+  .design-note{margin-top:26px;color:var(--muted);font-size:15px;text-align:center}
+  .design-note a{color:var(--gold-dark);font-weight:800}
+  @media(max-width:760px){.design-grid{grid-template-columns:1fr}}
+
+  /* ---------- GitHub projects ---------- */
+  .gh-head{margin:52px 0 22px}
+  .gh-head h3{color:#fff;font-size:27px;font-weight:600}
+  .gh-head p{color:#b3c3d1;font-size:15.5px;margin-top:8px}
+  .gh-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .gh-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,164,92,.28);border-radius:var(--radius);padding:26px 28px}
+  .gh-card h4{font-family:"Playfair Display",serif;color:#fff;font-size:21px;font-weight:600;margin:0 0 8px}
+  .gh-card p{color:#cbd8e3;font-size:15px}
+  @media(max-width:760px){.gh-grid{grid-template-columns:1fr}}
+
   /* ---------- Process ---------- */
   .process{background:var(--cream-2)}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
@@ -372,6 +398,7 @@
     <nav class="nav-links" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#work">Recent Work</a>
+      <a href="#designs">Designs</a>
       <a href="#process">How I Work</a>
       <a href="#about">About</a>
       <a class="nav-cta" href="#contact">Contact</a>
@@ -554,6 +581,65 @@
         </div>
       </article>
     </div>
+
+      <div class="gh-head">
+        <h3>Projects on GitHub</h3>
+        <p>Open-source and personal projects — code you can inspect yourself.</p>
+      </div>
+      <div class="gh-grid">
+        <article class="gh-card">
+          <h4>Old Website Hunter</h4>
+          <p>A Python tool that finds businesses running outdated websites, so they can be offered a modern redesign.</p>
+          <div class="tech"><span>Python</span><span>Streamlit</span></div>
+          <a class="project-link" href="https://github.com/murtaza44054/old-website-hunter" target="_blank" rel="noopener">View on GitHub</a>
+        </article>
+        <article class="gh-card">
+          <h4>More code on my GitHub</h4>
+          <p>See my profile for the latest projects and experiments in .NET, Python, Odoo and AI automation.</p>
+          <div class="tech"><span>.NET</span><span>Python</span><span>Odoo</span></div>
+          <a class="project-link" href="https://github.com/murtaza44054" target="_blank" rel="noopener">github.com/murtaza44054</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= DESIGNS ======= -->
+<section class="designs" id="designs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Website Designs</span>
+      <h2>Design samples</h2>
+      <p>A look at the style and quality of homepage design I create. These are design samples — your free homepage design will be made specially for your business. Tap any design to see it full size.</p>
+      <div class="rule" aria-hidden="true"></div>
+    </div>
+    <div class="design-grid">
+      <article class="design-card">
+        <a href="designs/ecommerce-homepage-design.jpg" target="_blank" rel="noopener">
+          <img src="designs/ecommerce-homepage-design.jpg" alt="E-commerce homepage design sample" loading="lazy" />
+          <div class="design-meta"><span class="d-type">Design Sample</span><h3>E-commerce Homepage Design</h3><p>Premium online store homepage with product showcase and WhatsApp ordering.</p></div>
+        </a>
+      </article>
+      <article class="design-card">
+        <a href="designs/restaurant-homepage-design.jpg" target="_blank" rel="noopener">
+          <img src="designs/restaurant-homepage-design.jpg" alt="Restaurant website homepage design sample" loading="lazy" />
+          <div class="design-meta"><span class="d-type">Design Sample</span><h3>Restaurant Website Design</h3><p>Elegant restaurant homepage with menu, prices and online ordering.</p></div>
+        </a>
+      </article>
+      <article class="design-card">
+        <a href="designs/fashion-ecommerce-design.jpg" target="_blank" rel="noopener">
+          <img src="designs/fashion-ecommerce-design.jpg" alt="Fashion e-commerce homepage design sample" loading="lazy" />
+          <div class="design-meta"><span class="d-type">Design Sample</span><h3>Fashion Store Design</h3><p>Modern clothing store homepage with collections and product grid.</p></div>
+        </a>
+      </article>
+      <article class="design-card">
+        <a href="designs/clinic-homepage-design.jpg" target="_blank" rel="noopener">
+          <img src="designs/clinic-homepage-design.jpg" alt="Clinic services homepage design sample" loading="lazy" />
+          <div class="design-meta"><span class="d-type">Design Sample</span><h3>Clinic &amp; Services Design</h3><p>Clean clinic homepage with services and appointment booking.</p></div>
+        </a>
+      </article>
+    </div>
+    <p class="design-note">Want a design like this for your business? <a href="https://wa.me/923411593793?text=Assalamualaikum%20Murtaza%2C%20I%20saw%20your%20design%20samples.%20I%27d%20like%20a%20free%20homepage%20design%20for%20my%20business." target="_blank" rel="noopener">Get your free homepage design on WhatsApp</a></p>
   </div>
 </section>
 
