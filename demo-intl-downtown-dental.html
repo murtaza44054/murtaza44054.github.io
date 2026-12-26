@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Downtown Dental Centre — Dentist in Regina, SK | Book Online</title>
+<meta name="description" content="Downtown Dental Centre in Regina, Saskatchewan. General, cosmetic and cleaning dentistry. Rated 4.9 from 201 Google reviews. Request your appointment online in under a minute.">
+<style>
+  :root{
+    --ink:#0b2b33; --teal:#0e6e6b; --teal-dark:#084f4d; --mint:#e6f4f1;
+    --aqua:#2bb3a3; --gold:#e9b44c; --paper:#fbfdfc; --muted:#5b7378;
+    --line:#dcebe8; --radius:20px;
+    --shadow:0 18px 45px rgba(8,79,77,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;padding-bottom:78px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;font-weight:600}
+  img,svg{max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92%);margin:0 auto}
+  .demo-bar{background:var(--ink);color:#cfe8e4;text-align:center;font-size:.78rem;letter-spacing:.04em;padding:8px 14px}
+  .demo-bar strong{color:#fff}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,253,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,var(--aqua),var(--teal-dark));display:grid;place-items:center;flex:none;box-shadow:0 8px 20px rgba(14,110,107,.35)}
+  .logo-text b{display:block;font-family:Georgia,serif;font-size:1.08rem;line-height:1.1;white-space:nowrap}
+  .logo-sub{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;white-space:nowrap}
+  header .btn{white-space:nowrap;flex:none}
+  .nav-links{display:none;gap:26px;font-weight:600;font-size:.95rem}
+  .nav-links a:hover{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:13px 24px;transition:transform .15s,box-shadow .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:linear-gradient(135deg,var(--aqua),var(--teal));color:#fff;box-shadow:0 12px 26px rgba(14,110,107,.35)}
+  .btn-primary:hover{box-shadow:0 16px 32px rgba(14,110,107,.45)}
+  .btn-ghost{background:#fff;color:var(--teal-dark);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--aqua)}
+  .btn-sm{padding:10px 18px;font-size:.92rem}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#eef8f5 0%,#e2f2ee 55%,#d3ece6 100%)}
+  .hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(43,179,163,.28),transparent 65%);top:-220px;right:-160px}
+  .hero-grid{position:relative;z-index:1;display:grid;gap:34px;padding:52px 0 60px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:700;color:var(--teal-dark);box-shadow:0 6px 16px rgba(8,79,77,.08)}
+  .stars{color:var(--gold);letter-spacing:2px}
+  h1{font-size:clamp(2.15rem,7.5vw,3.7rem);margin:20px 0 16px}
+  h1 em{font-style:italic;color:var(--teal)}
+  .hero p.lead{font-size:1.08rem;color:#33565d;max-width:34rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+  .hero-note{font-size:.88rem;color:var(--muted)}
+  .hero-note b{color:var(--teal-dark)}
+  .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+  .trust{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center}
+  .trust b{display:block;font-family:Georgia,serif;font-size:1.45rem;color:var(--teal-dark)}
+  .trust span{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em}
+  .hero-card{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:26px;border:1px solid var(--line)}
+  .hero-card h3{font-size:1.25rem;margin-bottom:6px}
+  .hero-card p{color:var(--muted);font-size:.95rem}
+  .check-list{list-style:none;margin:18px 0 4px;display:grid;gap:12px}
+  .check-list li{display:flex;gap:11px;align-items:flex-start;font-size:.97rem}
+  .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:1px}
+  .smile-art{margin:6px auto 18px;width:min(300px,80%);display:block}
+
+  /* Sections */
+  section{padding:64px 0}
+  .sec-head{max-width:42rem;margin-bottom:36px}
+  .kicker{font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua)}
+  h2{font-size:clamp(1.7rem,5vw,2.5rem);margin:10px 0 12px}
+  .sec-head p{color:var(--muted)}
+
+  .cards{display:grid;gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .icon{width:56px;height:56px;border-radius:18px;background:var(--mint);display:grid;place-items:center;margin-bottom:18px}
+  .card h3{font-size:1.3rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.96rem}
+  .card ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:.94rem}
+  .card li::before{content:"— ";color:var(--aqua);font-weight:800}
+  .card .more{display:inline-block;margin-top:18px;font-weight:700;color:var(--teal);font-size:.93rem}
+
+  /* Why / angle */
+  .why{background:linear-gradient(150deg,var(--teal-dark),var(--ink));color:#e8f4f1;border-radius:32px;padding:44px 28px;position:relative;overflow:hidden}
+  .why::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(43,179,163,.35),transparent 65%);bottom:-240px;left:-140px}
+  .why h2{color:#fff}
+  .why .kicker{color:#7fd8ca}
+  .why-grid{position:relative;z-index:1;display:grid;gap:26px}
+  .why-item h3{color:#fff;font-size:1.12rem;margin-bottom:6px}
+  .why-item p{color:#bcd9d4;font-size:.95rem}
+  .why-num{font-family:Georgia,serif;font-size:2rem;color:var(--gold);line-height:1;margin-bottom:10px}
+
+  /* Reviews */
+  .review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+  .sample-tag{position:absolute;top:18px;right:18px;background:#fdf3dd;color:#8a6414;border:1px solid #f0dcab;font-size:.66rem;font-weight:800;letter-spacing:.14em;padding:4px 9px;border-radius:999px}
+  .review .stars{font-size:1.05rem}
+  .review blockquote{margin:14px 0 18px;font-size:1rem;color:#27474e}
+  .reviewer{display:flex;align-items:center;gap:12px}
+  .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(140deg,var(--aqua),var(--teal-dark));color:#fff;display:grid;place-items:center;font-weight:800}
+  .reviewer b{display:block;font-size:.95rem}
+  .reviewer span{font-size:.82rem;color:var(--muted)}
+  .reviews-note{margin-top:18px;font-size:.85rem;color:var(--muted)}
+
+  /* Booking */
+  .book{background:linear-gradient(160deg,#eef8f5,#e0f1ec)}
+  .book-grid{display:grid;gap:30px}
+  .steps{display:grid;gap:16px;margin-top:24px}
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .step-num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+  .step b{display:block}
+  .step p{color:var(--muted);font-size:.93rem}
+  form{background:#fff;border-radius:26px;box-shadow:var(--shadow);border:1px solid var(--line);padding:28px}
+  form h3{font-size:1.35rem;margin-bottom:4px}
+  form .sub{color:var(--muted);font-size:.92rem;margin-bottom:20px}
+  .field{margin-bottom:15px}
+  label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
+  input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;background:#fcfefd;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 4px rgba(43,179,163,.16)}
+  .row2{display:grid;gap:15px}
+  .form-btn{width:100%;padding:16px;font-size:1.02rem;margin-top:4px}
+  .form-fine{font-size:.8rem;color:var(--muted);text-align:center;margin-top:12px}
+  .success{display:none;background:var(--mint);border:1px solid #bfe3da;color:var(--teal-dark);border-radius:16px;padding:18px;margin-top:16px;font-size:.95rem}
+  .success.show{display:block}
+
+  /* FAQ */
+  .faq-item{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:12px;overflow:hidden}
+  .faq-q{width:100%;background:none;border:none;font:inherit;font-weight:700;text-align:left;padding:19px 22px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--ink)}
+  .faq-q .chev{color:var(--teal);font-size:1.2rem;transition:transform .2s;flex:none}
+  .faq-item.open .chev{transform:rotate(45deg)}
+  .faq-a{display:none;padding:0 22px 20px;color:var(--muted);font-size:.96rem}
+  .faq-item.open .faq-a{display:block}
+
+  footer{background:var(--ink);color:#bcd9d4;padding:52px 0 34px}
+  .foot-grid{display:grid;gap:30px;margin-bottom:34px}
+  footer h4{color:#fff;font-family:Georgia,serif;font-size:1.05rem;margin-bottom:12px}
+  footer a{display:block;padding:4px 0;font-size:.94rem}
+  footer a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:22px;font-size:.83rem;display:grid;gap:8px}
+
+  /* Sticky mobile CTA */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+  .sticky-cta .btn{padding:15px 10px;font-size:.97rem}
+
+  @media(min-width:760px){
+    body{padding-bottom:0}
+    .sticky-cta{display:none}
+    .nav-links{display:flex}
+    .hero-grid{grid-template-columns:1.15fr .85fr;align-items:center;padding:76px 0 84px}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .why{padding:60px 52px}
+    .why-grid{grid-template-columns:repeat(3,1fr)}
+    .book-grid{grid-template-columns:1fr 1fr;align-items:start}
+    .row2{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+    .foot-bottom{grid-template-columns:1fr auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Concept preview prepared for <strong>Downtown Dental Centre</strong> — a design demo, not the clinic's official website.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Downtown Dental Centre home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3c-1.6-1.2-3.4-1.8-5-1.3C4.6 2.4 3 4.6 3.4 7.4c.3 2 1.2 3.4 1.7 5.2.5 1.9.8 4.4 1.2 6.4.2 1.2 1.8 1.4 2.3.3.8-1.7 1-4.6 3.4-4.6s2.6 2.9 3.4 4.6c.5 1.1 2.1.9 2.3-.3.4-2 .7-4.5 1.2-6.4.5-1.8 1.4-3.2 1.7-5.2.4-2.8-1.2-5-3.6-5.7C15.4 1.2 13.6 1.8 12 3Z" fill="#fff"/></svg>
+      </span>
+      <span class="logo-text"><b>Downtown Dental</b><span class="logo-sub">Centre · Regina, SK</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#book">Book Online</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="stars" aria-hidden="true">★★★★★</span> 4.9 rating · 201 Google reviews</span>
+        <h1>A healthier smile, <em>booked in under a minute.</em></h1>
+        <p class="lead">Downtown Dental Centre cares for Regina smiles with gentle general, cosmetic and preventive dentistry — now with simple online appointment requests, no phone tag required.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#book">Request an Appointment →</a>
+          <a class="btn btn-ghost" href="#book">📞 Call to Book</a>
+        </div>
+        <p class="hero-note">New patients welcome. <b>Prefer to talk?</b> Tap “Call to Book” and we'll take it from there.</p>
+        <div class="trust-row">
+          <div class="trust"><b>4.9★</b><span>Google rating</span></div>
+          <div class="trust"><b>201</b><span>Patient reviews</span></div>
+          <div class="trust"><b>Regina</b><span>Downtown, SK</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <svg class="smile-art" viewBox="0 0 300 150" role="img" aria-label="Illustration of a bright smile">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2bb3a3"/><stop offset="1" stop-color="#084f4d"/></linearGradient></defs>
+          <circle cx="150" cy="78" r="66" fill="#e6f4f1"/>
+          <path d="M92 62c14 30 34 44 58 44s44-14 58-44c-18 8-38 12-58 12S110 70 92 62Z" fill="url(#g1)"/>
+          <path d="M104 68c12 20 28 30 46 30s34-10 46-30c-14 5-30 8-46 8s-32-3-46-8Z" fill="#fff"/>
+          <circle cx="112" cy="42" r="5" fill="#e9b44c"/><circle cx="196" cy="34" r="4" fill="#2bb3a3"/><circle cx="216" cy="58" r="3" fill="#e9b44c"/>
+          <path d="M150 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#e9b44c"/>
+        </svg>
+        <h3>Your first visit, made easy</h3>
+        <p>Tell us what you need and when suits you — the clinic confirms your time directly.</p>
+        <ul class="check-list">
+          <li><span class="tick">✓</span> Online request in under 60 seconds</li>
+          <li><span class="tick">✓</span> General, cosmetic &amp; cleaning care</li>
+          <li><span class="tick">✓</span> Friendly downtown Regina location</li>
+          <li><span class="tick">✓</span> Loved by patients — 4.9★ from 201 reviews</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Our Services</span>
+        <h2>Complete care for every smile</h2>
+        <p>From routine checkups to a brighter, straighter-looking smile, everything your family needs under one downtown roof.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e6e6b" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c-1.6-1.2-3.4-1.8-5-1.3C4.6 2.4 3 4.6 3.4 7.4c.3 2 1.2 3.4 1.7 5.2.5 1.9.8 4.4 1.2 6.4.2 1.2 1.8 1.4 2.3.3.8-1.7 1-4.6 3.4-4.6s2.6 2.9 3.4 4.6c.5 1.1 2.1.9 2.3-.3.4-2 .7-4.5 1.2-6.4.5-1.8 1.4-3.2 1.7-5.2.4-2.8-1.2-5-3.6-5.7C15.4 1.2 13.6 1.8 12 3Z"/></svg></div>
+          <h3>General Dentistry</h3>
+          <p>Everyday care that keeps teeth strong and problems small — honest advice, gentle hands.</p>
+          <ul>
+            <li>Exams &amp; digital X-rays</li>
+            <li>Tooth-coloured fillings</li>
+            <li>Crowns &amp; bridges</li>
+            <li>Root canal therapy</li>
+          </ul>
+          <a class="more" href="#book">Book a checkup →</a>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e6e6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8L19 20.6l-.8-2-2-.8 2-.8z"/></svg></div>
+          <h3>Cosmetic Dentistry</h3>
+          <p>Small changes, big confidence. A smile that looks natural — just brighter and healthier.</p>
+          <ul>
+            <li>Professional teeth whitening</li>
+            <li>Veneers &amp; bonding</li>
+            <li>Smile makeover planning</li>
+            <li>Tooth-coloured restorations</li>
+          </ul>
+          <a class="more" href="#book">Start with a consult →</a>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e6e6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-2.6-7-6.2C5 10 8.5 6.5 12 3c3.5 3.5 7 7 7 11.8C19 18.4 16 21 12 21Z"/><path d="M9.5 14.5c.8 1.4 2 2.2 3.6 2.4"/></svg></div>
+          <h3>Cleaning &amp; Hygiene</h3>
+          <p>Preventive care that keeps gums healthy and catches little issues before they grow.</p>
+          <ul>
+            <li>Scaling &amp; polishing</li>
+            <li>Gum health checks</li>
+            <li>Fluoride treatments</li>
+            <li>Personalized home-care tips</li>
+          </ul>
+          <a class="more" href="#book">Book a cleaning →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section style="padding-top:0" id="why">
+    <div class="wrap">
+      <div class="why">
+        <span class="kicker">Why Downtown Dental Centre</span>
+        <h2>Highly rated. Easy to reach.<br>Now easy to book, too.</h2>
+        <div class="why-grid" style="margin-top:34px">
+          <div class="why-item">
+            <div class="why-num">4.9★</div>
+            <h3>Patients rate us highly</h3>
+            <p>A 4.9-star average across 201 Google reviews — the kind of trust that's earned one visit at a time.</p>
+          </div>
+          <div class="why-item">
+            <div class="why-num">60s</div>
+            <h3>Book without the phone tag</h3>
+            <p>Request your appointment online any time, day or night. No hold music, no calling during work hours.</p>
+          </div>
+          <div class="why-item">
+            <div class="why-num">SK</div>
+            <h3>Right in downtown Regina</h3>
+            <p>Convenient for work, school and errands — quality dental care in the heart of the city.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Patient Reviews</span>
+        <h2>What Regina is saying</h2>
+        <p><span class="stars" aria-hidden="true">★★★★★</span> <strong>4.9 out of 5</strong> from 201 Google reviews.</p>
+      </div>
+      <div class="cards">
+        <article class="review">
+          <span class="sample-tag">SAMPLE</span>
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <blockquote>“Gentle, thorough, and they explained everything before starting. The easiest dental visit I've had in years.”</blockquote>
+          <div class="reviewer"><span class="avatar">S</span><span><b>Sample Patient</b><span>Cleaning &amp; exam</span></span></div>
+        </article>
+        <article class="review">
+          <span class="sample-tag">SAMPLE</span>
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <blockquote>“Booked online in the evening and had my appointment confirmed the next morning. So convenient downtown.”</blockquote>
+          <div class="reviewer"><span class="avatar">S</span><span><b>Sample Patient</b><span>New patient visit</span></span></div>
+        </article>
+        <article class="review">
+          <span class="sample-tag">SAMPLE</span>
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <blockquote>“My whitening results look natural, not overdone. Friendly team and zero pressure to buy extras.”</blockquote>
+          <div class="reviewer"><span class="avatar">S</span><span><b>Sample Patient</b><span>Cosmetic dentistry</span></span></div>
+        </article>
+      </div>
+      <p class="reviews-note">Sample reviews shown for design preview only — live Google reviews would appear here on the finished website.</p>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="book" id="book">
+    <div class="wrap book-grid">
+      <div>
+        <span class="kicker">Book Online</span>
+        <h2>Request your appointment</h2>
+        <p style="color:var(--muted)">No account, no phone tag. Send a request and the clinic will confirm your appointment time directly.</p>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><b>Tell us what you need</b><p>Checkup, cleaning, cosmetic consult — or just “something hurts.”</p></div></div>
+          <div class="step"><span class="step-num">2</span><div><b>Pick a time that suits you</b><p>Share your preferred day and we'll do our best to match it.</p></div></div>
+          <div class="step"><span class="step-num">3</span><div><b>We confirm with you</b><p>The clinic replies to lock in your visit. Prefer to talk? Use “Call to Book.”</p></div></div>
+        </div>
+      </div>
+      <form id="bookingForm" novalidate>
+        <h3>Appointment request</h3>
+        <p class="sub">Takes under a minute. We'll confirm your time shortly.</p>
+        <div class="row2">
+          <div class="field">
+            <label for="name">Full name *</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Smith" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone *</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(306) 555-0100" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="service">What do you need?</label>
+          <select id="service" name="service">
+            <option>Cleaning &amp; checkup</option>
+            <option>General dentistry (filling, crown…)</option>
+            <option>Cosmetic (whitening, veneers…)</option>
+            <option>Tooth pain / urgent concern</option>
+            <option>New patient exam</option>
+            <option>Not sure — please advise</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="date">Preferred date</label>
+            <input id="date" name="date" type="date">
+          </div>
+          <div class="field">
+            <label for="time">Preferred time</label>
+            <select id="time" name="time">
+              <option>Morning</option>
+              <option>Midday</option>
+              <option>Afternoon</option>
+              <option>First available</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Anything we should know?</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Sensitivity, anxiety, insurance questions…"></textarea>
+        </div>
+        <button class="btn btn-primary form-btn" type="submit">Request My Appointment →</button>
+        <p class="form-fine">Demo form — submissions are not sent anywhere in this preview.</p>
+        <div class="success" id="successBox" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq-item open">
+        <button class="faq-q" type="button">Are you accepting new patients?<span class="chev">+</span></button>
+        <div class="faq-a">Yes — new patients are welcome at Downtown Dental Centre. Send an online request above or tap “Call to Book” and we'll find a time that works for you.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">How does online booking work?<span class="chev">+</span></button>
+        <div class="faq-a">Fill in the short form with your preferred day and time. The clinic then confirms your exact appointment directly with you — no account or password needed.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">What services do you offer?<span class="chev">+</span></button>
+        <div class="faq-a">General dentistry (exams, fillings, crowns), cosmetic dentistry (whitening, veneers, bonding) and cleaning &amp; hygiene care for the whole family.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">How often should I get a cleaning?<span class="chev">+</span></button>
+        <div class="faq-a">Most patients do well with a cleaning and checkup every six months. Your hygienist will recommend the right interval for your gums and teeth.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">I have tooth pain — what should I do?<span class="chev">+</span></button>
+        <div class="faq-a">Don't wait it out. Choose “Tooth pain / urgent concern” in the booking form or tap “Call to Book” so the clinic can see you as soon as possible.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Downtown Dental Centre</h4>
+        <p style="font-size:.94rem;max-width:20rem">General, cosmetic and preventive dentistry in downtown Regina, Saskatchewan. Rated 4.9★ from 201 Google reviews.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#services">General Dentistry</a>
+        <a href="#services">Cosmetic Dentistry</a>
+        <a href="#services">Cleaning &amp; Hygiene</a>
+      </div>
+      <div>
+        <h4>Patients</h4>
+        <a href="#book">Book Online</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <a href="#book">Downtown Regina, SK</a>
+        <a href="#book">📞 Call to Book</a>
+        <a href="#book">Request Appointment</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Downtown Dental Centre, Regina, SK. All rights reserved.</span>
+      <span>Concept design preview — not the clinic's official website.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-ghost" href="#book">📞 Call to Book</a>
+  <a class="btn btn-primary" href="#book">Book Online →</a>
+</div>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Booking form (demo)
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var service = document.getElementById('service').value;
+    var box = document.getElementById('successBox');
+    if(!name || !phone){
+      box.textContent = 'Please add your name and phone number so the clinic can confirm your appointment.';
+      box.classList.add('show');
+      return;
+    }
+    box.innerHTML = '<strong>Thanks, ' + name.split(' ')[0] + '!</strong> Your request for “' + service +
+      '” has been noted. In the live website, Downtown Dental Centre would now confirm your appointment time at ' + phone + '.';
+    box.classList.add('show');
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  // Prevent past dates in the picker
+  var dateInput = document.getElementById('date');
+  if(dateInput){ dateInput.min = new Date().toISOString().split('T')[0]; }
+</script>
+</body>
+</html>
