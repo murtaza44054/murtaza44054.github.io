@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n Lead CRM Automation Demo — Murtaza Ali</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#0f1222;color:#fff}
+header{padding:28px 20px;text-align:center;background:linear-gradient(135deg,#ea4b71,#7c3aed)}
+h1{margin:0;font-size:34px}header p{opacity:.92}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+.flow{display:flex;gap:10px;overflow-x:auto;padding:18px 0;align-items:center}
+.node{min-width:150px;background:#1c2138;border:2px solid #343b5e;border-radius:16px;padding:16px;text-align:center;transition:.3s}
+.node.active{border-color:#25d366;box-shadow:0 0 24px #25d36666;transform:translateY(-4px)}
+.node b{display:block;margin:8px 0 4px}.node span{font-size:13px;color:#aab}
+.icon{font-size:30px}.arrow{font-size:24px;color:#ea4b71}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:26px}}
+.card{background:#1c2138;border-radius:18px;padding:20px}
+input,select{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#11152a;color:#fff}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#ea4b71;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #333;text-align:left}
+.badge{background:#25d366;color:#062b16;padding:3px 9px;border-radius:20px;font-weight:700}
+.alert{background:#dcf8c6;color:#111;border-radius:14px;padding:14px;margin-top:12px;display:none}
+.log{font-family:monospace;font-size:13px;color:#9f9;min-height:90px;white-space:pre-line}
+.cta{text-align:center;padding:26px}.cta a{color:#fff;background:#25d366;padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:700}
+</style></head><body>
+<header><h1>⚡ n8n Lead + CRM Automation</h1><p>Lead aata hai → n8n khud CRM mein add karta hai → owner ko alert → follow-up automatic. Sote hue bhi sales ON!</p></header>
+<div class="wrap">
+<div class="flow" id="flow">
+<div class="node"><div class="icon">📝</div><b>Lead Form / WhatsApp</b><span>Customer message</span></div><div class="arrow">→</div>
+<div class="node"><div class="icon">⚡</div><b>n8n Webhook</b><span>Trigger</span></div><div class="arrow">→</div>
+<div class="node"><div class="icon">🤖</div><b>AI Qualify</b><span>Score + service</span></div><div class="arrow">→</div>
+<div class="node"><div class="icon">📊</div><b>CRM Sheet</b><span>Auto-add lead</span></div><div class="arrow">→</div>
+<div class="node"><div class="icon">🔔</div><b>Owner Alert</b><span>WhatsApp / Email</span></div><div class="arrow">→</div>
+<div class="node"><div class="icon">⏰</div><b>Follow-up</b><span>Auto reminder</span></div>
+</div>
+<div class="grid">
+<div class="card"><h2>Try Live Demo</h2>
+<input id="name" placeholder="Customer name" value="Ahmed Khan">
+<input id="phone" placeholder="WhatsApp number" value="+92 300 1234567">
+<select id="service"><option>Website</option><option>WhatsApp Chatbot</option><option>CRM Automation</option><option>Restaurant QR System</option></select>
+<button onclick="run()">▶ Send Lead — Watch Automation</button>
+<div class="alert" id="alert"></div></div>
+<div class="card"><h2>CRM Dashboard</h2>
+<table><thead><tr><th>Name</th><th>Service</th><th>Score</th><th>Status</th></tr></thead><tbody id="rows">
+<tr><td>Sara Ali</td><td>Website</td><td>92</td><td><span class="badge">Qualified</span></td></tr>
+<tr><td>John Smith</td><td>Chatbot</td><td>85</td><td><span class="badge">New</span></td></tr>
+</tbody></table>
+<h3>n8n Execution Log</h3><div class="log" id="log">Waiting for lead…</div></div>
+</div>
+<div class="cta"><h2>Ye system apne business ke liye chahiye?</h2><p>Free demo ke liye message karo</p>
+<a href="https://murtaza44054.github.io">Murtaza Ali — Portfolio</a></div>
+</div>
+<script>
+const nodes=document.querySelectorAll('.node');
+function run(){
+ const name=document.getElementById('name').value||'Customer',phone=document.getElementById('phone').value,svc=document.getElementById('service').value;
+ const log=document.getElementById('log');log.textContent='';
+ nodes.forEach(n=>n.classList.remove('active'));
+ const steps=['📝 Lead received: '+name+' ('+svc+')','⚡ n8n webhook triggered','🤖 AI qualified — score 94/100','📊 Added to CRM sheet automatically','🔔 Owner alert sent on WhatsApp','⏰ Follow-up scheduled in 24 hours'];
+ steps.forEach((s,i)=>setTimeout(()=>{nodes[i].classList.add('active');log.textContent+=s+'\n';
+  if(i===3){document.getElementById('rows').insertAdjacentHTML('afterbegin','<tr><td>'+name+'</td><td>'+svc+'</td><td>94</td><td><span class="badge">New Lead</span></td></tr>')}
+  if(i===4){const a=document.getElementById('alert');a.style.display='block';a.innerHTML='🔔 <b>Owner Alert:</b> New lead '+name+' — '+svc+' — '+phone+'<br>CRM mein auto-add ho gaya ✅'}
+ },i*700));
+}
+</script></body></html>
