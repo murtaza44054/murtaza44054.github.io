@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAG Document Chatbot — Live Demo | Murtaza Ali</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:#0f172a;color:#e2e8f0}header{padding:28px 20px;text-align:center;background:linear-gradient(135deg,#7c3aed,#2563eb)}h1{margin:0;font-size:clamp(28px,5vw,44px)}header p{opacity:.9}.wrap{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.wrap{grid-template-columns:1fr}}.card{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:18px}textarea{width:100%;height:300px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;padding:12px}input[type=text]{flex:1;padding:13px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:white}button{background:#7c3aed;color:white;border:0;padding:13px 18px;border-radius:12px;font-weight:700;cursor:pointer}.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.chat{height:360px;overflow:auto;display:flex;flex-direction:column;gap:10px}.msg{padding:12px 14px;border-radius:14px;max-width:90%;line-height:1.5}.bot{background:#334155;align-self:flex-start}.user{background:#2563eb;align-self:flex-end}.src{font-size:12px;color:#c4b5fd;margin-top:8px;border-top:1px solid #475569;padding-top:6px}.chip{background:#334155;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:13px}.badge{display:inline-block;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-weight:700;font-size:12px}footer{text-align:center;padding:24px;color:#94a3b8}a{color:#93c5fd}</style></head>
+<body><header><span class="badge">LIVE DEMO</span><h1>📚 RAG Document Chatbot</h1><p>Upload your menu, policy or brochure — customers ask questions, bot answers <b>only from your document</b> with sources.</p></header>
+<div class="wrap">
+<section class="card"><h2>1. Your Document</h2><p>Sample: Royal Restaurant menu & policy. Paste your own text or upload a .txt file.</p>
+<textarea id="doc">ROYAL RESTAURANT — MENU & POLICY
+Chicken Biryani: Rs 450. Mutton Biryani: Rs 750. Chicken Karahi (half): Rs 1,200. Chicken Karahi (full): Rs 2,200. BBQ Platter for 4: Rs 3,500. Fresh Salad: Rs 250. Mint Margarita: Rs 300. Cold Drink: Rs 120.
+Opening hours: Monday to Sunday, 12 PM to 12 AM. Friday break: 1 PM to 2:30 PM.
+Home delivery: Free within 5 km on orders above Rs 1,000. Delivery time 45 to 60 minutes.
+Table booking: Call or WhatsApp to reserve. Family hall seats 40 people.
+Payment: Cash, debit card, and mobile wallet accepted. No advance needed for regular tables.
+Allergy note: Please tell our staff about nut or dairy allergies before ordering.</textarea>
+<div class="row"><input type="file" id="file" accept=".txt,.md"><button onclick="indexDoc()">Index Document ✓</button></div>
+<p id="status">✅ Document indexed: 6 chunks ready</p></section>
+<section class="card"><h2>2. Ask the Bot</h2><div class="chat" id="chat"><div class="msg bot">Assalam-o-Alaikum! Main Royal Restaurant ka assistant hoon. Menu, price, timing ya delivery — kuch bhi poochain, jawab sirf document se dunga. 📄</div></div>
+<div class="row"><span class="chip" onclick="ask('Chicken biryani price?')">Chicken biryani price?</span><span class="chip" onclick="ask('Opening hours kya hain?')">Opening hours?</span><span class="chip" onclick="ask('Home delivery free hai?')">Home delivery?</span><span class="chip" onclick="ask('Family hall capacity?')">Family hall?</span></div>
+<div class="row"><input type="text" id="q" placeholder="Type your question..." onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">Ask ➤</button></div></section>
+</div>
+<footer>Built by Murtaza Ali — .NET, Python/Odoo, API Integration & AI Automation • <a href="https://murtaza44054.github.io">Portfolio</a><br>Production version: PDF/Word upload, embeddings, WhatsApp + website widget, owner dashboard.</footer>
+<script>
+let chunks=[];
+function indexDoc(){const t=document.getElementById('doc').value;chunks=t.split(/\n+/).filter(x=>x.trim().length>10);document.getElementById('status').textContent='✅ Document indexed: '+chunks.length+' chunks ready';add('Document indexed! Ab sawal poochain.','bot')}
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{document.getElementById('doc').value=t;indexDoc()})};
+function add(txt,who,src){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=txt+(src?'<div class="src">📄 Source: “'+src+'”</div>':'');const c=document.getElementById('chat');c.appendChild(d);c.scrollTop=c.scrollHeight}
+const stop=new Set('kya hai hain ka ki ke aur the is a an to of in me mein par se'.split(' '));
+function ask(preset){const q=preset||document.getElementById('q').value.trim();if(!q)return;document.getElementById('q').value='';add(q,'user');if(!chunks.length)indexDoc();
+const words=q.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(/\s+/).filter(w=>w&&!stop.has(w));
+let best=null,score=0;chunks.forEach(c=>{let s=0;const cl=c.toLowerCase();words.forEach(w=>{if(cl.includes(w))s+=w.length});if(s>score){score=s;best=c}});
+setTimeout(()=>{if(best&&score>2)add('Document ke mutabiq: <b>'+best+'</b>','bot',best.slice(0,110)+'…');else add('Ye maloomat document mein nahi mili. Main sirf document se jawab deta hoon — staff se rabta karain.','bot','No matching chunk found')},500)}
+indexDoc();
+</script></body></html>
