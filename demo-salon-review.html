@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glow Studio Salon — Google Review QR + WhatsApp Booking | Demo by BaigTech Solutions</title>
+<meta name="description" content="Salon Google review QR standee and WhatsApp booking system demo for Pakistani salons. Scan, rate, review and book appointments in seconds.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#fff7fa;color:#2b1220}
+a{text-decoration:none;color:inherit}
+.top{background:#2b1220;color:#ffd9e8;text-align:center;padding:9px;font-size:13px;letter-spacing:.4px}
+header{position:sticky;top:0;background:rgba(255,247,250,.96);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:1px solid #f3d7e3;z-index:10}
+.logo{font-family:Georgia,serif;font-size:26px;font-weight:bold}.logo span{color:#d6336c}
+nav a{margin:0 12px;font-size:14px}
+.btn{background:#d6336c;color:#fff;padding:13px 24px;border-radius:30px;font-weight:bold;display:inline-block;border:none;cursor:pointer;font-size:15px}
+.btn.green{background:#25d366}.btn.dark{background:#2b1220}.btn.outline{background:transparent;color:#d6336c;border:2px solid #d6336c}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding:52px 5%}
+.hero h1{font-family:Georgia,serif;font-size:52px;line-height:1.08}.hero h1 em{color:#d6336c}
+.hero p{color:#7a5566;margin:18px 0 26px;font-size:17px;line-height:1.65}
+.hero img{width:100%;height:500px;object-fit:cover;border-radius:28px;box-shadow:0 24px 50px rgba(43,18,32,.25)}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.badges span{background:#fff;border:1px solid #f3d7e3;padding:8px 14px;border-radius:20px;font-size:13px}
+section{padding:55px 5%}
+h2{font-family:Georgia,serif;font-size:36px;text-align:center}
+.sub{text-align:center;color:#7a5566;margin:10px auto 34px;max-width:720px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid #f3d7e3;border-radius:22px;padding:26px;box-shadow:0 10px 28px rgba(43,18,32,.06)}
+.card h3{font-family:Georgia,serif;font-size:22px;margin:10px 0 8px}
+.card p{color:#7a5566;line-height:1.6;font-size:15px}
+.icon{width:52px;height:52px;border-radius:16px;background:#ffe3ee;display:flex;align-items:center;justify-content:center;font-size:26px}
+.standee{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:#2b1220;color:#fff;border-radius:30px;padding:42px}
+.standee h2{text-align:left;color:#fff}.standee p{color:#e8c9d6;line-height:1.7;margin:14px 0 22px}
+.qrbox{background:#fff;color:#2b1220;border-radius:26px;padding:30px;text-align:center;max-width:380px;margin:auto;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.qrbox h3{font-family:Georgia,serif;font-size:28px}.qrbox .stars{color:#f5a623;font-size:26px;letter-spacing:3px;margin:8px 0}
+.qrbox img{width:220px;height:220px;margin:12px auto;display:block}
+.qrbox small{color:#7a5566;line-height:1.5;display:block}
+.rate{background:#fff;border:1px solid #f3d7e3;border-radius:26px;padding:34px;text-align:center;max-width:720px;margin:auto}
+.bigstars{font-size:52px;letter-spacing:8px;cursor:pointer;color:#e5cbd6;user-select:none}
+.bigstars span.on{color:#f5a623}
+#rateMsg{margin:16px 0;color:#7a5566;line-height:1.6;min-height:26px}
+textarea,input,select{width:100%;padding:13px 15px;border:1px solid #eccfdc;border-radius:14px;font-size:15px;background:#fff;margin:6px 0 14px}
+label{font-size:13px;font-weight:bold;color:#7a5566;text-transform:uppercase;letter-spacing:.5px}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.price{font-family:Georgia,serif;font-size:26px;color:#d6336c;font-weight:bold}
+.svc{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #f3d7e3;border-radius:18px;padding:18px 20px;margin-bottom:14px;cursor:pointer}
+.svc.sel{border-color:#d6336c;background:#fff0f5}
+.svc b{font-family:Georgia,serif;font-size:19px}.svc small{color:#7a5566;display:block;margin-top:3px}
+.formcard{background:#fff;border:1px solid #f3d7e3;border-radius:24px;padding:28px}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:#2b1220;color:#fff;border-radius:20px;padding:24px;text-align:center}
+.stat b{font-family:Georgia,serif;font-size:36px;color:#ff8fb8;display:block}
+.stat span{color:#e8c9d6;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;margin-top:22px}
+th,td{padding:14px 16px;text-align:left;font-size:14px;border-bottom:1px solid #f7e3ec}
+th{background:#ffe3ee}
+.pill{background:#e6f9ee;color:#128c4b;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.offer{background:linear-gradient(135deg,#d6336c,#8e1e4f);color:#fff;border-radius:30px;padding:44px;text-align:center}
+.offer h2{color:#fff}.offer p{color:#ffd9e8;margin:14px auto 24px;max-width:680px;line-height:1.7}
+.offer .big{font-family:Georgia,serif;font-size:48px}
+footer{background:#2b1220;color:#e8c9d6;padding:36px 5%;text-align:center;line-height:1.8;font-size:14px}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 12px 28px rgba(0,0,0,.25);z-index:20}
+@media(max-width:850px){.hero,.standee,.book{grid-template-columns:1fr}.grid,.dash{grid-template-columns:1fr 1fr}.hero h1{font-size:38px}.hero img{height:320px}nav{display:none}.standee{padding:28px 20px}}
+@media(max-width:520px){.grid,.dash{grid-template-columns:1fr}.bigstars{font-size:42px}}
+</style></head><body>
+<div class="top">DEMO by BaigTech Solutions • Google Review QR + WhatsApp Booking System for Salons in Pakistan</div>
+<header><div class="logo">Glow<span>Studio</span> Salon</div><nav><a href="#how">How it works</a><a href="#qr">Review QR</a><a href="#book">Book</a><a href="#owner">Owner Dashboard</a></nav><a class="btn green" href="#book">Book on WhatsApp</a></header>
+
+<div class="hero"><div>
+<h1>Happy clients.<br><em>5-star Google reviews.</em><br>Bookings on WhatsApp.</h1>
+<p>Counter par ek QR standee rakhen. Client scan kare, rating de — 5 star seedha Google review par, kam rating private feedback mein owner ke paas. Sath mein WhatsApp par appointment booking, bina phone calls ke.</p>
+<a class="btn" href="#qr">Scan Demo Dekhen</a> <a class="btn outline" href="#book">Appointment Book Karen</a>
+<div class="badges"><span>⭐ Google Reviews barhen</span><span>💬 WhatsApp Booking</span><span>📍 Lahore, Pakistan</span><span>🖨️ QR Standee included</span></div>
+</div><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1000&q=80" alt="Salon interior"></div>
+
+<section id="how"><h2>System kaise kaam karta hai?</h2><p class="sub">Teen simple steps — client ke liye 10 seconds, salon owner ke liye zyada reviews aur zyada bookings.</p>
+<div class="grid">
+<div class="card"><div class="icon">📷</div><h3>1. Client QR scan kare</h3><p>Counter, mirror ya billing desk par rakha standee. Koi app download nahi — camera se scan, page khul gaya.</p></div>
+<div class="card"><div class="icon">⭐</div><h3>2. Rating de</h3><p>4–5 star wale client ko Google review page par bheja jata hai. 1–3 star wali feedback private rehti hai — sirf owner ko milti hai, Google par nahi jati.</p></div>
+<div class="card"><div class="icon">💬</div><h3>3. WhatsApp par booking</h3><p>Service, date aur time select karke ek tap mein WhatsApp message salon ko chala jata hai. Owner confirm kar de — bas.</p></div>
+</div></section>
+
+<section id="qr"><div class="standee"><div>
+<h2>Counter QR Standee</h2>
+<p>Ye standee print karke salon counter par rakha jata hai. Har khush client ko bolen: “Scan karke review de dein.” Google par reviews barhte hain, naye clients search mein aap ko pehle dekhte hain.</p>
+<p>✔ Apne salon ka naam aur logo &nbsp; ✔ Google review link connected<br>✔ Private feedback protection &nbsp; ✔ Print-ready design</p>
+<a class="btn green" href="#rate">Try Live Demo ↓</a>
+</div><div class="qrbox"><h3>Glow Studio Salon</h3><div class="stars">★★★★★</div><b>Scan karke review dein!</b>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=10&color=2b1220&data=https://murtaza44054.github.io/demo-salon-review.html%23rate" alt="Review QR code">
+<small>Camera se scan karen • 10 seconds lagenge<br>Shukriya! 💖</small></div></div></section>
+
+<section id="rate"><h2>Client ko ye page dikhta hai</h2><p class="sub">Stars par tap karke demo try karen — dekhen 5 star aur kam rating par kya hota hai.</p>
+<div class="rate"><h3 style="font-family:Georgia,serif;font-size:26px">Aap ka experience kaisa raha?</h3>
+<div class="bigstars" id="stars"><span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span></div>
+<p id="rateMsg">Rating select karen</p>
+<div id="feedbackBox" style="display:none;text-align:left"><label>Private feedback (sirf owner ko jayegi)</label><textarea id="feedback" rows="3" placeholder="Kya behtar ho sakta tha?"></textarea><button class="btn dark" onclick="sendFeedback()">Feedback Bhejen</button></div>
+<div id="googleBox" style="display:none"><a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">⭐ Google Par Review Likhen</a></div>
+</div></section>
+
+<section id="book"><h2>WhatsApp Appointment Booking</h2><p class="sub">Service select karen, date/time bharein — booking seedha salon ke WhatsApp par.</p>
+<div class="book"><div id="services">
+<div class="svc sel" data-name="Haircut + Styling" data-price="Rs 1,500"><div><b>Haircut + Styling</b><small>45 minutes</small></div><div class="price">Rs 1,500</div></div>
+<div class="svc" data-name="Bridal Makeup" data-price="Rs 25,000"><div><b>Bridal Makeup</b><small>Full package • trial included</small></div><div class="price">Rs 25,000</div></div>
+<div class="svc" data-name="Facial + Cleanup" data-price="Rs 3,500"><div><b>Facial + Cleanup</b><small>60 minutes</small></div><div class="price">Rs 3,500</div></div>
+<div class="svc" data-name="Manicure + Pedicure" data-price="Rs 2,000"><div><b>Manicure + Pedicure</b><small>50 minutes</small></div><div class="price">Rs 2,000</div></div>
+<div class="svc" data-name="Hair Color / Balayage" data-price="Rs 8,000"><div><b>Hair Color / Balayage</b><small>Consultation free</small></div><div class="price">Rs 8,000</div></div>
+<p style="color:#7a5566;font-size:13px">Sample prices — har salon ki apni price list lag jayegi.</p>
+</div>
+<div class="formcard"><label>Aap ka naam</label><input id="bname" placeholder="e.g. Ayesha Khan">
+<label>WhatsApp number</label><input id="bphone" placeholder="03xx xxxxxxx">
+<label>Date</label><input type="date" id="bdate">
+<label>Time</label><select id="btime"><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option></select>
+<button class="btn green" style="width:100%" onclick="bookWA()">💬 WhatsApp Par Booking Bhejen</button>
+<p style="color:#7a5566;font-size:13px;margin-top:12px;text-align:center">Demo hai — message aap ke WhatsApp se salon number par jayega.</p>
+</div></div></section>
+
+<section id="owner"><h2>Owner Dashboard</h2><p class="sub">Salon owner ko har review, feedback aur booking ek jagah dikhti hai.</p>
+<div class="dash">
+<div class="stat"><b>4.9★</b><span>Google Rating</span></div>
+<div class="stat"><b>128</b><span>Total Reviews</span></div>
+<div class="stat"><b>36</b><span>Bookings is month</span></div>
+<div class="stat"><b>9</b><span>Private Feedback</span></div>
+</div>
+<table><tr><th>Client</th><th>Service</th><th>Date / Time</th><th>Status</th></tr>
+<tr><td>Ayesha K.</td><td>Haircut + Styling</td><td>Today, 2:00 PM</td><td><span class="pill">Confirmed</span></td></tr>
+<tr><td>Mahnoor S.</td><td>Bridal Makeup</td><td>Tomorrow, 11:00 AM</td><td><span class="pill">Confirmed</span></td></tr>
+<tr><td>Zainab R.</td><td>Facial + Cleanup</td><td>Tomorrow, 4:00 PM</td><td><span class="pill">Confirmed</span></td></tr>
+</table>
+<p style="color:#7a5566;font-size:13px;text-align:center;margin-top:12px">Sample data — real system mein aap ki asal bookings aur reviews aayenge.</p></section>
+
+<section><div class="offer"><h2>Apne salon ke liye ye system lagwayen</h2>
+<div class="big">Rs 3,000 <span style="font-size:20px">/ month</span></div>
+<p>QR standee design + review page + WhatsApp booking + owner dashboard. Setup hum karte hain, aap bas counter par standee rakhen aur clients ko scan karwayen.</p>
+<a class="btn green" href="https://wa.me/?text=Assalam%20o%20Alaikum%2C%20mujhe%20salon%20Google%20review%20QR%20%2B%20WhatsApp%20booking%20system%20chahiye" target="_blank" rel="noopener">💬 WhatsApp Par Baat Karen</a>
+</div></section>
+
+<footer><b style="color:#fff;font-family:Georgia,serif;font-size:20px">Glow Studio Salon</b> — Demo<br>Main Boulevard, Gulberg, Lahore, Pakistan • Open daily 11 AM – 9 PM<br>Demo system by <b>BaigTech Solutions</b> (Murtaza Ali, Rawalpindi)</footer>
+<a class="wa" href="#book" title="Book on WhatsApp">💬</a>
+<script>
+var rating=0,svc={name:'Haircut + Styling',price:'Rs 1,500'};
+document.querySelectorAll('#stars span').forEach(function(s){s.onclick=function(){rating=+s.dataset.v;
+document.querySelectorAll('#stars span').forEach(function(x){x.classList.toggle('on',+x.dataset.v<=rating)});
+var g=document.getElementById('googleBox'),f=document.getElementById('feedbackBox'),m=document.getElementById('rateMsg');
+if(rating>=4){m.innerHTML='Shukriya! 💖 Aap ki <b>'+rating+'-star</b> rating Google par likh dein taake aur log bhi hum tak pohnchen.';g.style.display='block';f.style.display='none';}
+else{m.innerHTML='Sorry ke experience acha nahi raha. 🙏 Batayen kya behtar karen — ye feedback <b>sirf owner</b> ko jayegi.';f.style.display='block';g.style.display='none';}}});
+function sendFeedback(){var t=document.getElementById('feedback').value.trim();
+document.getElementById('rateMsg').innerHTML='✅ Feedback mil gaya, shukriya! Owner khud aap se rabta karega.'+(t?'':'');
+document.getElementById('feedbackBox').style.display='none';}
+document.querySelectorAll('.svc').forEach(function(el){el.onclick=function(){
+document.querySelectorAll('.svc').forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');
+svc={name:el.dataset.name,price:el.dataset.price};}});
+function bookWA(){var n=document.getElementById('bname').value||'Client',p=document.getElementById('bphone').value,d=document.getElementById('bdate').value,t=document.getElementById('btime').value;
+var msg='Assalam o Alaikum Glow Studio Salon! Main '+n+' appointment book karna chahti hoon.%0A%0AService: '+encodeURIComponent(svc.name)+' ('+encodeURIComponent(svc.price)+')%0ADate: '+(d||'—')+'%0ATime: '+encodeURIComponent(t)+(p?'%0AMera number: '+encodeURIComponent(p):'')+'%0A%0AConfirm kar dein, shukriya!';
+window.open('https://wa.me/?text='+msg,'_blank');}
+document.getElementById('bdate').min=new Date().toISOString().split('T')[0];
+</script></body></html>
