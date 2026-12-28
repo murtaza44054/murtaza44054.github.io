@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp AI Agent — n8n Automation Demo</title>
+<meta name="description" content="Interactive WhatsApp AI agent demo powered by an n8n workflow: instant replies, lead capture, booking and owner alerts.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#07130f;color:#eafff3}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 44px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:20px}
+.brand{font-weight:900;letter-spacing:.02em}.brand span{color:#25d366}.badge{border:1px solid #1f5c40;background:#0b241a;color:#8ff5b7;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:10px 0 12px;max-width:760px}h1 em{color:#25d366;font-style:normal}.sub{color:#b7d8c5;font-size:18px;max-width:760px;line-height:1.55}
+.grid{display:grid;grid-template-columns:410px 1fr;gap:22px;margin-top:26px;align-items:start}
+.phone{background:#0b141a;border:1px solid #234237;border-radius:34px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.wa-head{background:#075e54;padding:16px;display:flex;gap:12px;align-items:center}.avatar{width:46px;height:46px;border-radius:50%;background:#25d366;color:#06351f;display:grid;place-items:center;font-weight:950;font-size:20px}
+.wa-head b{display:block}.wa-head small{color:#c8f7d9}.chat{height:520px;overflow:auto;padding:18px 14px;background:radial-gradient(circle at 20% 10%,rgba(37,211,102,.12),transparent 28%),#0b141a}
+.msg{max-width:84%;padding:11px 13px;border-radius:16px;margin:9px 0;line-height:1.42;font-size:15px;white-space:pre-line;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.bot{background:#1f2c34;border-top-left-radius:4px}.me{background:#005c4b;margin-left:auto;border-top-right-radius:4px}.time{display:block;text-align:right;font-size:11px;color:#9fc7b2;margin-top:5px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#111b21}.quick button,.send{background:#25d366;border:0;color:#052e1b;font-weight:850;border-radius:999px;padding:10px 14px;cursor:pointer}
+.quick button{background:#17352a;color:#8ff5b7;border:1px solid #245c43}.composer{display:flex;gap:9px;padding:12px;background:#111b21}.composer input{flex:1;border:1px solid #2a3942;background:#202c33;color:white;border-radius:999px;padding:13px 16px;outline:none;font-size:15px}
+.panel{background:linear-gradient(160deg,#0d2118,#0a1712);border:1px solid #1f4a36;border-radius:28px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.32)}
+.panel h2{margin:0 0 6px;font-size:26px}.muted{color:#a9cbb8;line-height:1.5}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0}
+.node{background:#102a1f;border:1px solid #256b4a;border-radius:16px;padding:12px 14px;font-weight:800}.node.active{background:#25d366;color:#052e1b;transform:translateY(-2px)}.arrow{color:#25d366;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#0b1d15;border:1px solid #1d4632;border-radius:18px;padding:16px}.stat b{font-size:30px;display:block;color:#25d366}.stat span{color:#a9cbb8;font-size:13px}
+table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}th,td{text-align:left;padding:12px;border-bottom:1px solid #1d4632;font-size:14px}th{color:#8ff5b7;background:#0b241a}.pill{background:#123c2a;color:#8ff5b7;border-radius:999px;padding:4px 9px;font-weight:800;font-size:12px}
+.log{margin-top:18px;background:#07130f;border:1px solid #1d4632;border-radius:18px;padding:14px;max-height:190px;overflow:auto}.log div{padding:7px 0;border-bottom:1px dashed #1d4632;color:#c8e8d5;font-size:14px}.log div:last-child{border:0}
+.cta{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}.cta a{background:#25d366;color:#052e1b;text-decoration:none;font-weight:900;padding:14px 18px;border-radius:999px}.cta a.alt{background:transparent;color:#8ff5b7;border:1px solid #256b4a}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.chat{height:480px}.stats{grid-template-columns:1fr 1fr 1fr}.top{align-items:flex-start;flex-direction:column}}
+</style></head><body><main class="wrap">
+<div class="top"><div class="brand">BAIG<span>TECH</span> SOLUTIONS</div><div class="badge">n8n Workflow • Live Interactive Demo</div></div>
+<h1>WhatsApp AI Agent that replies, captures leads &amp; <em>books calls.</em></h1>
+<p class="sub">Try the chat like a real customer. Behind the scenes, an n8n workflow understands the message, answers instantly, saves the lead to CRM and alerts the owner.</p>
+<section class="grid">
+<div class="phone">
+  <div class="wa-head"><div class="avatar">AI</div><div><b>BaigTech Assistant</b><small id="presence">online • replies instantly</small></div></div>
+  <div class="chat" id="chat"></div>
+  <div class="quick">
+    <button onclick="quick('I need a website')">🌐 Website</button>
+    <button onclick="quick('I want WhatsApp automation')">🤖 Automation</button>
+    <button onclick="quick('Book a call')">📅 Book a call</button>
+    <button onclick="quick('What are your prices?')">💰 Prices</button>
+    <button onclick="quick('Talk to a human')">👤 Human</button>
+  </div>
+  <form class="composer" onsubmit="sendMsg(event)"><input id="input" placeholder="Type a message…" autocomplete="off"><button class="send">Send</button></form>
+</div>
+<div class="panel">
+  <h2>Owner Dashboard</h2><p class="muted">Every qualified conversation is added automatically. No lead is lost while you are busy or offline.</p>
+  <div class="flow" id="flow">
+    <div class="node">WhatsApp</div><div class="arrow">→</div><div class="node">n8n Webhook</div><div class="arrow">→</div><div class="node">AI Agent</div><div class="arrow">→</div><div class="node">CRM</div><div class="arrow">→</div><div class="node">Owner Alert</div>
+  </div>
+  <div class="stats"><div class="stat"><b id="sChats">1</b><span>Conversations</span></div><div class="stat"><b id="sLeads">0</b><span>Leads captured</span></div><div class="stat"><b id="sBooked">0</b><span>Calls booked</span></div></div>
+  <table><thead><tr><th>Lead</th><th>Service</th><th>Preferred time</th><th>Status</th></tr></thead><tbody id="leads"><tr id="empty"><td colspan="4" class="muted">Complete the chat to see a lead appear here automatically.</td></tr></tbody></table>
+  <div class="log" id="log"></div>
+  <div class="cta"><a href="https://www.fiverr.com/murtazabaig923/build-an-ai-whatsapp-chatbot-that-captures-and-auto-adds-leads" target="_blank" rel="noopener">Get this agent for my business</a><a class="alt" href="https://murtaza44054.github.io/demo-n8n.html" target="_blank" rel="noopener">See n8n CRM demo</a></div>
+</div>
+</section></main>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('input'),logEl=document.getElementById('log');
+let state={step:'start',service:'',name:'',time:'',leads:0,booked:0,chats:1};
+const now=()=>new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+function add(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=text.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'<span class="time">'+now()+(who==='me'?' ✓✓':'')+'</span>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function log(t){const d=document.createElement('div');d.textContent='✓ '+t;logEl.prepend(d)}
+function animateFlow(){const nodes=[...document.querySelectorAll('.node')];nodes.forEach((n,i)=>setTimeout(()=>{nodes.forEach(x=>x.classList.remove('active'));n.classList.add('active');if(i===nodes.length-1)setTimeout(()=>n.classList.remove('active'),700)},i*260))}
+function botReply(text,delay=650){document.getElementById('presence').textContent='typing…';const t=add('•••');setTimeout(()=>{t.remove();add(text);document.getElementById('presence').textContent='online • replies instantly';animateFlow()},delay)}
+function saveLead(status='New Lead'){
+  document.getElementById('empty')?.remove();state.leads++;if(status==='Call Booked')state.booked++;
+  document.getElementById('sLeads').textContent=state.leads;document.getElementById('sBooked').textContent=state.booked;
+  const tr=document.createElement('tr');tr.innerHTML='<td><b>'+state.name+'</b></td><td>'+state.service+'</td><td>'+state.time+'</td><td><span class="pill">'+status+'</span></td>';
+  document.getElementById('leads').prepend(tr);log('Lead saved to CRM: '+state.name+' — '+state.service);log('Owner alert sent on WhatsApp');log('24-hour follow-up scheduled in n8n');
+}
+function handle(raw){
+  const text=raw.trim(),low=text.toLowerCase();if(!text)return;add(text,'me');log('Incoming WhatsApp message received by n8n webhook');
+  if(state.step==='name'){state.name=text;state.step='time';botReply('Thanks, '+state.name+'.\nWhat time suits you for a short call? For example: Today 6 PM');return}
+  if(state.step==='time'){state.time=text;state.step='done';saveLead('Call Booked');botReply('Perfect, '+state.name+' ✅\nYour call is booked for '+state.time+'.\n\nI have saved your details and notified the owner. You will receive a reminder before the call.');return}
+  if(low.includes('human')||low.includes('agent se')||low.includes('owner')){log('Human handoff triggered');botReply('Of course. I have notified the owner and paused automation for this chat. A human will continue from here.');return}
+  if(low.includes('price')||low.includes('cost')||low.includes('charge')){state.service=state.service||'AI Automation';state.step='name';botReply('Pricing depends on the workflow, integrations and message volume. To give you an exact quote, may I have your name?');return}
+  if(low.includes('book')||low.includes('call')||low.includes('meeting')){state.service=state.service||'Consultation';state.step='name';botReply('Great, I can book that for you.\nWhat is your name?');return}
+  if(low.includes('website')||low.includes('web site')){state.service='Business Website';state.step='name';botReply('Great choice. I can build a fast, mobile-friendly website with WhatsApp ordering and an owner dashboard.\n\nMay I have your name so I can book a free demo call?');return}
+  if(low.includes('automation')||low.includes('chatbot')||low.includes('whatsapp')||low.includes('n8n')||low.includes('crm')){state.service='WhatsApp AI Automation';state.step='name';botReply('Perfect. This agent can answer customers 24/7, capture leads, book appointments and update your CRM automatically.\n\nMay I have your name?');return}
+  if(low.includes('hello')||low.includes('hi')||low.includes('salam')||low.includes('assalam')){botReply('Hello! 👋 I am the BaigTech AI assistant.\n\nI can help with:\n• Business websites\n• WhatsApp AI automation\n• CRM and lead capture\n\nWhat do you need?');return}
+  state.service='General Inquiry';state.step='name';botReply('I can help with that. To route your request to the right person, may I have your name?');
+}
+function quick(t){handle(t)}
+function sendMsg(e){e.preventDefault();const v=input.value;input.value='';handle(v)}
+add('Hello! 👋 I am your AI assistant.\n\nAsk me about a website, WhatsApp automation, prices, or tap “Book a call”.');
+log('n8n workflow is active and listening for WhatsApp messages');
+</script></body></html>
