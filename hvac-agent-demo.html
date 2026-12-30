@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoolAir HVAC — AI Receptionist CRM</title>
+<style>
+*{box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;background:#06121f;color:#eef6fb;margin:0}
+header{background:linear-gradient(90deg,#082f49,#0e7490);padding:26px 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+h1{margin:0;font-size:28px}.sub{opacity:.85;margin-top:6px}
+.live{background:#0f766e;padding:8px 14px;border-radius:999px;font-weight:700}
+.demo{font-size:11px;opacity:.65;margin-top:4px;text-align:right}
+main{max-width:1150px;margin:auto;padding:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat,.panel{background:#0b2239;border:1px solid #164e63;border-radius:16px;padding:18px}
+.stat b{font-size:32px;display:block}.stat span{opacity:.8;font-size:13px}
+.toolbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+select{background:#081b2c;color:#fff;border:1px solid #164e63;padding:9px 14px;border-radius:9px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #164e63;text-align:left;vertical-align:top}
+.badge{padding:3px 9px;border-radius:999px;background:#2563eb;font-size:11px;font-weight:800}
+.emergency{background:#dc2626}.high{background:#d97706}
+details{background:#081b2c;border-radius:12px;padding:12px;margin:8px 0}summary{cursor:pointer;font-weight:800}
+pre{white-space:pre-wrap;font-family:inherit;line-height:1.55;background:#061423;padding:12px;border-radius:10px}
+.small{opacity:.75;font-size:12px}
+</style></head><body>
+<header><div><h1>❄️ CoolAir HVAC</h1>
+<div class="sub">AI Voice Receptionist + CRM · Every call answered, every lead saved</div>
+<div class="sub">AC &amp; heating calls 24/7 · Full A-to-Z transcript per lead</div></div>
+<div><span class="live">● AI Receptionist Active</span><div class="demo">DEMO · sample data · CoolAir HVAC is a placeholder name</div></div></header>
+<main>
+<section class="stats" id="stats"></section>
+<section class="panel"><div class="toolbar"><h2 style="margin:0">Live Leads &amp; Jobs</h2>
+<select id="filter" onchange="render()"><option value="all">All urgency</option><option>emergency</option><option>high</option><option>normal</option></select></div>
+<div id="list"></div>
+<p class="small">Har call backend database mein save hoti hai — naam, phone, address, service, urgency aur poori transcript ke saath.</p></section>
+</main>
+<script>
+const leads=[
+ {name:"Sarah Miller",phone:"555-234-5678",address:"456 Oak Avenue, Houston, TX",service:"AC repair",urgency:"high",when:"Today",status:"booked",value:450,
+  summary:"AC stopped cooling, house getting hot. Same-day visit booked.",
+  transcript:"AI: Thanks for calling CoolAir HVAC, this is your AI receptionist. How can I help?\nCaller: Hi, my AC stopped cooling and the house is getting really hot.\nAI: I'm sorry to hear that. Can I take your name and callback number?\nCaller: Sarah Miller, 555-234-5678.\nAI: And the service address?\nCaller: 456 Oak Avenue, Houston.\nAI: A technician can come today. The exact price is confirmed on site before any work. Is today okay?\nCaller: Yes, as soon as possible please.\nAI: You are booked in for today. You will get a text confirmation shortly."},
+ {name:"Tom Reed",phone:"555-876-1023",address:"12 Pine Street, Dallas, TX",service:"Furnace repair",urgency:"emergency",when:"ASAP",status:"booked",value:650,
+  summary:"No heat, furnace stopped in freezing weather. Emergency callback flagged.",
+  transcript:"AI: Thanks for calling CoolAir HVAC, how can I help?\nCaller: We have no heat, the furnace stopped and it's freezing inside.\nAI: I've marked this as an emergency. A technician will call you back right away. Your name and number?\nCaller: Tom Reed, 555-876-1023.\nAI: Address?\nCaller: 12 Pine Street, Dallas.\nAI: Thank you, Tom. Please stay warm and keep taps dripping until the callback."},
+ {name:"Ben Carter",phone:"555-410-7788",address:"9 Lake Road, Austin, TX",service:"Maintenance tune-up",urgency:"normal",when:"Tomorrow morning",status:"new",value:150,
+  summary:"Seasonal AC tune-up requested for tomorrow morning.",
+  transcript:"AI: Thanks for calling CoolAir HVAC, how can I help?\nCaller: I'd like a maintenance tune-up before summer.\nAI: Of course. Name and phone?\nCaller: Ben Carter, 555-410-7788.\nAI: Tomorrow morning works. You'll get a text confirmation."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ const f=document.getElementById('filter').value;
+ const shown=f==='all'?leads:leads.filter(x=>x.urgency===f);
+ const pipe=leads.reduce((s,x)=>s+x.value,0);
+ document.getElementById('stats').innerHTML=
+  [[leads.length,'Total Leads'],[leads.filter(x=>x.urgency==='emergency').length,'Emergencies'],
+   [leads.filter(x=>x.status==='booked').length,'Booked Jobs'],['$'+pipe.toLocaleString(),'Estimated Pipeline']]
+  .map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ document.getElementById('list').innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>Customer</th><th>Service</th><th>Urgency</th><th>When</th><th>Status</th><th>Value</th></tr></thead><tbody>'+
+  shown.map(l=>`<tr><td><b>${esc(l.name)}</b><br><small>${esc(l.phone)}</small><br><small>${esc(l.address)}</small></td>
+   <td>${esc(l.service)}</td><td><span class="badge ${esc(l.urgency)}">${esc(l.urgency.toUpperCase())}</span></td>
+   <td>${esc(l.when)}</td><td>${esc(l.status)}</td><td>$${l.value}</td></tr>
+   <tr><td colspan="6"><details><summary>Full call transcript A to Z</summary>
+   <p><b>Summary:</b> ${esc(l.summary)}</p><pre>${esc(l.transcript)}</pre></details></td></tr>`).join('')+
+  '</tbody></table></div>';
+}
+render();
+</script></body></html>
