@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner CRM – Watch Store Dashboard</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0b0b0d;--gold:#c9a227;--line:#e7e3d8;--cream:#faf7ef;--mut:#6b7280}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--cream);color:#141418}
+header{background:var(--bg);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;letter-spacing:.15em}.logo span{color:#e7c65a}
+header a{color:#fff;margin-left:auto;border:1px solid #444;padding:9px 16px;border-radius:999px;text-decoration:none}
+.wrap{max-width:1200px;margin:auto;padding:26px 18px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.stat b{font-size:26px;display:block}.stat span{color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 20px;font-weight:700}
+.tabs button.on{background:var(--bg);color:#e7c65a}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+select,input,textarea{padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px}
+.pill{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#fef3c7}
+.btn{background:var(--gold);border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}
+.btn.dark{background:var(--bg);color:#fff}.btn.red{background:#dc2626;color:#fff}.btn.sm{padding:8px 14px;font-size:13px}
+.form{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.form .wide{grid-column:1/-1}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px;font-weight:700}
+.empty{color:var(--mut);text-align:center;padding:36px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#111;color:#fff;padding:13px 20px;border-radius:999px;transition:.3s;z-index:9}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="logo" id="logo">TIME<span>HAUS</span> CRM</div><span style="color:#bdb8aa;font-size:13px">Owner Dashboard — orders, customers, products</span><a href="watch-store.html">← View Website</a></header>
+<div class="wrap">
+ <div class="stats" id="stats"></div>
+ <div class="tabs">
+  <button data-tab="orders" class="on" onclick="tab('orders')">📦 Orders / Leads</button>
+  <button data-tab="customers" onclick="tab('customers')">👥 Customers</button>
+  <button data-tab="products" onclick="tab('products')">⌚ Products</button>
+  <button data-tab="add" onclick="tab('add')">➕ Add Product</button>
+  <button data-tab="settings" onclick="tab('settings')">⚙️ Store Settings</button>
+ </div>
+ <section id="tab-orders" class="card"></section>
+ <section id="tab-customers" class="card" style="display:none"></section>
+ <section id="tab-products" class="card" style="display:none"></section>
+ <section id="tab-add" class="card" style="display:none">
+  <h2 id="formTitle" style="margin-bottom:16px">Add New Product</h2>
+  <form id="prodForm" class="form">
+   <input type="hidden" name="id">
+   <div><label>Product name *</label><input name="name" required style="width:100%" placeholder="e.g. Aurum Chronograph Gold"></div>
+   <div><label>Category *</label><select name="category" style="width:100%"><option>Men</option><option>Women</option><option>Luxury</option><option>Sports</option><option>Smart</option></select></div>
+   <div><label>Badge</label><input name="badge" style="width:100%" placeholder="Bestseller / New"></div>
+   <div><label>Price (Rs) *</label><input name="price" type="number" min="1" required style="width:100%"></div>
+   <div><label>Old price (Rs)</label><input name="oldPrice" type="number" min="0" style="width:100%"></div>
+   <div><label>Stock *</label><input name="stock" type="number" min="0" value="10" required style="width:100%"></div>
+   <div><label>Case size</label><input name="caseSize" style="width:100%" placeholder="42mm"></div>
+   <div><label>Strap</label><input name="strap" style="width:100%" placeholder="Leather / Steel"></div>
+   <div><label>Movement</label><input name="movement" style="width:100%" placeholder="Quartz / Automatic / Smart"></div>
+   <div><label>Water resistance</label><input name="water" style="width:100%" placeholder="5 ATM"></div>
+   <div><label>Dial color (hex)</label><input name="dial" type="color" value="#17130a" style="width:100%;height:42px"></div>
+   <div><label>Accent color (hex)</label><input name="color" type="color" value="#c9a227" style="width:100%;height:42px"></div>
+   <div class="wide"><label>Photo URL (real product photo — optional, warna design watch dikhegi)</label><input name="img" style="width:100%" placeholder="https://..."></div>
+   <div class="wide"><label>Description</label><textarea name="desc" rows="3" style="width:100%"></textarea></div>
+   <div class="wide"><button class="btn" type="submit">Save Product — Website par live ho jayega</button>
+   <button class="btn dark" type="button" onclick="resetForm()">Clear / New</button></div>
+  </form>
+ </section>
+ <section id="tab-settings" class="card" style="display:none">
+  <h2 style="margin-bottom:16px">Store Settings</h2>
+  <form id="setForm" class="form">
+   <div><label>Brand name</label><input name="brand" style="width:100%"></div>
+   <div><label>WhatsApp number (92xxxxxxxxxx)</label><input name="whatsapp" style="width:100%"></div>
+   <div><label>Delivery fee (Rs)</label><input name="deliveryFee" type="number" style="width:100%"></div>
+   <div><label>Free delivery above (Rs)</label><input name="freeAbove" type="number" style="width:100%"></div>
+   <div class="wide"><button class="btn" type="submit">Save Settings</button></div>
+  </form>
+  <p style="color:var(--mut);margin-top:16px;line-height:1.6">Note: Ye static version hai — data isi browser mein save hota hai (localStorage). Real live multi-device CRM ke liye backend + database lagega, guide SETUP-GUIDE.md mein hai.</p>
+  <div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap">
+   <button class="btn dark sm" onclick="exportData()">⬇ Export Orders+Products (JSON backup)</button>
+   <button class="btn red sm" onclick="if(confirm('Sample products wapas load kar dein? Current products replace ho jayenge.')){setProducts(SAMPLE_PRODUCTS);render();toast('Sample products restored')}">Restore Sample Products</button>
+  </div>
+ </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="watch-store.js"></script>
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function tab(name){['orders','customers','products','add','settings'].forEach(x=>document.getElementById('tab-'+x).style.display=x===name?'':'none');
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name))}
+const STATUSES=['New','Confirmed','Shipped','Delivered','Cancelled'];
+function renderStats(){const o=getOrders(),p=getProducts();
+ const revenue=o.filter(x=>x.status!=='Cancelled').reduce((a,x)=>a+x.total,0);
+ const delivered=o.filter(x=>x.status==='Delivered').reduce((a,x)=>a+x.total,0);
+ const customers=new Set(o.map(x=>x.customer.phone)).size;
+ document.getElementById('stats').innerHTML=`
+ <div class="stat"><b>${o.length}</b><span>Total orders / leads</span></div>
+ <div class="stat"><b>${o.filter(x=>x.status==='New').length}</b><span>New — confirm karne hain</span></div>
+ <div class="stat"><b>${fmt(revenue)}</b><span>Order value (excl. cancelled)</span></div>
+ <div class="stat"><b>${fmt(delivered)}</b><span>Delivered sales</span></div>
+ <div class="stat"><b>${p.length} / ${customers}</b><span>Products / Customers</span></div>`;
+}
+function renderOrders(){const o=getOrders();
+ document.getElementById('tab-orders').innerHTML=o.length?`<table><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>WhatsApp</th></tr>
+ ${o.map(x=>`<tr><td><b>${esc(x.id)}</b><br><span style="color:var(--mut)">${new Date(x.date).toLocaleString('en-PK')}</span><br><span class="pill">${esc(x.payment)}</span></td>
+ <td><b>${esc(x.customer.name)}</b><br>${esc(x.customer.phone)}<br>${esc(x.customer.city)} — ${esc(x.customer.address)}${x.customer.note?'<br>Note: '+esc(x.customer.note):''}</td>
+ <td>${x.items.map(i=>esc(i.name)+' x'+i.qty).join('<br>')}</td><td><b>${fmt(x.total)}</b></td>
+ <td><select onchange="setStatus('${x.id}',this.value)">${STATUSES.map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></td>
+ <td><a target="_blank" rel="noopener" href="https://wa.me/${esc(x.customer.phone.replace(/[^0-9]/g,'').replace(/^0/,'92'))}?text=${encodeURIComponent('Assalam o Alaikum '+x.customer.name+', aapka order '+x.id+' ('+fmt(x.total)+', COD) confirm karna hai.')}">💬 Message</a></td></tr>`).join('')}</table>`
+ :'<div class="empty">Abhi koi order nahi. Website se order aate hi yahan dikhega.</div>';
+}
+function setStatus(id,s){const o=getOrders();const x=o.find(y=>y.id===id);if(x)x.status=s;setOrders(o);render();toast('Order '+id+' → '+s)}
+function renderCustomers(){const map={};
+ getOrders().forEach(o=>{const k=o.customer.phone;if(!map[k])map[k]={...o.customer,orders:0,spent:0,last:o.date};map[k].orders++;if(o.status!=='Cancelled')map[k].spent+=o.total});
+ const list=Object.values(map);
+ document.getElementById('tab-customers').innerHTML=list.length?`<table><tr><th>Customer</th><th>Phone</th><th>City</th><th>Orders</th><th>Total value</th></tr>
+ ${list.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td>${esc(c.city)}</td><td>${c.orders}</td><td>${fmt(c.spent)}</td></tr>`).join('')}</table>`
+ :'<div class="empty">Abhi koi customer nahi.</div>';
+}
+function renderProducts(){const p=getProducts();
+ document.getElementById('tab-products').innerHTML=`<table><tr><th>Watch</th><th>Category</th><th>Price</th><th>Stock</th><th>Rating</th><th>Actions</th></tr>
+ ${p.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span style="color:var(--mut)">${esc(x.caseSize)} • ${esc(x.strap)}</span></td><td>${esc(x.category)}</td>
+ <td>${fmt(x.price)}${x.oldPrice?'<br><s style="color:var(--mut)">'+fmt(x.oldPrice)+'</s>':''}</td><td>${x.stock}</td><td>★ ${x.rating} (${x.reviews})</td>
+ <td><button class="btn dark sm" onclick="editProduct('${x.id}')">Edit</button> <button class="btn red sm" onclick="delProduct('${x.id}')">Delete</button></td></tr>`).join('')}</table>`;
+}
+function editProduct(id){const p=getProducts().find(x=>x.id===id);if(!p)return;const f=document.getElementById('prodForm');
+ Object.keys(p).forEach(k=>{if(f.elements[k])f.elements[k].value=p[k]});
+ document.getElementById('formTitle').textContent='Edit: '+p.name;tab('add');window.scrollTo({top:0,behavior:'smooth'})}
+function delProduct(id){if(!confirm('Ye product website se hata dein?'))return;setProducts(getProducts().filter(x=>x.id!==id));render();toast('Product deleted')}
+function resetForm(){document.getElementById('prodForm').reset();document.getElementById('prodForm').elements.id.value='';document.getElementById('formTitle').textContent='Add New Product'}
+document.getElementById('prodForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+ const data={name:f.get('name'),category:f.get('category'),badge:f.get('badge')||'',price:+f.get('price'),oldPrice:+f.get('oldPrice')||0,
+ stock:+f.get('stock'),caseSize:f.get('caseSize')||'42mm',strap:f.get('strap')||'',movement:f.get('movement')||'Quartz',water:f.get('water')||'3 ATM',
+ dial:f.get('dial'),color:f.get('color'),img:f.get('img')||'',desc:f.get('desc')||'',brand:'',rating:4.8,reviews:0};
+ let ps=getProducts();const id=f.get('id');
+ if(id){const i=ps.findIndex(x=>x.id===id);data.id=id;data.rating=ps[i].rating;data.reviews=ps[i].reviews;ps[i]=data;toast('✅ Product updated — website par live')}
+ else{data.id='p'+Date.now();ps.unshift(data);toast('✅ Product added — website par live')}
+ setProducts(ps);resetForm();render();tab('products');
+});
+document.getElementById('setForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+ setSettings({brand:f.get('brand'),whatsapp:f.get('whatsapp').replace(/[^0-9]/g,''),deliveryFee:+f.get('deliveryFee'),freeAbove:+f.get('freeAbove')});
+ render();toast('✅ Settings saved')});
+function exportData(){const blob=new Blob([JSON.stringify({orders:getOrders(),products:getProducts(),settings:getSettings()},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='watch-store-backup.json';a.click()}
+function render(){const s=getSettings();document.getElementById('logo').innerHTML=esc(s.brand)+'<span>.</span> CRM';
+ const f=document.getElementById('setForm');f.elements.brand.value=s.brand;f.elements.whatsapp.value=s.whatsapp;f.elements.deliveryFee.value=s.deliveryFee;f.elements.freeAbove.value=s.freeAbove;
+ renderStats();renderOrders();renderCustomers();renderProducts()}
+window.addEventListener('storage',render);
+render();
+</script></body></html>
