@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Outbound AI Agent Demo — Insurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0a08;
+    --panel:#14120d;
+    --panel-2:#1b1811;
+    --panel-3:#211c13;
+    --line:#2c2618;
+    --line-soft:#221e14;
+    --gold:#d9b45b;
+    --gold-bright:#f0d084;
+    --gold-deep:#a8842f;
+    --text:#f4ecda;
+    --muted:#b3a78d;
+    --faint:#7e7460;
+    --green:#5cc98a;
+    --teal:#5fc9b8;
+    --amber:#e5a95c;
+    --rose:#e07a6a;
+    --slate:#93a7bd;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 480px at 50% -180px, rgba(217,180,91,.13), transparent 65%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+
+  /* ---------- Header ---------- */
+  header{padding:10px 2px 18px;border-bottom:1px solid var(--line-soft)}
+  .head-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;
+    color:var(--gold);text-transform:uppercase;margin:0 0 8px;
+  }
+  h1{
+    font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:-.01em;
+    font-size:clamp(26px,5.2vw,40px);line-height:1.12;margin:0;max-width:640px;
+  }
+  h1 .gold{color:var(--gold-bright)}
+  .sub{color:var(--muted);margin:10px 0 0;max-width:620px;font-size:15px}
+  .sub b{color:var(--text);font-weight:600}
+  .demo-badge{
+    flex:0 0 auto;text-align:center;
+    border:1.5px solid var(--gold);border-radius:14px;
+    padding:10px 18px 9px;background:rgba(217,180,91,.08);
+  }
+  .demo-badge .big{
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:17px;letter-spacing:.14em;color:var(--gold-bright);
+    display:flex;align-items:center;gap:8px;justify-content:center;
+  }
+  .demo-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--gold-bright);animation:pulse 1.6s ease-in-out infinite}
+  .demo-badge .small{font-size:12px;color:var(--muted);margin-top:2px}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+
+  /* ---------- Stats ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 16px;
+  }
+  .stat{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:14px 14px 12px;min-width:0;
+  }
+  .stat .num{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(24px,4.5vw,34px);
+    line-height:1;color:var(--text);
+  }
+  .stat .num.pop{animation:pop .45s ease}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.22);color:var(--gold-bright)}100%{transform:scale(1)}}
+  .stat .lbl{font-weight:700;font-size:13px;margin-top:7px;letter-spacing:.02em}
+  .stat .urdu{color:var(--faint);font-size:12px}
+  .stat.gold .num{color:var(--gold-bright)}
+  .stat.green .num{color:var(--green)}
+  .stat.teal .num{color:var(--teal)}
+  .stat.amber .num{color:var(--amber)}
+
+  /* ---------- Main grid ---------- */
+  .main{display:grid;grid-template-columns:348px 1fr;gap:14px;align-items:start}
+  .panel{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line-soft);border-radius:var(--radius);
+  }
+  .panel-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 16px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap;
+  }
+  .panel-head h2{font-family:"Archivo",sans-serif;font-size:16px;font-weight:700;margin:0;letter-spacing:.01em}
+  .panel-head .hint{color:var(--faint);font-size:12.5px}
+
+  /* ---------- Lead list ---------- */
+  .progress-wrap{padding:12px 16px 4px}
+  .progress-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .progress-meta b{color:var(--gold-bright);font-family:"JetBrains Mono",monospace}
+  .progress{height:6px;border-radius:99px;background:#262114;overflow:hidden}
+  .progress>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));transition:width .6s ease}
+  .leads{list-style:none;margin:0;padding:10px;display:grid;gap:8px}
+  .lead{
+    display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+    background:var(--panel-3);border:1px solid var(--line-soft);border-radius:13px;
+    padding:12px;color:var(--text);transition:border-color .25s,background .25s;
+  }
+  .lead .avatar{
+    flex:0 0 auto;width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:700;font-size:14px;
+    background:#2a2314;color:var(--gold-bright);border:1px solid var(--line);
+  }
+  .lead .who{flex:1;min-width:0}
+  .lead .name{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .lead .meta{color:var(--muted);font-size:12.5px;margin-top:1px}
+  .lead .tag{
+    display:inline-block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--gold);border:1px solid rgba(217,180,91,.4);border-radius:99px;padding:2px 8px;
+  }
+  .lead .outcome-note{color:var(--muted);font-size:12.5px;margin-top:6px;display:none}
+  .lead.done .outcome-note{display:block}
+  .lead.calling{border-color:var(--gold);background:#241d10;box-shadow:0 0 0 1px var(--gold) inset}
+  .lead.viewing{border-color:var(--gold-deep)}
+  .lead.done{cursor:pointer}
+  .lead.done:hover{border-color:var(--gold-deep)}
+  .chip{
+    flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    border-radius:99px;padding:4px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+  }
+  .chip.calling{color:#141005;background:var(--gold-bright);border-color:var(--gold-bright);animation:pulse 1.4s ease-in-out infinite}
+  .chip.booked{color:#0d1f14;background:var(--green);border-color:var(--green)}
+  .chip.interested{color:#0a201c;background:var(--teal);border-color:var(--teal)}
+  .chip.callback{color:#241505;background:var(--amber);border-color:var(--amber)}
+  .chip.not-interested{color:#f3c4bb;border-color:rgba(224,122,106,.55);background:rgba(224,122,106,.12)}
+  .chip.voicemail{color:#cfdce9;border-color:rgba(147,167,189,.55);background:rgba(147,167,189,.12)}
+  .leads-foot{padding:2px 16px 14px;color:var(--faint);font-size:12.5px}
+
+  /* ---------- Call panel ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{
+    border-radius:11px;border:1px solid var(--line);background:var(--panel-3);color:var(--text);
+    padding:0 16px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;
+    transition:background .2s,border-color .2s,opacity .2s;
+  }
+  .btn:hover:not(:disabled){border-color:var(--gold-deep)}
+  .btn:disabled{opacity:.38;cursor:not-allowed}
+  .btn.primary{
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1c1503;border-color:var(--gold);
+    padding:0 20px;font-size:15px;
+  }
+  .btn.primary:hover:not(:disabled){background:linear-gradient(180deg,#f6dd9c,var(--gold-bright))}
+  .speed{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+  .speed button{
+    border:0;background:transparent;color:var(--muted);padding:0 13px;font-weight:700;font-size:13px;
+    font-family:"JetBrains Mono",monospace;min-height:44px;
+  }
+  .speed button.on{background:var(--gold);color:#1c1503}
+
+  .call-top{padding:16px 16px 6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .call-avatar{
+    width:58px;height:58px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:19px;
+    background:radial-gradient(circle at 32% 28%,#3a2f16,#211a0d);color:var(--gold-bright);
+    border:1.5px solid var(--gold-deep);position:relative;
+  }
+  .call-avatar.ringing::after{
+    content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(217,180,91,.55);
+    animation:ring 1.3s ease-out infinite;
+  }
+  @keyframes ring{0%{transform:scale(.82);opacity:1}100%{transform:scale(1.25);opacity:0}}
+  .call-who{flex:1;min-width:170px}
+  .call-who .name{font-family:"Archivo",sans-serif;font-weight:700;font-size:20px;line-height:1.2}
+  .call-who .meta{color:var(--muted);font-size:13px;margin-top:2px}
+  .call-state{text-align:right}
+  .call-state .state{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-bright)}
+  .call-state .timer{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:26px;line-height:1.15}
+  .call-state .agent{color:var(--faint);font-size:12px}
+
+  .wave-row{padding:8px 16px 2px;display:flex;align-items:center;gap:14px}
+  .wave{display:flex;align-items:center;gap:3px;height:44px;flex:1;min-width:0}
+  .wave i{
+    flex:1;min-width:2px;height:6px;border-radius:99px;background:#3a3220;
+    transition:height .18s ease,background .25s;
+  }
+  .wave.speaking-ai i{background:var(--gold);animation:wave 0.9s ease-in-out infinite}
+  .wave.speaking-cust i{background:var(--teal);animation:wave 0.9s ease-in-out infinite}
+  @keyframes wave{0%,100%{height:8px}50%{height:38px}}
+  .speaking-lbl{font-size:12.5px;color:var(--muted);white-space:nowrap;min-width:118px;text-align:right}
+  .speaking-lbl b{color:var(--text)}
+
+  .call-body{display:grid;grid-template-columns:1fr 228px;gap:0;border-top:1px solid var(--line-soft);margin-top:10px}
+  .transcript{
+    padding:16px;display:flex;flex-direction:column;gap:10px;
+    height:430px;overflow-y:auto;scroll-behavior:smooth;
+    scrollbar-width:thin;scrollbar-color:#3a3220 transparent;
+  }
+  .bubble{max-width:86%;padding:10px 13px;border-radius:15px;font-size:14.5px;line-height:1.45;animation:rise .35s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .bubble .who{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+  .bubble.ai{align-self:flex-start;background:#26200f;border:1px solid rgba(217,180,91,.35);border-bottom-left-radius:5px}
+  .bubble.ai .who{color:var(--gold-bright)}
+  .bubble.cust{align-self:flex-end;background:#1d2a28;border:1px solid rgba(95,201,184,.3);border-bottom-right-radius:5px}
+  .bubble.cust .who{color:var(--teal)}
+  .bubble.sys{
+    align-self:center;background:transparent;border:1px dashed var(--line);color:var(--muted);
+    font-size:12.5px;border-radius:99px;padding:5px 14px;text-align:center;
+  }
+  .typing{display:inline-flex;gap:4px;padding:4px 2px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .bubble.ai .typing{color:var(--gold-bright)}
+  .bubble.cust .typing{color:var(--teal)}
+
+  .ready{margin:auto;text-align:center;max-width:440px;padding:10px}
+  .ready .ring-ic{
+    width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
+    border:1.5px solid var(--gold-deep);background:rgba(217,180,91,.08);color:var(--gold-bright);
+  }
+  .ready h3{font-family:"Archivo",sans-serif;font-size:19px;margin:0 0 6px}
+  .ready p{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .steps{display:grid;gap:8px;text-align:left}
+  .steps li{
+    list-style:none;display:flex;gap:10px;align-items:flex-start;background:var(--panel-3);
+    border:1px solid var(--line-soft);border-radius:11px;padding:9px 12px;font-size:13.5px;
+  }
+  .steps{padding:0;margin:0}
+  .steps .n{
+    flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+    background:var(--gold);color:#1c1503;font-weight:800;font-size:12px;margin-top:1px;
+  }
+  .steps b{display:block;font-size:13.5px}
+  .steps span{color:var(--muted);font-size:12.5px}
+
+  .qualify{border-left:1px solid var(--line-soft);padding:16px 14px;background:rgba(0,0,0,.16)}
+  .qualify h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 4px;font-family:"JetBrains Mono",monospace}
+  .qualify .urdu{color:var(--faint);font-size:12px;margin:0 0 12px}
+  .qualify ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .qualify li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--faint)}
+  .qualify li .box{
+    flex:0 0 auto;width:19px;height:19px;border-radius:6px;border:1.5px solid var(--line);
+    display:grid;place-items:center;margin-top:1px;color:#141005;
+  }
+  .qualify li.done{color:var(--muted)}
+  .qualify li.done .box{background:var(--gold);border-color:var(--gold)}
+  .qualify li b{display:block;color:inherit;font-weight:600;font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+  .qualify li.done b{color:var(--text)}
+  .qualify li .val{font-size:13px}
+  .qualify .guard{
+    margin-top:14px;border:1px solid rgba(217,180,91,.35);background:rgba(217,180,91,.07);
+    border-radius:11px;padding:10px 12px;font-size:12.5px;color:var(--muted);
+  }
+  .qualify .guard b{color:var(--gold-bright)}
+
+  .complete-banner{
+    display:none;margin:0 16px 16px;border:1px solid rgba(92,201,138,.45);background:rgba(92,201,138,.09);
+    border-radius:13px;padding:13px 16px;font-size:14.5px;
+  }
+  .complete-banner.show{display:block;animation:rise .4s ease}
+  .complete-banner b{color:var(--green)}
+
+  /* ---------- CRM feed ---------- */
+  .crm-section{margin-top:14px}
+  .crm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;padding:14px}
+  .crm-empty{grid-column:1/-1;color:var(--faint);text-align:center;padding:26px 10px;font-size:14px}
+  .crm-card{
+    background:var(--panel-3);border:1px solid var(--line-soft);border-radius:14px;padding:14px 15px;
+    animation:rise .45s ease;
+  }
+  .crm-card.flash{border-color:var(--gold)}
+  .crm-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .crm-top .name{font-weight:700;font-size:15px}
+  .crm-top .meta{color:var(--muted);font-size:12.5px}
+  .crm-rows{margin:11px 0 0;display:grid;gap:6px;font-size:13px}
+  .crm-rows div{display:flex;gap:8px}
+  .crm-rows dt{flex:0 0 104px;color:var(--faint);font-weight:600}
+  .crm-rows dd{margin:0;color:var(--text)}
+  .crm-summary{color:var(--muted);font-size:13.5px;margin:10px 0 0;border-top:1px dashed var(--line-soft);padding-top:10px}
+  .crm-next{margin-top:10px;font-size:13px;background:rgba(217,180,91,.08);border:1px solid rgba(217,180,91,.3);border-radius:10px;padding:8px 11px}
+  .crm-next b{color:var(--gold-bright)}
+
+  /* ---------- Compliance ---------- */
+  .compliance{
+    margin-top:14px;border:1px solid rgba(224,122,106,.4);background:rgba(224,122,106,.06);
+    border-radius:var(--radius);padding:16px 18px;
+  }
+  .compliance h2{font-family:"Archivo",sans-serif;font-size:15px;margin:0 0 6px;color:#f0b3a7;display:flex;gap:9px;align-items:center}
+  .compliance p{margin:0 0 8px;color:var(--muted);font-size:13.5px;max-width:900px}
+  .compliance ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px;display:grid;gap:3px}
+  .compliance b{color:var(--text)}
+  footer{color:var(--faint);font-size:12.5px;text-align:center;padding:20px 8px 4px}
+
+  @media (max-width:900px){
+    .main{grid-template-columns:1fr}
+    .call-panel{order:-1}
+    .call-body{grid-template-columns:1fr}
+    .qualify{border-left:0;border-top:1px solid var(--line-soft)}
+    .qualify ul{grid-template-columns:1fr 1fr}
+    .transcript{height:380px}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .stat:nth-child(4),.stat:nth-child(5){grid-column:span 1}
+    .demo-badge{width:100%}
+    .head-row{flex-direction:column}
+  }
+  @media (max-width:520px){
+    .wrap{padding:14px 12px 40px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:last-child{grid-column:span 2}
+    .qualify ul{grid-template-columns:1fr}
+    .bubble{max-width:92%}
+    .speaking-lbl{display:none}
+    .call-state .timer{font-size:22px}
+    .controls{width:100%}
+    .controls .btn.primary{flex:1;justify-content:center}
+    .crm-grid{grid-template-columns:1fr;padding:12px}
+    .crm-rows dt{flex-basis:92px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .transcript{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">Outbound AI Call Center · Insurance</p>
+        <h1>AI agent calls USA leads for <span class="gold">final expense &amp; life insurance</span></h1>
+        <p class="sub">AI agent har lead ko call karke <b>qualify</b> karta hai aur <b>licensed agent</b> ke saath appointment book karta hai. Policy bechna ya price quote dena AI ka kaam nahi — wo sirf licensed insaan karega.</p>
+      </div>
+      <div class="demo-badge" role="note" aria-label="Demo simulation, no real calls">
+        <div class="big"><span class="dot"></span>DEMO — SIMULATION</div>
+        <div class="small">No real calls · Sample fictional leads</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <section class="stats" aria-label="Campaign statistics">
+    <div class="stat gold"><div class="num" id="st-calls">0</div><div class="lbl">Calls Made</div><div class="urdu">calls ho gayi</div></div>
+    <div class="stat teal"><div class="num" id="st-interested">0</div><div class="lbl">Interested</div><div class="urdu">dilchaspi dikhayi</div></div>
+    <div class="stat green"><div class="num" id="st-booked">0</div><div class="lbl">Booked</div><div class="urdu">appointment set</div></div>
+    <div class="stat amber"><div class="num" id="st-callback">0</div><div class="lbl">Callback</div><div class="urdu">dobara call karein</div></div>
+    <div class="stat"><div class="num" id="st-rate">—</div><div class="lbl">Booking Rate</div><div class="urdu">booked ÷ calls made</div></div>
+  </section>
+
+  <div class="main">
+    <!-- Lead queue -->
+    <section class="panel" aria-label="Lead list">
+      <div class="panel-head">
+        <h2>Lead Queue</h2>
+        <span class="hint">6 sample USA leads</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta"><span>Campaign progress</span><b id="prog-text">0 / 6</b></div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="prog-bar"><i id="prog-fill"></i></div>
+      </div>
+      <ul class="leads" id="lead-list"></ul>
+      <p class="leads-foot">Call khatam honay ke baad kisi bhi lead par tap karke uski poori transcript dobara dekhein.</p>
+    </section>
+
+    <!-- Live call -->
+    <section class="panel call-panel" aria-label="Live call simulation">
+      <div class="panel-head">
+        <h2>Live Call <span style="color:var(--faint);font-weight:500;font-size:13px">· AI baat kar raha hai</span></h2>
+        <div class="controls">
+          <button class="btn primary" id="btn-start" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+            <span id="btn-start-lbl">Start Campaign</span>
+          </button>
+          <button class="btn" id="btn-pause" type="button" disabled>Pause</button>
+          <button class="btn" id="btn-skip" type="button" disabled>Skip Call</button>
+          <div class="speed" role="group" aria-label="Simulation speed">
+            <button type="button" data-speed="1" class="on">1×</button>
+            <button type="button" data-speed="2">2×</button>
+            <button type="button" data-speed="4">4×</button>
+          </div>
+          <button class="btn" id="btn-reset" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="call-top">
+        <div class="call-avatar" id="call-avatar">AI</div>
+        <div class="call-who">
+          <div class="name" id="call-name">Ava — AI Voice Agent</div>
+          <div class="meta" id="call-meta">BrightPath Insurance Partners (sample agency) · Outbound campaign ready</div>
+        </div>
+        <div class="call-state">
+          <div class="state" id="call-state" aria-live="polite">Ready</div>
+          <div class="timer" id="call-timer">00:00</div>
+          <div class="agent" id="call-agent">Agent: Ava (AI)</div>
+        </div>
+      </div>
+
+      <div class="wave-row">
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="speaking-lbl" id="speaking-lbl">Waveform idle</div>
+      </div>
+
+      <div class="call-body">
+        <div class="transcript" id="transcript" aria-label="Call transcript" aria-live="polite"></div>
+        <aside class="qualify" aria-label="Qualification checklist">
+          <h3>Qualification</h3>
+          <p class="urdu">Call ke doran auto check hota hai</p>
+          <ul id="qualify-list"></ul>
+          <div class="guard"><b>Guardrail:</b> AI sirf qualify + appointment book karta hai. <b>No policy sale, no price quote</b> — exact quote licensed agent dega.</div>
+        </aside>
+      </div>
+
+      <div class="complete-banner" id="complete-banner" role="status"></div>
+    </section>
+  </div>
+
+  <!-- CRM summaries -->
+  <section class="panel crm-section" aria-label="CRM summaries">
+    <div class="panel-head">
+      <h2>CRM Summaries</h2>
+      <span class="hint">Har call ke baad auto note ban jata hai</span>
+    </div>
+    <div class="crm-grid" id="crm-grid">
+      <p class="crm-empty" id="crm-empty">Abhi koi call nahi hui. “Start Campaign” dabayein — har call ke baad yahan CRM summary ayegi: disposition, interest level, qualified details aur next step.</p>
+    </div>
+  </section>
+
+  <!-- Compliance -->
+  <section class="compliance" aria-label="Compliance note">
+    <h2>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+      Compliance — asal campaign se pehle ye lazmi hai
+    </h2>
+    <p>Ye page sirf <b>demo simulation</b> hai: koi asal call nahi jati, leads aur agency fictional sample hain. Asal outbound AI calling USA mein sakht qanoon ke under hai:</p>
+    <ul>
+      <li><b>TCPA consent:</b> AI / automated sales calls ke liye lead ki prior express written consent lazmi hai — bina ijazat call par heavy fines lag sakte hain.</li>
+      <li><b>Do-Not-Call check:</b> Har number ko National DNC registry aur state lists ke against scrub karna hoga; opt-out par foran rokna hoga.</li>
+      <li><b>Licensed agent:</b> Insurance ka quote, mashwara aur policy sale sirf usi state mein licensed agent kar sakta hai jahan customer rehta hai — AI sirf qualify karke appointment book kare.</li>
+      <li><b>AI disclosure &amp; calling hours:</b> Call ki shuruaat mein batana hoga ke ye AI hai, aur sirf allowed hours (aam tor par 8am–9pm local) mein call karni hogi.</li>
+    </ul>
+  </section>
+
+  <footer>Outbound AI Agent Demo · Insurance niche · DEMO — SIMULATION, no real calls are made from this page.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= Sample data (fictional) ================= */
+var LEADS = [
+{
+  name:"Margaret Ellis", age:68, city:"Columbus, OH", phone:"+1 (614) •••-2841",
+  interest:"Final Expense", source:"Web quote request",
+  outcome:"booked", outcomeLabel:"Booked",
+  outcomeNote:"Thu 10:30 AM ET · Licensed agent Sarah Mitchell",
+  qualify:[
+    {k:"Identity", v:"Margaret Ellis, confirmed", at:1},
+    {k:"Age bracket", v:"68 (65–70)", at:4},
+    {k:"State", v:"Ohio", at:4},
+    {k:"Existing coverage", v:"None currently", at:6},
+    {k:"Coverage goal", v:"Funeral costs, ~$10–15k range", at:8},
+    {k:"Next step", v:"Appointment booked", at:12}
+  ],
+  script:[
+    {who:"ai", text:"Hi, may I speak with Margaret Ellis?"},
+    {who:"cust", text:"This is Margaret. Who's calling?"},
+    {who:"ai", text:"Hi Margaret, I'm Ava, an AI assistant calling on behalf of BrightPath Insurance Partners. This call may be recorded for quality. You recently requested information about final expense coverage online — is now an okay time for a quick two-minute chat?"},
+    {who:"cust", text:"Oh, yes. I did look at that last week. Go ahead."},
+    {who:"ai", text:"Thank you. Just to confirm a few details so a licensed agent can prepare properly — you're 68 and living in Ohio, is that right?"},
+    {who:"cust", text:"That's right, Columbus."},
+    {who:"ai", text:"And do you currently have any life insurance or final expense policy in place?"},
+    {who:"cust", text:"No, nothing right now. That's what worries me — I don't want my kids paying for my funeral."},
+    {who:"ai", text:"That's exactly what final expense coverage is designed for. Most people in your situation look at a smaller policy, often in the ten to fifteen thousand dollar range, just to cover those final costs. Does that sound like what you had in mind?"},
+    {who:"cust", text:"Yes, something like that. How much would it cost me a month?"},
+    {who:"ai", text:"Great question — the exact price depends on your health history and the plan you choose, so a licensed agent has to give you that quote. I'm not able to quote prices myself, but I can book you a free call with Sarah Mitchell, a licensed agent in Ohio, who will go through exact options with you. No obligation at all."},
+    {who:"cust", text:"Alright, that sounds fair. When would that be?"},
+    {who:"ai", text:"I have Thursday at 10:30 in the morning, Eastern time, or Friday at 2 in the afternoon. Which works better for you?"},
+    {who:"cust", text:"Thursday morning is fine."},
+    {who:"ai", text:"Perfect, you're booked for Thursday at 10:30 AM Eastern with Sarah Mitchell. She'll call this same number. You'll also get a text reminder before the call. Is there anything you'd like her to prepare in advance?"},
+    {who:"cust", text:"Just the prices, that's all. Thank you, Ava."},
+    {who:"ai", text:"You're very welcome, Margaret. Thanks for your time, and Sarah will speak with you Thursday. Take care."}
+  ],
+  crm:{
+    interest:"High", duration:"—",
+    rows:[["Disposition","Booked — licensed agent call"],["Interest level","High"],["Qualified","Age 68 · Ohio · No existing coverage"],["Goal","Funeral costs, ~$10–15k range"],["Appointment","Thu 10:30 AM ET · Sarah Mitchell (licensed, OH)"]],
+    summary:"Lead requested final expense info online and confirmed no current coverage. Main concern is not burdening her children with funeral costs. Asked about monthly price — AI declined to quote and routed to licensed agent, per guardrail.",
+    next:"Licensed agent call Thu 10:30 AM ET. Send SMS reminder 1 hour before."
+  }
+},
+{
+  name:"Robert Hayes", age:61, city:"Fort Worth, TX", phone:"+1 (817) •••-5906",
+  interest:"Life Insurance Quote", source:"Web quote request",
+  outcome:"callback", outcomeLabel:"Callback",
+  outcomeNote:"Tomorrow 6:30 PM CT · After work",
+  qualify:[
+    {k:"Identity", v:"Robert Hayes, confirmed", at:1},
+    {k:"Age bracket", v:"61 (60–65)", at:5},
+    {k:"State", v:"Texas", at:5},
+    {k:"Existing coverage", v:"Employer term, ends at retirement", at:7},
+    {k:"Coverage goal", v:"Replace coverage after retirement", at:7},
+    {k:"Next step", v:"Callback scheduled", at:10}
+  ],
+  script:[
+    {who:"ai", text:"Hi, is this Robert Hayes?"},
+    {who:"cust", text:"Yeah, this is Robert. I'm at work right now though, who is this?"},
+    {who:"ai", text:"I'm Ava, an AI assistant calling on behalf of BrightPath Insurance Partners about the life insurance quote you requested online. I can keep this to thirty seconds — would you rather I call back at a better time?"},
+    {who:"cust", text:"Yeah, that'd be better. I'm interested, just can't talk now."},
+    {who:"ai", text:"Of course. Quick check so the agent is prepared: you're 61, based in Texas — is that right?"},
+    {who:"cust", text:"Right, Fort Worth."},
+    {who:"ai", text:"And do you have any coverage in place today?"},
+    {who:"cust", text:"Just through my job, but that ends when I retire next year. That's why I asked for a quote."},
+    {who:"ai", text:"That makes complete sense, and it's smart to line something up before retirement. I can book a free call with a licensed Texas agent who'll give you exact quote options — would tomorrow evening work?"},
+    {who:"cust", text:"Tomorrow after work, say 6:30, that works."},
+    {who:"ai", text:"Done — I'll call you back tomorrow at 6:30 PM Central to connect you with the licensed agent. You'll get a text reminder first. Thanks, Robert."},
+    {who:"cust", text:"Sounds good, thanks."}
+  ],
+  crm:{
+    interest:"Medium-High", duration:"—",
+    rows:[["Disposition","Callback scheduled"],["Interest level","Medium-High"],["Qualified","Age 61 · Texas · Employer term only"],["Trigger","Retiring next year, coverage ends"],["Callback","Tomorrow 6:30 PM CT"]],
+    summary:"Interested but reached at work. Employer term policy ends at retirement next year — clear buying trigger. Agreed to an evening callback to speak with a licensed agent for exact quotes.",
+    next:"AI callback tomorrow 6:30 PM CT, then warm-transfer to licensed TX agent."
+  }
+},
+{
+  name:"Linda Carter", age:72, city:"Tampa, FL", phone:"+1 (813) •••-1174",
+  interest:"Final Expense", source:"Partner lead list",
+  outcome:"not-interested", outcomeLabel:"Not Interested",
+  outcomeNote:"Already covered · Removed from list",
+  qualify:[
+    {k:"Identity", v:"Linda Carter, confirmed", at:1},
+    {k:"Age bracket", v:"72 (70–75)", at:3},
+    {k:"State", v:"Florida", at:3},
+    {k:"Existing coverage", v:"Yes — policy in place 6 years", at:5},
+    {k:"Coverage goal", v:"Already covered", at:5},
+    {k:"Next step", v:"Opt-out honored, removed", at:7}
+  ],
+  script:[
+    {who:"ai", text:"Hello, may I speak with Linda Carter?"},
+    {who:"cust", text:"Speaking. Who's this?"},
+    {who:"ai", text:"Hi Linda, I'm Ava, an AI assistant calling on behalf of BrightPath Insurance Partners about final expense coverage options for people in Florida. Do you have a quick minute?"},
+    {who:"cust", text:"I already have a policy, dear. I've had it about six years now."},
+    {who:"ai", text:"That's great to hear — you're already taken care of. Many people we speak with at 72 in Florida don't have anything in place, so you're ahead of most."},
+    {who:"cust", text:"Yes, my daughter helped me set it up. I don't need another one."},
+    {who:"ai", text:"Completely understood, and I won't take more of your time. I'll remove you from our calling list so you don't get calls like this again. Thank you for letting me know, Linda."},
+    {who:"cust", text:"Thank you, I appreciate that. Goodbye."},
+    {who:"ai", text:"Goodbye, and take care."}
+  ],
+  crm:{
+    interest:"None", duration:"—",
+    rows:[["Disposition","Not interested — already covered"],["Interest level","None"],["Qualified","Age 72 · Florida"],["Existing coverage","Final expense policy, 6 years"],["Opt-out","Yes — removed from list"]],
+    summary:"Lead already holds a final expense policy arranged with her daughter's help. Politely declined. AI thanked her, honored the opt-out immediately and removed her from the calling list.",
+    next:"No further contact. Suppression list updated."
+  }
+},
+{
+  name:"James Whitaker", age:58, city:"Phoenix, AZ", phone:"+1 (602) •••-7739",
+  interest:"Life Insurance Quote", source:"Web quote request",
+  outcome:"voicemail", outcomeLabel:"Voicemail",
+  outcomeNote:"Voicemail left · Retry tomorrow AM",
+  qualify:[
+    {k:"Identity", v:"Voicemail greeting matched name", at:0},
+    {k:"Age bracket", v:"58 (from lead form)", at:0},
+    {k:"State", v:"Arizona (from lead form)", at:0},
+    {k:"Existing coverage", v:"Unknown — not reached", at:-1},
+    {k:"Coverage goal", v:"Life insurance quote requested", at:0},
+    {k:"Next step", v:"Retry call scheduled", at:2}
+  ],
+  script:[
+    {who:"sys", text:"No answer after 5 rings — voicemail detected"},
+    {who:"cust", text:"Hi, you've reached James Whitaker. I can't take your call right now, please leave a message."},
+    {who:"ai", text:"Hi James, this is Ava, an AI assistant calling on behalf of BrightPath Insurance Partners about the life insurance quote you requested online. No need to call back — I'll try you again tomorrow morning. If you'd like to speak with a licensed agent sooner, you can reach us at 1-800-555-0142. Thanks, and have a great day."},
+    {who:"sys", text:"Voicemail left · 24 seconds"}
+  ],
+  crm:{
+    interest:"Unknown", duration:"—",
+    rows:[["Disposition","Voicemail left"],["Interest level","Unknown — not reached"],["Qualified","Age 58 · Arizona (lead form)"],["Message","AI-disclosed voicemail with callback number"],["Retry","Tomorrow morning, local time"]],
+    summary:"No answer; voicemail greeting matched the lead name. AI left a short, AI-disclosed message referencing his online quote request, with a callback number and a planned retry — no pricing or policy details in the message.",
+    next:"Retry tomorrow AM (Phoenix time). Max 3 attempts, then nurture email."
+  }
+},
+{
+  name:"Dorothy Nguyen", age:66, city:"Sacramento, CA", phone:"+1 (916) •••-4028",
+  interest:"Final Expense", source:"Web quote request",
+  outcome:"booked", outcomeLabel:"Booked",
+  outcomeNote:"Fri 2:00 PM PT · Licensed agent David Kim",
+  qualify:[
+    {k:"Identity", v:"Dorothy Nguyen, confirmed", at:1},
+    {k:"Age bracket", v:"66 (65–70)", at:4},
+    {k:"State", v:"California", at:4},
+    {k:"Existing coverage", v:"None — husband's policy ended", at:6},
+    {k:"Coverage goal", v:"Own plan, daughter may join call", at:8},
+    {k:"Next step", v:"Appointment booked", at:12}
+  ],
+  script:[
+    {who:"ai", text:"Hello, may I speak with Dorothy Nguyen?"},
+    {who:"cust", text:"Yes, this is Dorothy."},
+    {who:"ai", text:"Hi Dorothy, I'm Ava, an AI assistant calling on behalf of BrightPath Insurance Partners. You recently asked for information about final expense coverage. Is now an okay time for a brief chat?"},
+    {who:"cust", text:"Yes, okay. I have been thinking about this since my husband passed last year."},
+    {who:"ai", text:"I'm very sorry for your loss, Dorothy. To make sure a licensed agent prepares the right options, can I confirm you're 66 and living in California?"},
+    {who:"cust", text:"Yes, Sacramento."},
+    {who:"ai", text:"And do you have any coverage of your own at the moment?"},
+    {who:"cust", text:"No. My husband had a policy, but that ended. Now I have nothing, and I don't want my daughter to worry."},
+    {who:"ai", text:"That's a very caring reason to look into this. A licensed California agent can walk you through plans and exact prices, and your daughter is welcome to join that call if you'd like."},
+    {who:"cust", text:"That would be good. She helps me with these things. But how much does it cost?"},
+    {who:"ai", text:"The exact cost depends on the plan and your health history, so only a licensed agent can quote it accurately — I can't give prices myself. The call with the agent is free and there's no obligation to buy anything."},
+    {who:"cust", text:"Okay. When can we talk?"},
+    {who:"ai", text:"I have Friday at 2 PM Pacific, or Saturday at 11 AM. Which suits you and your daughter better?"},
+    {who:"cust", text:"Friday at 2. I'll tell my daughter."},
+    {who:"ai", text:"Wonderful — you're booked for Friday at 2 PM Pacific with David Kim, a licensed agent in California. I'll note that your daughter may join. You'll receive a text reminder before the call."},
+    {who:"cust", text:"Thank you, Ava. That helps."},
+    {who:"ai", text:"You're most welcome, Dorothy. Take care, and David will speak with you Friday."}
+  ],
+  crm:{
+    interest:"High", duration:"—",
+    rows:[["Disposition","Booked — licensed agent call"],["Interest level","High"],["Qualified","Age 66 · California · No coverage"],["Context","Widowed last year; daughter involved"],["Appointment","Fri 2:00 PM PT · David Kim (licensed, CA)"]],
+    summary:"Widowed last year; husband's policy has ended and she has no coverage of her own. Motivated by not burdening her daughter, who may join the agent call. Price question deflected to licensed agent per guardrail.",
+    next:"Licensed agent call Fri 2:00 PM PT. Note: daughter may join; send reminder text to both if consented."
+  }
+},
+{
+  name:"Walter Brooks", age:70, city:"Nashville, TN", phone:"+1 (615) •••-6612",
+  interest:"Life Insurance Quote", source:"Partner lead list",
+  outcome:"interested", outcomeLabel:"Interested",
+  outcomeNote:"Info packet sent · Follow-up in 7 days",
+  qualify:[
+    {k:"Identity", v:"Walter Brooks, confirmed", at:1},
+    {k:"Age bracket", v:"70 (70–75)", at:5},
+    {k:"State", v:"Tennessee", at:5},
+    {k:"Existing coverage", v:"Old policy, unsure if active", at:7},
+    {k:"Coverage goal", v:"Wants info first, then decide", at:9},
+    {k:"Next step", v:"Info sent + 7-day follow-up", at:11}
+  ],
+  script:[
+    {who:"ai", text:"Hi, is this Walter Brooks?"},
+    {who:"cust", text:"It is. Who's calling?"},
+    {who:"ai", text:"Hi Walter, I'm Ava, an AI assistant calling on behalf of BrightPath Insurance Partners about life insurance options for folks in Tennessee. Do you have a minute?"},
+    {who:"cust", text:"Maybe. I've been getting a lot of these calls, to be honest."},
+    {who:"ai", text:"I understand, and I'll keep this short and respectful. Can I confirm you're 70 and in the Nashville area?"},
+    {who:"cust", text:"That's right."},
+    {who:"ai", text:"Do you currently have a life insurance policy you're happy with?"},
+    {who:"cust", text:"I had one from years ago. Honestly, I'm not even sure if it's still active."},
+    {who:"ai", text:"That's more common than you'd think, and it's worth checking before paying for anything new. A licensed Tennessee agent can help you review where you stand and give exact quote options if you need them."},
+    {who:"cust", text:"I'm not ready to talk to a salesman yet. Can you just send me some information first?"},
+    {who:"ai", text:"Absolutely — no pressure at all. I'll send an information packet explaining how final expense and life plans work, what affects the price, and questions to ask. Then, if it's okay with you, I'll check back in about a week to see if you'd like to speak with a licensed agent."},
+    {who:"cust", text:"That sounds reasonable. Send it over."},
+    {who:"ai", text:"Done — it's on its way, and I'll follow up next week. Thanks for your time, Walter."},
+    {who:"cust", text:"Alright, goodbye."}
+  ],
+  crm:{
+    interest:"Medium", duration:"—",
+    rows:[["Disposition","Interested — nurture"],["Interest level","Medium"],["Qualified","Age 70 · Tennessee"],["Existing coverage","Old policy, status unsure"],["Next step","Info packet sent; follow-up in 7 days"]],
+    summary:"Cautious about sales calls and unsure whether an old policy is still active. Not ready for an agent call, but accepted an information packet and a follow-up in one week. AI kept it pressure-free.",
+    next:"Send info packet today. AI follow-up call in 7 days; offer agent review of old policy."
+  }
+}
+];
+
+/* ================= DOM ================= */
+var $ = function(id){ return document.getElementById(id); };
+var leadListEl=$("lead-list"), transcriptEl=$("transcript"), qualifyEl=$("qualify-list"),
+    waveEl=$("wave"), speakingLbl=$("speaking-lbl"),
+    callAvatar=$("call-avatar"), callName=$("call-name"), callMeta=$("call-meta"),
+    callState=$("call-state"), callTimer=$("call-timer"),
+    btnStart=$("btn-start"), btnStartLbl=$("btn-start-lbl"),
+    btnPause=$("btn-pause"), btnSkip=$("btn-skip"), btnReset=$("btn-reset"),
+    crmGrid=$("crm-grid"), banner=$("complete-banner");
+
+/* waveform bars */
+var BAR_COUNT=34, bars=[];
+for(var b=0;b<BAR_COUNT;b++){
+  var bar=document.createElement("i");
+  bar.style.animationDelay=(Math.abs(Math.sin(b*1.7))*0.55).toFixed(2)+"s";
+  bar.style.animationDuration=(0.65+Math.abs(Math.cos(b*2.3))*0.5).toFixed(2)+"s";
+  waveEl.appendChild(bar); bars.push(bar);
+}
+
+/* ================= State ================= */
+var running=false, paused=false, speed=1, skipCall=false, runToken=0;
+var completed={}, durations={}, startedCount=0, viewingIdx=-1;
+var timerIv=null, callElapsed=0;
+
+function initials(name){ return name.split(" ").map(function(w){return w[0];}).join("").slice(0,2).toUpperCase(); }
+function fmt(sec){ sec=Math.floor(sec); var m=Math.floor(sec/60), s=sec%60; return (m<10?"0":"")+m+":"+(s<10?"0":"")+s; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* ================= Render: leads ================= */
+function renderLeads(activeIdx){
+  leadListEl.innerHTML="";
+  LEADS.forEach(function(lead,i){
+    var li=document.createElement("li");
+    var btn=document.createElement("button");
+    btn.type="button";
+    btn.className="lead"+(i===activeIdx?" calling":"")+(completed[i]?" done":"")+(i===viewingIdx&&completed[i]?" viewing":"");
+    var chip, chipCls;
+    if(i===activeIdx){ chip="Calling…"; chipCls="calling"; }
+    else if(completed[i]){ chip=lead.outcomeLabel; chipCls=lead.outcome; }
+    else { chip="Queued"; chipCls=""; }
+    btn.innerHTML=
+      '<span class="avatar">'+initials(lead.name)+'</span>'+
+      '<span class="who">'+
+        '<span class="name">'+esc(lead.name)+'</span>'+
+        '<span class="meta" style="display:block">Age '+lead.age+' · '+esc(lead.city)+' · '+esc(lead.phone)+'</span>'+
+        '<span class="tag">'+esc(lead.interest)+'</span>'+
+        '<span class="outcome-note">'+esc(lead.outcomeNote)+(durations[i]?' · Call '+durations[i]:'')+'</span>'+
+      '</span>'+
+      '<span class="chip '+chipCls+'">'+chip+'</span>';
+    btn.setAttribute("aria-label", lead.name+", "+lead.city+", "+lead.interest+", status "+chip+(completed[i]?". Tap to view transcript.":""));
+    btn.addEventListener("click",function(){
+      if(running) return;
+      if(completed[i]) viewCompleted(i);
+    });
+    li.appendChild(btn);
+    leadListEl.appendChild(li);
+  });
+  var done=Object.keys(completed).length;
+  $("prog-text").textContent=done+" / "+LEADS.length;
+  $("prog-fill").style.width=(done/LEADS.length*100)+"%";
+  $("prog-bar").setAttribute("aria-valuenow",done);
+}
+
+/* ================= Render: stats ================= */
+function setStat(id,val){
+  var el=$(id);
+  if(el.textContent!==String(val)){
+    el.textContent=val;
+    el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+  }
+}
+function renderStats(){
+  var calls=startedCount, interested=0, booked=0, callback=0;
+  LEADS.forEach(function(lead,i){
+    if(!completed[i]) return;
+    if(lead.outcome==="booked"){ booked++; interested++; }
+    else if(lead.outcome==="interested"){ interested++; }
+    else if(lead.outcome==="callback"){ callback++; }
+  });
+  setStat("st-calls",calls);
+  setStat("st-interested",interested);
+  setStat("st-booked",booked);
+  setStat("st-callback",callback);
+  setStat("st-rate", calls? Math.round(booked/calls*100)+"%":"—");
+}
+
+/* ================= Render: qualify ================= */
+var CHECK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+function renderQualify(lead, upToLine){
+  qualifyEl.innerHTML="";
+  var items = lead ? lead.qualify : [
+    {k:"Identity",v:"Waiting for call…",at:999},
+    {k:"Age bracket",v:"—",at:999},
+    {k:"State",v:"—",at:999},
+    {k:"Existing coverage",v:"—",at:999},
+    {k:"Coverage goal",v:"—",at:999},
+    {k:"Next step",v:"—",at:999}
+  ];
+  items.forEach(function(q){
+    var done = upToLine>=q.at && q.at>=0;
+    var li=document.createElement("li");
+    if(done) li.className="done";
+    li.innerHTML='<span class="box">'+(done?CHECK:"")+'</span><span><b>'+esc(q.k)+'</b><span class="val">'+esc(done?q.v:"Pending")+'</span></span>';
+    qualifyEl.appendChild(li);
+  });
+}
+
+/* ================= Transcript helpers ================= */
+function scrollTranscript(){ transcriptEl.scrollTop=transcriptEl.scrollHeight; }
+function addBubble(lead, line){
+  var div=document.createElement("div");
+  if(line.who==="sys"){
+    div.className="bubble sys"; div.textContent=line.text;
+  }else{
+    div.className="bubble "+line.who;
+    var who = line.who==="ai" ? "Ava · AI Agent" : lead.name.split(" ")[0]+" · Customer";
+    div.innerHTML='<div class="who">'+who+'</div><div>'+esc(line.text)+'</div>';
+  }
+  transcriptEl.appendChild(div); scrollTranscript();
+  return div;
+}
+function addTyping(lead, who){
+  var div=document.createElement("div");
+  div.className="bubble "+who;
+  var label = who==="ai" ? "Ava · AI Agent" : lead.name.split(" ")[0]+" · Customer";
+  div.innerHTML='<div class="who">'+label+'</div><span class="typing"><i></i><i></i><i></i></span>';
+  transcriptEl.appendChild(div); scrollTranscript();
+  return div;
+}
+function setSpeaking(who, lead){
+  waveEl.className="wave"+(who==="ai"?" speaking-ai":who==="cust"?" speaking-cust":"");
+  if(who==="ai") speakingLbl.innerHTML="<b>Ava</b> is speaking…";
+  else if(who==="cust") speakingLbl.innerHTML="<b>"+esc(lead.name.split(" ")[0])+"</b> is speaking…";
+  else speakingLbl.textContent="Waveform idle";
+}
+function showReady(){
+  transcriptEl.innerHTML=
+    '<div class="ready">'+
+      '<div class="ring-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div>'+
+      '<h3>Ava is ready to call</h3>'+
+      '<p>“Start Campaign” dabayein — AI ek ek lead ko call karega. Har call live yahan dikhegi: transcript, timer aur qualification checklist ke saath.</p>'+
+      '<ol class="steps">'+
+        '<li><span class="n">1</span><span><b>Introduce + consent</b><span>AI apna taaruf karata hai, waqt ki ijazat leta hai</span></span></li>'+
+        '<li><span class="n">2</span><span><b>Qualify</b><span>Age, state, existing coverage, goal — sirf zaroori sawal</span></span></li>'+
+        '<li><span class="n">3</span><span><b>Book licensed agent</b><span>Quote aur policy sirf licensed insaan dega</span></span></li>'+
+        '<li><span class="n">4</span><span><b>CRM summary</b><span>Har call ke baad auto note + next step</span></span></li>'+
+      '</ol>'+
+    '</div>';
+}
+
+/* ================= CRM card ================= */
+function addCrmCard(lead, idx){
+  var empty=$("crm-empty"); if(empty) empty.remove();
+  var card=document.createElement("article");
+  card.className="crm-card flash"; card.id="crm-"+idx;
+  var rows=lead.crm.rows.map(function(r){
+    return "<div><dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd></div>";
+  }).join("");
+  card.innerHTML=
+    '<div class="crm-top"><div><div class="name">'+esc(lead.name)+'</div>'+
+    '<div class="meta">Age '+lead.age+' · '+esc(lead.city)+' · '+esc(lead.interest)+' · Source: '+esc(lead.source)+'</div></div>'+
+    '<span class="chip '+lead.outcome+'">'+lead.outcomeLabel+'</span></div>'+
+    '<dl class="crm-rows"><div><dt>Call duration</dt><dd>'+(durations[idx]||"—")+'</dd></div>'+rows+'</dl>'+
+    '<p class="crm-summary">'+esc(lead.crm.summary)+'</p>'+
+    '<div class="crm-next"><b>Next step:</b> '+esc(lead.crm.next)+'</div>';
+  crmGrid.appendChild(card);
+  setTimeout(function(){ card.classList.remove("flash"); },2200);
+}
+
+/* ================= Simulation engine ================= */
+function delay(ms, token){
+  return new Promise(function(resolve){
+    var remaining=ms, last=performance.now();
+    var iv=setInterval(function(){
+      var now=performance.now();
+      if(token!==runToken){ clearInterval(iv); resolve(false); return; }
+      if(skipCall){ clearInterval(iv); resolve(true); return; }
+      if(!paused) remaining-=(now-last)*speed;
+      last=now;
+      if(remaining<=0){ clearInterval(iv); resolve(true); }
+    },40);
+  });
+}
+function startTimer(){
+  stopTimer(); callElapsed=0; callTimer.textContent="00:00";
+  var last=performance.now();
+  timerIv=setInterval(function(){
+    var now=performance.now();
+    if(!paused) callElapsed+=((now-last)/1000)*speed;
+    last=now;
+    callTimer.textContent=fmt(callElapsed);
+  },200);
+}
+function stopTimer(){ if(timerIv){ clearInterval(timerIv); timerIv=null; } }
+
+function setControls(){
+  btnStart.disabled=running;
+  btnPause.disabled=!running;
+  btnSkip.disabled=!running;
+  btnPause.textContent=paused?"Resume":"Pause";
+  var allDone=Object.keys(completed).length===LEADS.length;
+  btnStartLbl.textContent= running? "Campaign Running…" : allDone? "Run Campaign Again" : (startedCount? "Resume Campaign":"Start Campaign");
+}
+
+async function runCall(idx, token){
+  var lead=LEADS[idx];
+  skipCall=false; viewingIdx=-1;
+  startedCount++; renderStats(); renderLeads(idx);
+  callAvatar.textContent=initials(lead.name);
+  callAvatar.classList.add("ringing");
+  callName.textContent=lead.name;
+  callMeta.textContent="Age "+lead.age+" · "+lead.city+" · "+lead.phone+" · "+lead.interest+" · Lead "+(idx+1)+" of "+LEADS.length;
+  transcriptEl.innerHTML="";
+  renderQualify(lead,-1);
+  callTimer.textContent="00:00"; callElapsed=0;
+  setSpeaking(null,lead);
+
+  callState.textContent="Dialing…";
+  if(!await delay(1100,token)) return false;
+  callState.textContent="Ringing…";
+  speakingLbl.innerHTML="Ringing <b>"+esc(lead.name.split(" ")[0])+"</b>…";
+  if(!await delay(lead.outcome==="voicemail"?3000:1900,token)) return false;
+  callAvatar.classList.remove("ringing");
+  callState.textContent= lead.outcome==="voicemail" ? "Voicemail" : "Connected";
+  startTimer();
+
+  for(var li=0; li<lead.script.length; li++){
+    var line=lead.script[li];
+    if(token!==runToken) return false;
+    if(skipCall){
+      addBubble(lead,line);
+      renderQualify(lead,li);
+      continue;
+    }
+    if(line.who==="sys"){
+      setSpeaking(null,lead);
+      addBubble(lead,line);
+      renderQualify(lead,li);
+      if(!await delay(900,token)) return false;
+      continue;
+    }
+    setSpeaking(line.who,lead);
+    var typingEl=addTyping(lead,line.who);
+    var talkMs=Math.min(450+line.text.length*11, 1900);
+    if(!await delay(talkMs,token)){ typingEl.remove(); return false; }
+    typingEl.remove();
+    addBubble(lead,line);
+    renderQualify(lead,li);
+    if(!await delay(320,token)) return false;
+  }
+
+  setSpeaking(null,lead);
+  stopTimer();
+  durations[idx]=fmt(Math.max(callElapsed,1));
+  callTimer.textContent=durations[idx];
+  callState.textContent="Call Ended · "+lead.outcomeLabel;
+  speakingLbl.innerHTML="Outcome: <b>"+lead.outcomeLabel+"</b>";
+  completed[idx]=true;
+  renderLeads(-1); renderStats();
+  addCrmCard(lead,idx);
+  renderQualify(lead,999);
+  return true;
+}
+
+async function runCampaign(){
+  if(running) return;
+  if(Object.keys(completed).length===LEADS.length) resetAll();
+  running=true; paused=false;
+  var token=++runToken;
+  banner.classList.remove("show");
+  setControls();
+  for(var i=0;i<LEADS.length;i++){
+    if(completed[i]) continue;
+    var ok=await runCall(i,token);
+    if(!ok || token!==runToken){ return; }
+    if(i<LEADS.length-1){
+      callState.textContent="Wrapping up…";
+      skipCall=false;
+      if(!await delay(1500,token)) return;
+    }
+  }
+  running=false; paused=false; skipCall=false;
+  setControls(); renderLeads(-1);
+  var booked=LEADS.filter(function(l){return l.outcome==="booked";}).length;
+  banner.innerHTML="<b>Campaign complete.</b> 6 calls simulated — <b>"+booked+" appointments booked</b> with licensed agents, 1 callback, 1 interested (nurture), 1 voicemail, 1 not interested (opt-out honored). Kisi bhi lead par tap karke uski transcript dobara dekhein, ya “Run Campaign Again” se dobara chalayein.";
+  banner.classList.add("show");
+  callState.textContent="Campaign Complete";
+}
+
+function viewCompleted(idx){
+  var lead=LEADS[idx];
+  viewingIdx=idx;
+  renderLeads(-1);
+  callAvatar.textContent=initials(lead.name);
+  callAvatar.classList.remove("ringing");
+  callName.textContent=lead.name;
+  callMeta.textContent="Age "+lead.age+" · "+lead.city+" · "+lead.phone+" · "+lead.interest+" · Completed call replay";
+  callState.textContent=lead.outcomeLabel;
+  callTimer.textContent=durations[idx]||"00:00";
+  setSpeaking(null,lead);
+  speakingLbl.innerHTML="Outcome: <b>"+lead.outcomeLabel+"</b>";
+  transcriptEl.innerHTML="";
+  lead.script.forEach(function(line){ addBubble(lead,line); });
+  renderQualify(lead,999);
+  var card=$("crm-"+idx);
+  if(card){ card.classList.add("flash"); setTimeout(function(){card.classList.remove("flash");},1800); }
+}
+
+function resetAll(){
+  runToken++; running=false; paused=false; skipCall=false;
+  completed={}; durations={}; startedCount=0; viewingIdx=-1;
+  stopTimer();
+  callAvatar.textContent="AI"; callAvatar.classList.remove("ringing");
+  callName.textContent="Ava — AI Voice Agent";
+  callMeta.textContent="BrightPath Insurance Partners (sample agency) · Outbound campaign ready";
+  callState.textContent="Ready"; callTimer.textContent="00:00";
+  setSpeaking(null,null);
+  banner.classList.remove("show");
+  crmGrid.innerHTML='<p class="crm-empty" id="crm-empty">Abhi koi call nahi hui. “Start Campaign” dabayein — har call ke baad yahan CRM summary ayegi: disposition, interest level, qualified details aur next step.</p>';
+  showReady(); renderQualify(null,-1); renderLeads(-1); renderStats(); setControls();
+}
+
+/* ================= Controls ================= */
+btnStart.addEventListener("click",runCampaign);
+btnPause.addEventListener("click",function(){
+  if(!running) return;
+  paused=!paused;
+  if(paused){ callState.dataset.prev=callState.textContent; callState.textContent="Paused"; }
+  else if(callState.dataset.prev){ callState.textContent=callState.dataset.prev; }
+  setControls();
+});
+btnSkip.addEventListener("click",function(){ if(running) skipCall=true; });
+btnReset.addEventListener("click",resetAll);
+document.querySelectorAll(".speed button").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    speed=parseFloat(btn.dataset.speed);
+    document.querySelectorAll(".speed button").forEach(function(b){ b.classList.toggle("on",b===btn); });
+  });
+});
+
+/* ================= Init ================= */
+showReady(); renderQualify(null,-1); renderLeads(-1); renderStats(); setControls();
+})();
+</script>
+</body>
+</html>
