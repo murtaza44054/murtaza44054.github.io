@@ -22,7 +22,20 @@ function getProducts(){let p=loadJSON(LS_PRODUCTS,null);if(!p||!p.length){p=SAMP
 function setProducts(p){saveJSON(LS_PRODUCTS,p)}
 function getOrders(){return loadJSON(LS_ORDERS,[])}
 function setOrders(o){saveJSON(LS_ORDERS,o)}
-function getSettings(){return Object.assign({brand:'TIMEHAUS',tagline:'Premium Watches Pakistan',whatsapp:'923000000000',deliveryFee:250,freeAbove:10000},loadJSON(LS_SETTINGS,{}))}
+const DEFAULT_SETTINGS={brand:'TIMEHAUS',logoText:'TIMEHAUS',tagline:'Premium Watches • Pakistan',
+ announcementOn:true,announcementText:'FREE nationwide delivery on orders over Rs 10,000  •  Cash on Delivery across Pakistan',
+ heroHeading:'Buy Watches Online in Pakistan',
+ heroSub:"Men's, women's, luxury, sports and smart watches — premium quality, honest prices, and cash on delivery to your doorstep anywhere in Pakistan.",
+ heroButton:'Shop Watches',bgColor:'#faf7ef',accentColor:'#c9a227',headerColor:'#0b0b0d',bgImg:'',heroImg:'',
+ whatsapp:'923000000000',deliveryFee:250,freeAbove:10000,
+ shopHeading:'Best-Selling Watches in Pakistan',
+ whyHeading:'Why Buy Your Watch From Us?',
+ whyText:'A watch is a trust purchase. We remove every doubt before you order.',
+ footerText:'Premium watches online in Pakistan. Men, women, luxury, sports & smart watches with cash on delivery.',
+ contactEmail:'',contactPhone:'',contactAddress:'Delivery: All Pakistan',
+ categories:'Men, Women, Luxury, Sports, Smart'};
+function getSettings(){return Object.assign({},DEFAULT_SETTINGS,loadJSON(LS_SETTINGS,{}))}
+function getCategories(){const c=String(getSettings().categories||'').split(',').map(x=>x.trim()).filter(Boolean);return c.length?[...new Set(c)]:['Men','Women','Luxury','Sports','Smart']}
 function setSettings(s){saveJSON(LS_SETTINGS,s)}
 function fmt(n){return 'Rs '+Number(n||0).toLocaleString('en-PK')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}

@@ -63,7 +63,7 @@ function changeOwnerPassword(){var p=prompt('Naya owner password likho (kam se k
   <button data-tab="customers" onclick="tab('customers')">👥 Customers</button>
   <button data-tab="products" onclick="tab('products')">⌚ Products</button>
   <button data-tab="add" onclick="tab('add')">➕ Add Product</button>
-  <button data-tab="settings" onclick="tab('settings')">⚙️ Store Settings</button>
+  <button data-tab="settings" onclick="tab('settings')">🎨 Website Control</button>
  </div>
  <section id="tab-orders" class="card"></section>
  <section id="tab-customers" class="card" style="display:none"></section>
@@ -73,7 +73,7 @@ function changeOwnerPassword(){var p=prompt('Naya owner password likho (kam se k
   <form id="prodForm" class="form">
    <input type="hidden" name="id">
    <div><label>Product name *</label><input name="name" required style="width:100%" placeholder="e.g. Aurum Chronograph Gold"></div>
-   <div><label>Category *</label><select name="category" style="width:100%"><option>Men</option><option>Women</option><option>Luxury</option><option>Sports</option><option>Smart</option></select></div>
+   <div><label>Category *</label><select name="category" id="prodCategory" style="width:100%"><option>Men</option><option>Women</option><option>Luxury</option><option>Sports</option><option>Smart</option></select></div>
    <div><label>Badge</label><input name="badge" style="width:100%" placeholder="Bestseller / New"></div>
    <div><label>Price (Rs) *</label><input name="price" type="number" min="1" required style="width:100%"></div>
    <div><label>Old price (Rs)</label><input name="oldPrice" type="number" min="0" style="width:100%"></div>
@@ -97,17 +97,55 @@ function changeOwnerPassword(){var p=prompt('Naya owner password likho (kam se k
   </form>
  </section>
  <section id="tab-settings" class="card" style="display:none">
-  <h2 style="margin-bottom:16px">Store Settings</h2>
+  <h2 style="margin-bottom:6px">🎨 Website Control — Owner Backend</h2>
+  <p style="color:var(--mut);margin-bottom:18px;line-height:1.6">Yahan jo change karo ge, website par foran apply ho jayega. Customer ko ye page nazar nahi aata — sirf owner login se khulta hai.</p>
   <form id="setForm" class="form">
+   <h3 class="wide" style="margin-top:6px">🏷️ Brand</h3>
    <div><label>Brand name</label><input name="brand" style="width:100%"></div>
+   <div><label>Logo text (website ke upar dikhega)</label><input name="logoText" style="width:100%"></div>
+   <div><label>Tagline</label><input name="tagline" style="width:100%"></div>
+   <h3 class="wide" style="margin-top:14px">📢 Announcement Bar (upar wali patti)</h3>
+   <div><label>Announcement on/off</label><label style="font-size:14px;color:#141418"><input type="checkbox" name="announcementOn"> Announcement bar dikhao</label></div>
+   <div class="wide" style="grid-column:span 2"><label>Announcement text</label><input name="announcementText" style="width:100%"></div>
+   <h3 class="wide" style="margin-top:14px">🖼️ Hero Section (website ka pehla bara hissa)</h3>
+   <div class="wide"><label>Hero heading (bari heading)</label><input name="heroHeading" style="width:100%"></div>
+   <div class="wide"><label>Hero subheading (heading ke neeche text)</label><textarea name="heroSub" rows="2" style="width:100%"></textarea></div>
+   <div><label>Hero button text</label><input name="heroButton" style="width:100%"></div>
+   <div class="wide"><label>Hero image upload karo (pic — hero background + side image)</label>
+    <input type="file" accept="image/*" style="width:100%" onchange="handleSettingPhoto(this,'heroImg','heroImgPreview')">
+    <img id="heroImgPreview" style="display:none;max-width:260px;max-height:160px;border-radius:12px;margin-top:10px;border:1px solid var(--line);object-fit:cover">
+    <div style="margin-top:8px"><button class="btn red sm" type="button" onclick="clearSettingPhoto('heroImg','heroImgPreview')">Hero image hatao</button></div>
+    <input type="hidden" name="heroImg">
+   </div>
+   <h3 class="wide" style="margin-top:14px">🎨 Colors & Background</h3>
+   <div><label>Website background color</label><input name="bgColor" type="color" style="width:100%;height:42px"></div>
+   <div><label>Accent / gold color (button, price highlight)</label><input name="accentColor" type="color" style="width:100%;height:42px"></div>
+   <div><label>Header color (upar wala bar + footer)</label><input name="headerColor" type="color" style="width:100%;height:42px"></div>
+   <div class="wide"><label>Background image upload karo (poori website ke peeche pic)</label>
+    <input type="file" accept="image/*" style="width:100%" onchange="handleSettingPhoto(this,'bgImg','bgImgPreview')">
+    <img id="bgImgPreview" style="display:none;max-width:260px;max-height:160px;border-radius:12px;margin-top:10px;border:1px solid var(--line);object-fit:cover">
+    <div style="margin-top:8px"><button class="btn red sm" type="button" onclick="clearSettingPhoto('bgImg','bgImgPreview')">Background image hatao</button></div>
+    <input type="hidden" name="bgImg">
+   </div>
+   <h3 class="wide" style="margin-top:14px">🛒 Shop & Delivery</h3>
    <div><label>WhatsApp number (92xxxxxxxxxx)</label><input name="whatsapp" style="width:100%"></div>
    <div><label>Delivery fee (Rs)</label><input name="deliveryFee" type="number" style="width:100%"></div>
    <div><label>Free delivery above (Rs)</label><input name="freeAbove" type="number" style="width:100%"></div>
-   <div class="wide"><button class="btn" type="submit">Save Settings</button></div>
+   <div class="wide"><label>Shop heading (products ke upar)</label><input name="shopHeading" style="width:100%"></div>
+   <div class="wide"><label>Categories (comma se alag likho — website par yehi categories dikhengi)</label><input name="categories" style="width:100%" placeholder="Men, Women, Luxury, Sports, Smart"></div>
+   <h3 class="wide" style="margin-top:14px">📝 Website Text</h3>
+   <div class="wide"><label>Why Us heading</label><input name="whyHeading" style="width:100%"></div>
+   <div class="wide"><label>Why Us text</label><textarea name="whyText" rows="2" style="width:100%"></textarea></div>
+   <div class="wide"><label>Footer text</label><textarea name="footerText" rows="2" style="width:100%"></textarea></div>
+   <div><label>Contact email</label><input name="contactEmail" type="email" style="width:100%" placeholder="shop@example.com"></div>
+   <div><label>Contact phone</label><input name="contactPhone" style="width:100%" placeholder="03xx-xxxxxxx"></div>
+   <div><label>Contact address / city</label><input name="contactAddress" style="width:100%" placeholder="Rawalpindi, Pakistan"></div>
+   <div class="wide" style="margin-top:10px"><button class="btn" type="submit" style="font-size:16px;padding:15px 34px">💾 Save — Website par foran apply karo</button>
+   <button class="btn dark" type="button" onclick="resetDesign()">↩️ Default design wapas lao</button></div>
   </form>
-  <p style="color:var(--mut);margin-top:16px;line-height:1.6">Note: Ye static version hai — data isi browser mein save hota hai (localStorage). Real live multi-device CRM ke liye backend + database lagega, guide SETUP-GUIDE.md mein hai.</p>
+  <p style="color:var(--mut);margin-top:16px;line-height:1.6">Note: Abhi ye settings isi browser mein save hoti hain (localStorage) — is liye website aur CRM same browser/device par connected hain. Real live backend par yehi settings database se ayengi aur har customer ko dikhengi. Guide SETUP-GUIDE.md mein hai. Bari photos auto chhoti ho kar save hoti hain.</p>
   <div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap">
-   <button class="btn dark sm" onclick="exportData()">⬇ Export Orders+Products (JSON backup)</button>
+   <button class="btn dark sm" onclick="exportData()">⬇ Export Orders+Products+Settings (JSON backup)</button>
    <button class="btn red sm" onclick="if(confirm('Sample products wapas load kar dein? Current products replace ho jayenge.')){setProducts(SAMPLE_PRODUCTS);render();toast('Sample products restored')}">Restore Sample Products</button>
   </div>
  </section>
@@ -130,6 +168,21 @@ function handlePhoto(input){const file=input.files[0];if(!file)return;
   img.src=e.target.result;};
  reader.readAsDataURL(file);}
 
+function previewSettingPhoto(src,id){const im=document.getElementById(id);if(src){im.src=src;im.style.display='block'}else{im.style.display='none'}}
+function handleSettingPhoto(input,field,previewId){const file=input.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=function(e){const img=new Image();
+  img.onload=function(){const max=1400;let w=img.width,h=img.height;
+   if(w>max||h>max){const r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r)}
+   const c=document.createElement('canvas');c.width=w;c.height=h;
+   c.getContext('2d').drawImage(img,0,0,w,h);
+   const data=c.toDataURL('image/jpeg',0.8);
+   document.getElementById('setForm').elements[field].value=data;
+   previewSettingPhoto(data,previewId);toast('📷 Photo ready — neeche Save dabao, website par lag jayegi');};
+  img.src=e.target.result;};
+ reader.readAsDataURL(file);}
+function clearSettingPhoto(field,previewId){document.getElementById('setForm').elements[field].value='';previewSettingPhoto('',previewId);toast('Photo hatayi — Save dabane par website se bhi hat jayegi')}
+function resetDesign(){if(!confirm('Website ka design/text default par wapas kar dein? Brand aur WhatsApp bhi default ho jayenge.'))return;setSettings(Object.assign({},DEFAULT_SETTINGS));render();toast('↩️ Default design restore ho gaya')}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
 function tab(name){['orders','customers','products','add','settings'].forEach(x=>document.getElementById('tab-'+x).style.display=x===name?'':'none');
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name))}
@@ -183,12 +236,28 @@ document.getElementById('prodForm').addEventListener('submit',e=>{e.preventDefau
  setProducts(ps);resetForm();render();tab('products');
 });
 document.getElementById('setForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
- setSettings({brand:f.get('brand'),whatsapp:f.get('whatsapp').replace(/[^0-9]/g,''),deliveryFee:+f.get('deliveryFee'),freeAbove:+f.get('freeAbove')});
- render();toast('✅ Settings saved')});
+ const txt=k=>String(f.get(k)||'').trim();
+ try{setSettings({brand:txt('brand')||DEFAULT_SETTINGS.brand,logoText:txt('logoText')||txt('brand'),tagline:txt('tagline'),
+  announcementOn:f.get('announcementOn')==='on',announcementText:txt('announcementText'),
+  heroHeading:txt('heroHeading'),heroSub:txt('heroSub'),heroButton:txt('heroButton')||'Shop Watches',
+  bgColor:f.get('bgColor'),accentColor:f.get('accentColor'),headerColor:f.get('headerColor'),
+  bgImg:f.get('bgImg')||'',heroImg:f.get('heroImg')||'',
+  whatsapp:txt('whatsapp').replace(/[^0-9]/g,''),deliveryFee:+f.get('deliveryFee')||0,freeAbove:+f.get('freeAbove')||0,
+  shopHeading:txt('shopHeading'),categories:txt('categories')||DEFAULT_SETTINGS.categories,
+  whyHeading:txt('whyHeading'),whyText:txt('whyText'),footerText:txt('footerText'),
+  contactEmail:txt('contactEmail'),contactPhone:txt('contactPhone'),contactAddress:txt('contactAddress')});
+ }catch(err){toast('⚠️ Photo bohat bari hai, chhoti photo try karo');return}
+ render();toast('✅ Save ho gaya — website par apply ho gaya')});
 function exportData(){const blob=new Blob([JSON.stringify({orders:getOrders(),products:getProducts(),settings:getSettings()},null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='watch-store-backup.json';a.click()}
-function render(){const s=getSettings();document.getElementById('logo').innerHTML=esc(s.brand)+'<span>.</span> CRM';
- const f=document.getElementById('setForm');f.elements.brand.value=s.brand;f.elements.whatsapp.value=s.whatsapp;f.elements.deliveryFee.value=s.deliveryFee;f.elements.freeAbove.value=s.freeAbove;
+function render(){const s=getSettings();document.getElementById('logo').innerHTML=esc(s.logoText||s.brand)+'<span>.</span> CRM';
+ const f=document.getElementById('setForm');
+ ['brand','logoText','tagline','announcementText','heroHeading','heroSub','heroButton','bgColor','accentColor','headerColor','bgImg','heroImg','whatsapp','deliveryFee','freeAbove','shopHeading','categories','whyHeading','whyText','footerText','contactEmail','contactPhone','contactAddress'].forEach(k=>{if(f.elements[k])f.elements[k].value=s[k]??''});
+ f.elements.announcementOn.checked=!!s.announcementOn;
+ previewSettingPhoto(s.bgImg,'bgImgPreview');previewSettingPhoto(s.heroImg,'heroImgPreview');
+ const sel=document.getElementById('prodCategory');const cur=sel.value;
+ sel.innerHTML=getCategories().map(c=>`<option>${esc(c)}</option>`).join('');
+ if([...sel.options].some(o=>o.value===cur))sel.value=cur;
  renderStats();renderOrders();renderCustomers();renderProducts()}
 window.addEventListener('storage',render);
 render();
