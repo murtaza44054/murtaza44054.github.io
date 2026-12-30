@@ -5,7 +5,7 @@
 *{box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;background:#06121f;color:#eef6fb;margin:0}
 header{background:linear-gradient(90deg,#082f49,#0e7490);padding:26px 28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
 h1{margin:0;font-size:28px}.sub{opacity:.85;margin-top:6px}
-.live{background:#0f766e;padding:8px 14px;border-radius:999px;font-weight:700}
+.live{background:#0f766e;padding:8px 14px;border-radius:999px;font-weight:700;display:inline-flex;gap:8px;align-items:center}.live .dot{width:10px;height:10px;border-radius:50%;background:#4ade80;animation:pulse 1.4s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}.answered{background:#16a34a}.missed{background:#dc2626}.voicemail{background:#d97706}.callbtn{background:#0e7490;color:#fff;border:0;padding:7px 12px;border-radius:8px;font-weight:700;cursor:pointer}
 .demo{font-size:11px;opacity:.65;margin-top:4px;text-align:right}
 main{max-width:1150px;margin:auto;padding:22px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
@@ -24,9 +24,13 @@ pre{white-space:pre-wrap;font-family:inherit;line-height:1.55;background:#061423
 <header><div><h1>❄️ CoolAir HVAC</h1>
 <div class="sub">AI Voice Receptionist + CRM · Every call answered, every lead saved</div>
 <div class="sub">AC &amp; heating calls 24/7 · Full A-to-Z transcript per lead</div></div>
-<div><span class="live">● AI Receptionist Active</span><div class="demo">DEMO · sample data · CoolAir HVAC is a placeholder name</div></div></header>
+<div><span class="live"><span class="dot"></span>AI Receptionist: Active — calls utha raha hai</span><div class="demo">DEMO · sample data · CoolAir HVAC is a placeholder name</div></div></header>
 <main>
 <section class="stats" id="stats"></section>
+<section class="stats" id="callstats"></section>
+<section class="panel" style="margin-bottom:16px"><div class="toolbar"><h2 style="margin:0">📞 Aaj Ki Calls — AI ne uthai ya nahi?</h2></div>
+<div id="calls"></div>
+<p class="small">Har call ka status yahan dikhta hai: AI ne uthai, missed hui, ya voicemail gaya. Answered call ki recording aur transcript ek click par.</p></section>
 <section class="panel"><div class="toolbar"><h2 style="margin:0">Live Leads &amp; Jobs</h2>
 <select id="filter" onchange="render()"><option value="all">All urgency</option><option>emergency</option><option>high</option><option>normal</option></select></div>
 <div id="list"></div>
@@ -43,6 +47,14 @@ const leads=[
  {name:"Ben Carter",phone:"555-410-7788",address:"9 Lake Road, Austin, TX",service:"Maintenance tune-up",urgency:"normal",when:"Tomorrow morning",status:"new",value:150,
   summary:"Seasonal AC tune-up requested for tomorrow morning.",
   transcript:"AI: Thanks for calling CoolAir HVAC, how can I help?\nCaller: I'd like a maintenance tune-up before summer.\nAI: Of course. Name and phone?\nCaller: Ben Carter, 555-410-7788.\nAI: Tomorrow morning works. You'll get a text confirmation."}
+];
+const calls=[
+ {time:"11:47 PM",number:"555-234-5678",name:"Sarah Miller",status:"answered",duration:"2:14",note:"AC repair lead booked"},
+ {time:"10:32 PM",number:"555-876-1023",name:"Tom Reed",status:"answered",duration:"1:48",note:"Furnace emergency"},
+ {time:"09:15 PM",number:"555-410-7788",name:"Ben Carter",status:"answered",duration:"1:05",note:"Tune-up booked"},
+ {time:"08:03 PM",number:"555-992-4410",name:"Unknown",status:"voicemail",duration:"0:32",note:"Voicemail chhoda, callback pending"},
+ {time:"07:41 PM",number:"555-618-2093",name:"Unknown",status:"missed",duration:"0:00",note:"2 ring par caller ne kaat diya"},
+ {time:"06:58 PM",number:"555-730-5516",name:"Lisa Grant",status:"answered",duration:"1:37",note:"Thermostat sawal, lead saved"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
@@ -61,5 +73,20 @@ function render(){
    <p><b>Summary:</b> ${esc(l.summary)}</p><pre>${esc(l.transcript)}</pre></details></td></tr>`).join('')+
   '</tbody></table></div>';
 }
-render();
+function renderCalls(){
+ const a=calls.filter(c=>c.status==='answered').length;
+ const m=calls.filter(c=>c.status==='missed').length;
+ const v=calls.filter(c=>c.status==='voicemail').length;
+ const rate=Math.round(a/calls.length*100);
+ document.getElementById('callstats').innerHTML=
+  [[calls.length,'Aaj Ki Calls'],[a,'✅ Answered by AI'],[m+v,'❌ Missed / Voicemail'],[rate+'%','Answer Rate']]
+  .map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ const label={answered:'✅ Answered by AI',missed:'❌ Missed',voicemail:'📩 Voicemail'};
+ document.getElementById('calls').innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>Time</th><th>Caller</th><th>Status</th><th>Duration</th><th>Note</th><th>Recording / Transcript</th></tr></thead><tbody>'+
+  calls.map(c=>`<tr><td>${c.time}</td><td><b>${esc(c.name)}</b><br><small>${esc(c.number)}</small></td>
+   <td><span class="badge ${c.status}">${label[c.status]}</span></td><td>${c.duration}</td><td>${esc(c.note)}</td>
+   <td>${c.status==='answered'?'<button class="callbtn" onclick="alert(\'Recording aur full transcript lead ke neeche hai (demo)\')">▶ Recording / Transcript</button>':'<span class="small">—</span>'}</td></tr>`).join('')+
+  '</tbody></table></div>';
+}
+render();renderCalls();
 </script></body></html>
