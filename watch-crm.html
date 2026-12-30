@@ -29,7 +29,33 @@ label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px;font-weigh
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.form{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="logo" id="logo">TIME<span>HAUS</span> CRM</div><span style="color:#bdb8aa;font-size:13px">Owner Dashboard — orders, customers, products</span><a href="watch-store.html">← View Website</a></header>
+<div id="loginGate" style="position:fixed;inset:0;background:#0b0b0d;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px">
+ <form id="loginForm" style="background:#fff;border-radius:20px;padding:34px;max-width:380px;width:100%;text-align:center">
+  <div style="font-size:24px;font-weight:800;letter-spacing:.15em;margin-bottom:6px">OWNER <span style="color:#c9a227">LOGIN</span></div>
+  <p style="color:#6b7280;font-size:14px;margin-bottom:20px">Sirf store owner ke liye. Customers ke liye nahi hai.</p>
+  <input id="loginUser" placeholder="Username" required style="width:100%;margin-bottom:11px">
+  <input id="loginPass" type="password" placeholder="Password" required style="width:100%;margin-bottom:14px">
+  <button class="btn" style="width:100%" type="submit">Login</button>
+  <p id="loginErr" style="color:#dc2626;font-size:13px;margin-top:12px"></p>
+ </form>
+</div>
+<script>
+(function(){
+ var gate=document.getElementById('loginGate');
+ if(sessionStorage.getItem('ownerLoggedIn')==='1'){gate.style.display='none';return;}
+ document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();
+  var u=document.getElementById('loginUser').value.trim();
+  var p=document.getElementById('loginPass').value;
+  var saved=localStorage.getItem('ownerPassword')||'owner123';
+  if(u==='owner'&&p===saved){sessionStorage.setItem('ownerLoggedIn','1');gate.style.display='none';}
+  else{document.getElementById('loginErr').textContent='Galat username ya password hai.';}
+ });
+})();
+function ownerLogout(){sessionStorage.removeItem('ownerLoggedIn');location.reload();}
+function changeOwnerPassword(){var p=prompt('Naya owner password likho (kam se kam 6 characters):');if(p&&p.length>=6){localStorage.setItem('ownerPassword',p);alert('Password change ho gaya. Agli dafa naya password use hoga.');}else if(p){alert('Password bohat chhota hai.');}}
+</script>
+
+<header><div class="logo" id="logo">TIME<span>HAUS</span> CRM</div><span style="color:#bdb8aa;font-size:13px">Owner Dashboard — orders, customers, products</span><button onclick="changeOwnerPassword()" style="background:none;border:1px solid #444;color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer">Change Password</button><button onclick="ownerLogout()" style="background:#c9a227;border:0;padding:9px 16px;border-radius:999px;font-weight:800;cursor:pointer">Logout</button><a href="watch-store.html">← View Website</a></header>
 <div class="wrap">
  <div class="stats" id="stats"></div>
  <div class="tabs">
